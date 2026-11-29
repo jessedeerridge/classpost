@@ -1142,7 +1142,7 @@ function preserveFeedPosition(feed){
 #weekendQuiz h1:focus{outline:none}
 #weekendQuizQuestions{display:grid;gap:8px;margin:8px 0}
 #weekendQuiz .quiz-question{margin:0;padding:4px 8px 6px;border:1px solid var(--line);border-radius:10px;min-width:0}
-#weekendQuiz .quiz-heading{display:flex;align-items:center;justify-content:space-between;min-height:24px}
+#weekendQuiz .quiz-heading{min-height:24px}
 #weekendQuiz .quiz-number{
  display:inline-grid;
  place-items:center;
@@ -1155,6 +1155,7 @@ function preserveFeedPosition(feed){
  font-weight:800;
 }
 #weekendQuiz .quiz-status{color:#c62026;font:700 1.4rem/1 sans-serif}
+#weekendQuiz .quiz-marked-piece{display:inline-flex;align-items:center;gap:4px}
 #weekendQuiz .quiz-row{
  display:flex;
  flex-wrap:wrap;
@@ -1191,8 +1192,8 @@ function preserveFeedPosition(feed){
 </dialog>
 <template id="weekendQuizQuestion">
  <section class="quiz-question">
-  <div class="quiz-heading"><span class="quiz-number"></span><span class="quiz-status" role="status"></span></div>
-  <div class="quiz-row quiz-answer" role="group" aria-label="選んだ ことば"></div>
+  <div class="quiz-heading"><span class="quiz-number"></span></div>
+  <div class="quiz-row quiz-answer" role="group" aria-label="選んだ ことば"><span class="quiz-status" role="status"></span></div>
   <div class="quiz-row quiz-choices" role="group" aria-label="ことばの 選択肢"></div>
  </section>
 </template>
@@ -1236,7 +1237,7 @@ function preserveFeedPosition(feed){
    answer.replaceChildren();
    choices.replaceChildren();
 
-   function addWord(row, word) {
+   function addWord(row, word, showMark = false) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = word;
@@ -1244,7 +1245,9 @@ function preserveFeedPosition(feed){
      if (complete || resetting) return;
      if (row === choices && word !== words[selected.length]) {
       resetting = true;
+      selected.push(word);
       status.textContent = "×";
+      render(word);
       setTimeout(() => {
        selected.length = 0;
        shuffled = shuffleWords(shuffled);
@@ -1260,17 +1263,24 @@ function preserveFeedPosition(feed){
      render(word);
      advanceWhenComplete();
     });
-    row.append(button);
+    if (showMark) {
+     const markedPiece = document.createElement("span");
+     markedPiece.className = "quiz-marked-piece";
+     markedPiece.append(button, status);
+     row.append(markedPiece);
+    } else {
+     row.append(button);
+    }
     if (word === focusWord) button.focus();
    }
 
-   selected.forEach(word => addWord(answer, word));
+   selected.forEach((word, i) => addWord(answer, word, i === selected.length - 1 && status.textContent !== ""));
    shuffled.filter(word => !selected.includes(word)).forEach(word => addWord(choices, word));
   }
 
   render();
   questionList.append(question);
-  return () => selected.length === words.length;
+  return () => !resetting && selected.length === words.length;
  });
 
  function advanceWhenComplete() {
