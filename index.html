@@ -1206,12 +1206,20 @@ function preserveFeedPosition(feed){
   const choices = question.querySelector(".quiz-choices");
   const status = question.querySelector(".quiz-status");
   const selected = [];
-  const shuffled = [...words];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-   const other = Math.floor(Math.random() * (i + 1));
-   [shuffled[i], shuffled[other]] = [shuffled[other], shuffled[i]];
+  let shuffled = shuffleWords();
+
+  function shuffleWords(previousOrder = words) {
+   const order = [...words];
+   for (let i = order.length - 1; i > 0; i--) {
+    const other = Math.floor(Math.random() * (i + 1));
+    [order[i], order[other]] = [order[other], order[i]];
+   }
+   while (order.every((word, i) => word === words[i]) ||
+          order.every((word, i) => word === previousOrder[i])) {
+    order.push(order.shift());
+   }
+   return order;
   }
-  if (shuffled.every((word, i) => word === words[i])) shuffled.push(shuffled.shift());
 
   function render(focusWord) {
    answer.replaceChildren();
@@ -1222,7 +1230,15 @@ function preserveFeedPosition(feed){
     button.type = "button";
     button.textContent = word;
     button.addEventListener("click", () => {
-     if (row === answer) selected.splice(selected.indexOf(word), 1);
+     if (row === choices && word !== words[selected.length]) {
+      selected.length = 0;
+      shuffled = shuffleWords(shuffled);
+      status.textContent = "もう一度";
+      render(word);
+      updateAction();
+      return;
+     }
+     if (row === answer) selected.splice(selected.indexOf(word));
      else selected.push(word);
      status.textContent = "";
      render(word);
