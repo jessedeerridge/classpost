@@ -1131,7 +1131,7 @@ function preserveFeedPosition(feed){
 #weekendQuiz{
  width:min(92vw,740px);
  max-height:90dvh;
- padding:clamp(20px,5vw,44px);
+ padding:clamp(12px,3vw,28px);
  border:2px solid var(--line);
  border-radius:22px;
  color:var(--ink);
@@ -1139,42 +1139,53 @@ function preserveFeedPosition(feed){
 }
 #weekendQuiz::backdrop{background:rgba(24,42,21,.65)}
 #weekendQuiz h1{font-size:clamp(1.4rem,4vw,2rem);margin:0}
+#weekendQuizQuestions{display:grid;gap:8px;margin:8px 0}
+#weekendQuiz .quiz-question{margin:0;padding:4px 8px 6px;border:1px solid var(--line);border-radius:10px;min-width:0}
+#weekendQuiz legend{padding:0 4px;font-weight:bold}
+#weekendQuiz .quiz-status{margin-left:8px;font-size:.9rem}
 #weekendQuiz .quiz-row{
  display:flex;
  flex-wrap:wrap;
  align-items:center;
- gap:8px;
- min-height:64px;
- padding:8px 0;
+ gap:4px;
+ min-height:36px;
 }
-#weekendQuiz .quiz-answer{border-bottom:2px solid var(--line);margin-bottom:12px}
+#weekendQuiz .quiz-answer{border-bottom:1px solid var(--line);margin-bottom:4px}
 #weekendQuiz button{
- min-height:44px;
- padding:8px 14px;
+ min-height:36px;
+ padding:4px 8px;
  border:1px solid var(--line);
  border-radius:10px;
  background:var(--btn);
  color:var(--ink);
  font:inherit;
- font-size:1.1rem;
+ font-size:clamp(.875rem,3vw,1.1rem);
  cursor:pointer;
 }
 #weekendQuiz button:disabled{opacity:.5;cursor:default}
 #weekendQuiz button:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
 #weekendQuiz #weekendQuizAction{background:var(--dark);color:white}
-#weekendQuizStatus{min-height:1.5em}
+@media(max-width:400px){
+ #weekendQuiz{max-width:none;padding:8px}
+ #weekendQuiz .quiz-question{padding-inline:4px}
+ #weekendQuiz .quiz-row{gap:3px}
+ #weekendQuiz .quiz-row button{padding-inline:4px;font-size:.8125rem;white-space:nowrap}
+}
 </style>
 </head>
 <body>
-<dialog id="weekendQuiz" aria-labelledby="weekendQuizTitle" aria-describedby="weekendQuizInstructions">
+<dialog id="weekendQuiz" aria-labelledby="weekendQuizTitle">
  <h1 id="weekendQuizTitle">しゅうまつの 並べ替え</h1>
- <p id="weekendQuizProgress" aria-live="polite"></p>
- <p id="weekendQuizInstructions">ことばを 順番に 押して、文を 作りましょう。選んだ ことばを もう一度 押すと、もどせます。</p>
- <div id="weekendQuizAnswer" class="quiz-row quiz-answer" role="group" aria-label="選んだ ことば"></div>
- <div id="weekendQuizChoices" class="quiz-row" role="group" aria-label="ことばの 選択肢"></div>
- <p id="weekendQuizStatus" role="status"></p>
- <button id="weekendQuizAction" type="button">答え合わせ</button>
+ <div id="weekendQuizQuestions"></div>
+ <button id="weekendQuizAction" type="button" disabled>答え合わせ</button>
 </dialog>
+<template id="weekendQuizQuestion">
+ <fieldset class="quiz-question">
+  <legend><span class="quiz-number"></span><span class="quiz-status" role="status"></span></legend>
+  <div class="quiz-row quiz-answer" role="group" aria-label="選んだ ことば"></div>
+  <div class="quiz-row quiz-choices" role="group" aria-label="ことばの 選択肢"></div>
+ </fieldset>
+</template>
 <script>
 (() => {
  const questions = [
@@ -1183,77 +1194,78 @@ function preserveFeedPosition(feed){
   ["いいえ", "どこへ", "も", "いきません", "でした"]
  ];
  const dialog = document.getElementById("weekendQuiz");
- const progress = document.getElementById("weekendQuizProgress");
- const answer = document.getElementById("weekendQuizAnswer");
- const choices = document.getElementById("weekendQuizChoices");
- const status = document.getElementById("weekendQuizStatus");
+ const questionList = document.getElementById("weekendQuizQuestions");
+ const template = document.getElementById("weekendQuizQuestion");
  const action = document.getElementById("weekendQuizAction");
- let questionIndex = 0;
- let shuffled = [];
- let selected = [];
- let correct = false;
+ let complete = false;
 
- function render(focusWord) {
-  answer.replaceChildren();
-  choices.replaceChildren();
-  function addWord(row, word) {
-   const button = document.createElement("button");
-   button.type = "button";
-   button.textContent = word;
-   button.disabled = correct;
-   button.addEventListener("click", () => {
-    if (row === answer) selected.splice(selected.indexOf(word), 1);
-    else selected.push(word);
-    status.textContent = "";
-    render(word);
-   });
-   row.append(button);
-   if (word === focusWord) button.focus();
+ const exercises = questions.map((words, index) => {
+  const question = template.content.firstElementChild.cloneNode(true);
+  question.querySelector(".quiz-number").textContent = `第 ${index + 1} 問`;
+  const answer = question.querySelector(".quiz-answer");
+  const choices = question.querySelector(".quiz-choices");
+  const status = question.querySelector(".quiz-status");
+  const selected = [];
+  const shuffled = [...words];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+   const other = Math.floor(Math.random() * (i + 1));
+   [shuffled[i], shuffled[other]] = [shuffled[other], shuffled[i]];
   }
-  selected.forEach(word => addWord(answer, word));
-  shuffled.filter(word => !selected.includes(word)).forEach(word => addWord(choices, word));
-  action.disabled = selected.length !== shuffled.length;
- }
+  if (shuffled.every((word, i) => word === words[i])) shuffled.push(shuffled.shift());
 
- function showQuestion() {
-  const words = questions[questionIndex];
-  shuffled = [...words];
-  for (let index = shuffled.length - 1; index > 0; index--) {
-   const other = Math.floor(Math.random() * (index + 1));
-   [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+  function render(focusWord) {
+   answer.replaceChildren();
+   choices.replaceChildren();
+
+   function addWord(row, word) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = word;
+    button.addEventListener("click", () => {
+     if (row === answer) selected.splice(selected.indexOf(word), 1);
+     else selected.push(word);
+     status.textContent = "";
+     render(word);
+     updateAction();
+    });
+    row.append(button);
+    if (word === focusWord) button.focus();
+   }
+
+   selected.forEach(word => addWord(answer, word));
+   shuffled.filter(word => !selected.includes(word)).forEach(word => addWord(choices, word));
   }
-  if (shuffled.every((word, index) => word === words[index])) shuffled.push(shuffled.shift());
-  selected = [];
-  correct = false;
-  progress.textContent = `第 ${questionIndex + 1} 問（全 ${questions.length} 問）`;
-  status.textContent = "";
-  action.textContent = "答え合わせ";
+
   render();
-  choices.firstElementChild.focus();
+  questionList.append(question);
+  return {
+   isFilled: () => selected.length === words.length,
+   check() {
+    const correct = words.every((word, i) => word === selected[i]);
+    status.textContent = correct ? "正解" : "もう一度";
+    return correct;
+   }
+  };
+ });
+
+ function updateAction() {
+  action.disabled = !exercises.every(exercise => exercise.isFilled());
  }
 
  action.addEventListener("click", () => {
-  if (correct) {
-   questionIndex++;
-   if (questionIndex < questions.length) showQuestion();
-   else {
-    dialog.close();
-    document.getElementById("nameInput").focus();
-   }
+  if (complete) {
+   dialog.close();
+   document.getElementById("nameInput").focus();
    return;
   }
-  if (!questions[questionIndex].every((word, index) => word === selected[index])) {
-   status.textContent = "順番が ちがいます。もう一度 やってみましょう。";
-   return;
+  complete = exercises.map(exercise => exercise.check()).every(Boolean);
+  if (complete) {
+   questionList.querySelectorAll("button").forEach(button => { button.disabled = true; });
+   action.textContent = "ホームへ";
   }
-  correct = true;
-  status.textContent = "正解です！";
-  action.textContent = questionIndex === questions.length - 1 ? "ホームへ" : "次の 問題へ";
-  render();
  });
  dialog.addEventListener("cancel", event => event.preventDefault());
  dialog.showModal();
- showQuestion();
 })();
 </script>
 <div id="nameModal" class="name-modal">
