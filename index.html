@@ -1211,13 +1211,14 @@ function preserveFeedPosition(feed){
  display:flex;
  flex-wrap:wrap;
  align-items:center;
- gap:4px;
+ gap:8px;
  min-height:36px;
 }
 #weekendQuiz .quiz-answer{border-bottom:1px solid var(--line);margin-bottom:4px}
 #weekendQuiz button{
+ --piece-padding:8px;
  min-height:36px;
- padding:4px 8px;
+ padding:4px var(--piece-padding);
  border:1px solid var(--line);
  border-radius:10px;
  background:var(--btn);
@@ -1226,13 +1227,15 @@ function preserveFeedPosition(feed){
  font-size:clamp(.875rem,3vw,1.1rem);
  cursor:pointer;
 }
+#weekendQuiz .quiz-single-character{min-width:calc(1.5em + 3 * var(--piece-padding) + 3px)}
+#weekendQuiz .quiz-yes-no{background:#e9f5fa}
 #weekendQuiz button:disabled{opacity:.5;cursor:default}
 #weekendQuiz button:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
 @media(max-width:400px){
  #weekendQuiz{max-width:none;padding:8px}
  #weekendQuiz .quiz-question{padding-inline:4px}
- #weekendQuiz .quiz-row{gap:3px}
- #weekendQuiz .quiz-row button{padding-inline:4px;font-size:.8125rem;white-space:nowrap}
+ #weekendQuiz .quiz-row{gap:6px}
+ #weekendQuiz .quiz-row button{--piece-padding:4px;font-size:.8125rem;white-space:nowrap}
 }
 </style>
 </head>
@@ -1291,6 +1294,8 @@ function preserveFeedPosition(feed){
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = word;
+    button.classList.toggle("quiz-single-character", [...word].length === 1);
+    button.classList.toggle("quiz-yes-no", word === "はい" || word === "いいえ");
     button.disabled = row === choices && !resetting && selected.length === words.length;
     button.addEventListener("click", () => {
      if (complete || resetting) return;
