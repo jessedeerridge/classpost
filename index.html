@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>きのう、よる、なにを しましたか。</title>
+<title>しゅうまつ、なにをしますか。</title>
 <style>
 *{box-sizing:border-box}
 :root{
@@ -352,7 +352,7 @@ padding:7px 10px;font:600 17px inherit;cursor:pointer;transition:.15s}
 }
 
 
-/* ===== で／へ いきました。は場所ボタンと同じ文字 ===== */
+/* ===== で／へ いきます。は場所ボタンと同じ文字 ===== */
 .inside-patterns .pattern{
  font-family:inherit !important;
  font-size:inherit !important;
@@ -546,7 +546,7 @@ padding:7px 10px;font:600 17px inherit;cursor:pointer;transition:.15s}
 }
 
 
-/* ひる／きのう／しゅうまつ 切り替え */
+/* ごご／よる／しゅうまつ 切り替え */
 .mode-switch-wrap{
  display:flex;
  justify-content:flex-start;
@@ -699,7 +699,7 @@ padding:7px 10px;font:600 17px inherit;cursor:pointer;transition:.15s}
 
 .inside-patterns,.patterns{margin-top:4px!important;padding-top:3px!important}
 
-.post{padding:10px 6px!important}
+.post{padding:4px 6px!important}
 .post-line,.posted-row{
  min-height:38px!important;
  padding-bottom:12px!important;
@@ -1127,48 +1127,6 @@ function preserveFeedPosition(feed){
  };
 }
 </script>
-<style>
-#nounArea.lunch-noun-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,600px);margin-left:auto;margin-right:auto;padding:6px!important;}
-.lunch-food-input{width:100%;min-width:0;padding:10px;border:1px solid #76a862;border-radius:7px;font:inherit;text-align:center;}
-</style>
-<style>
-.outing-choices{display:flex;justify-content:center;gap:4px;margin:5px 0 8px;padding:7px;border:1px solid #3688cd;border-radius:14px;background:#bfe8f7;}
-.outing-choice{flex:0 0 calc((100% - 12px)/4);}
-@media(max-width:700px){
- .outing-choices{gap:3px;padding:5px;border-radius:11px;}
- .outing-choice{flex-basis:calc((100% - 6px)/3);}
-}
-.outing-choices[hidden]{display:none;}
-.outing-choice{border-color:#3688cd;background:#fff;color:#24669e;display:flex;align-items:center;justify-content:center;flex:0 0 auto!important;}
-.outing-choice .jp{white-space:normal;line-height:1.3;}
-.outing-choice.active{background:#dceeff;border-color:#1767a8;}
-</style>
-<style>
-#nounArea.lunch-noun-area{margin-inline:auto!important;grid-template-columns:minmax(0,1fr)!important;width:min(100%,300px);}
-#verbArea.lunch-verb-area{display:flex;justify-content:center;}
-#verbArea.lunch-verb-area > .verb-choice{flex:0 0 calc((100% - 12px)/4);}
-@media(max-width:700px){
- #verbArea.lunch-verb-area > .verb-choice{flex-basis:calc((100% - 6px)/3);}
-}
-</style>
-<style>
-.posted-taste-phrase{position:relative;display:inline-flex;flex-direction:column;align-items:center;background:transparent;border:0}
-.feed .post .posted-row{display:block;margin-left:var(--post-text-inset,0px)}
-.feed .post .posted-taste{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
-.post-author{display:block;margin-bottom:4px;color:#555;font-size:13px}
-.feed .post .posted-taste .posted-body{transform:translateY(3px)}
-.feed .post .posted-taste .me-too-wrap{position:static!important;margin:0 0 0 6px!important;max-width:100%!important}
-.adjective-area.verb-area{background:#f5a33e;grid-template-columns:repeat(3,minmax(0,1fr))}
-.adjective-area[hidden]{display:none}
-.taste-area:has(.adjective-area:not([hidden])) .adjective-area{margin-top:0;border-radius:14px 14px 0 0}
-.taste-area:has(.adjective-area:not([hidden])) .taste-tokens{margin-top:0;border-radius:0 0 14px 14px}
-.taste-area{margin:10px 0 0;border:0;text-align:center}
-.taste-tokens.verb-area{background:#fff0d9;border:0;grid-template-columns:repeat(4,minmax(0,1fr))}
-.taste-tokens .verb-choice{display:flex;align-items:center;justify-content:center}
-.taste-result-row{display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px}
-.taste-result{min-height:1.5em;font-weight:600;color:#000}
-.taste-status{width:24px;font-size:24px;line-height:1;font-weight:700;color:#dc2626}
-</style>
 </head>
 <body>
 <div id="nameModal" class="name-modal">
@@ -1180,7 +1138,7 @@ function preserveFeedPosition(feed){
 
 <div id="partnerModal" class="partner-modal" aria-hidden="true">
  <div class="partner-box">
-  <div id="partnerTitle" class="partner-title">だれ と はなしましたか？</div>
+  <div id="partnerTitle" class="partner-title">だれ と はなしますか？</div>
   <div class="partner-choices">
    <button type="button" class="partner-choice" data-partner="ともだち">ともだち<span class="partner-cn">朋友</span></button>
    <button type="button" class="partner-choice" data-partner="かぞく">かぞく<span class="partner-cn">家人</span></button>
@@ -1194,15 +1152,16 @@ function preserveFeedPosition(feed){
  <button id="feedExpandBtn" class="feed-expand-btn" type="button" aria-label="展开投稿">▼</button>
 
  <div class="composer">
-  <div class="guide"><span id="modeGuideText">说说自己中午做了什么吧。</span></div>
+  <div class="guide"><span id="modeGuideText">发布一下自己晚上的安排吧。</span></div>
   <div class="mode-question-row">
 <div class="mode-switch-wrap">
   <div class="mode-switch" role="group" aria-label="時間帯切り替え">
-    <button type="button" id="lunchModeBtn" class="mode-switch-btn active" onclick="setActivityMode('lunch')">中午</button>
-    <button type="button" id="nightModeBtn" class="mode-switch-btn" onclick="setActivityMode('night')">昨天晚上</button>
+    <button type="button" id="afternoonModeBtn" class="mode-switch-btn" onclick="setActivityMode('afternoon')">下午</button>
+    <button type="button" id="nightModeBtn" class="mode-switch-btn active" onclick="setActivityMode('night')">晚上</button>
+    <button type="button" id="weekendModeBtn" class="mode-switch-btn" onclick="setActivityMode('weekend')">周末</button>
   </div>
 </div>
-<div class="question">おひる、どこへ いきましたか。</div>
+<div class="question">よる、なにをしますか。</div>
 </div>
 
   <div class="preview">
@@ -1229,11 +1188,6 @@ function preserveFeedPosition(feed){
     <span>を</span>
    </div>
    <div id="verbArea" class="verb-area"></div>
-   <div id="tasteArea" class="taste-area">
-    <div class="taste-result-row"><div id="tasteResult" class="taste-result" aria-live="polite"></div><span id="tasteStatus" class="taste-status" role="status"></span></div>
-   <div id="adjectiveArea" class="adjective-area verb-area" role="group" aria-label="形容詞" hidden></div>
-    <div id="tasteTokens" class="taste-tokens verb-area" role="group" aria-label="味の文を作る"></div>
-   </div>
    
   
   </div>
@@ -1246,7 +1200,7 @@ const places=[
  ["そと","外面"],["おみせ","商店"],["そとのおみせ","外面商店"],["がっこう","学校"],
  ["としょかん","图书馆"],["ショッピングモール","购物中心"],["しょくどう","食堂"],["スーパー","超市"],
  ["グラウンド","运动场"],["コート","球场"],["たいいくかん","体育馆"],["こうえん","公园"],
- ["カラオケ","卡拉OK"],["うち","家"],["りょこう","旅行"],["やまに のぼりました","爬山"],["でかけました","外出"]
+ ["カラオケ","卡拉OK"],["うち","家"],["りょこう","旅行"],["やまに のぼります","爬山"],["でかけます","外出"]
 ];
 const nouns=[
  ["ごはん","饭"],["ビール","啤酒"],["ジュース","果汁"],
@@ -1255,29 +1209,28 @@ const nouns=[
  ["りょうり","做饭"],["アルバイト","打工"],["パーティー","聚会"],["バーベキュー","烧烤"],
  ["スマホ","手机"],["アニメ","动漫"],["ドラマ","电视剧"],["えいが","电影"],
  ["まんが","漫画"],["しょうせつ","小说"],["おんがく","音乐"],["ふく","衣服"],
- ["おかし","零食"],["え","画"],["にほんご","日语"],["えいご","英语"],["しゅくだい","作业"],["しゃしん","照片"]
+ ["おかし","零食"],["え","画"],["にほんご","日语"],["えいご","英语"],["しゃしん","照片"]
 ];
 const verbs=[
- ["たべました。","吃","wo"],["のみました。","喝","wo"],["しました。","做","wo"],
- ["みました。","看","wo"],["ききました。","听","wo"],["よみました。","读","wo"],
- ["かいました。","买","wo"],["かきました。","写／画","wo"],["べんきょうしました。","学习","wo"],
- ["つくりました。","制作／做饭","wo"],["とりました。","拍（照片）／拿","wo"],
- ["かいものしました。","购物","other"],["うんどうしました。","运动","other"],
- ["あるきました。","走路","other"],["さんぽしました。","散步","other"],
- ["はしりました。","跑步","other"],["そうじしました。","打扫","other"],
- ["うたいました。","唱歌","other"],
+ ["たべます。","吃","wo"],["のみます。","喝","wo"],["します。","做","wo"],
+ ["みます。","看","wo"],["ききます。","听","wo"],["よみます。","读","wo"],
+ ["かいます。","买","wo"],["かきます。","写／画","wo"],["べんきょうします。","学习","wo"],
+ ["つくります。","制作／做饭","wo"],["とります。","拍（照片）／拿","wo"],
+ ["かいものします。","购物","other"],["うんどうします。","运动","other"],
+ ["あるきます。","走路","other"],["さんぽします。","散步","other"],
+ ["はしります。","跑步","other"],["そうじします。","打扫","other"],
+ ["うたいます。","唱歌","other"],
  
- ["～と あいました","和～见面","to"],["～と あそびました","一起玩","to"],
- ["～と はなしました","说话","to"],["～と でんわしました","打电话","to"]
+ ["～と あいます","和～见面","to"],["～と あそびます","一起玩","to"],
+ ["～と はなします","说话","to"],["～と でんわします","打电话","to"]
 ];
 let selectedVerb="";
 let selectedPartner="";
 let selectedNoun="";
-let lunchFoods=["",""];
 let selectedPlace="",selectedPattern="";
 let travelDestination="";
 let userName=localStorage.getItem("weekend_user_name_v1")||"";
-let posts=JSON.parse(localStorage.getItem("weekend3_posts_v1")||"[]");
+let posts=JSON.parse(localStorage.getItem("weekend_posts_v1")||"[]");
 
 function saveName(){
  const v=document.getElementById("nameInput").value.trim();
@@ -1288,37 +1241,33 @@ function saveName(){
 }
 function renderPlaces(){
  const box=document.getElementById("places");box.innerHTML="";
- const availablePlaces=activityMode==="lunch"?lunchPlaces.map(name=>places.find(p=>p[0]===name)):places;
- availablePlaces.forEach(([jp,cn])=>{
+ places.forEach(([jp,cn])=>{
   const b=document.createElement("button");
   b.className="choice"+(selectedPlace===jp?" selected":"");
-  b.innerHTML=`<span class="jp">${jp==="ショッピングモール"?"ショッピング<br>モール":jp}</span><span class="cn">${cn}</span>`;
-  b.disabled=!placeAllowed(jp);
-  b.classList.toggle("choice-disabled",b.disabled);
+  b.innerHTML=`<span class="jp">${jp}</span><span class="cn">${cn}</span>`;
   b.onclick=()=>selectPlace(jp);box.appendChild(b);
  });
 }
 
 /* 選択内容に合わせて、不自然な組み合わせを押せなくする */
 const nounVerbMap={
- "ごはん":["たべました。","つくりました。","かいました。"],
- "ビール":["のみました。","かいました。"],
- "ジュース":["のみました。","かいました。"],
- "バスケ":["しました。","みました。"],"サッカー":["しました。","みました。"],"卓球":["しました。","みました。"],"ビリヤード":["しました。","みました。"],
- "バレーボール":["しました。","みました。"],"バドミントン":["しました。","みました。"],"ゲーム":["しました。","みました。","かいました。"],"ダンス":["しました。","みました。"],
- "りょうり":["しました。","つくりました。"],"アルバイト":["しました。"],"パーティー":["しました。"],"バーベキュー":["しました。"],
- "スマホ":["みました。","かいました。"],"アニメ":["みました。"],"ドラマ":["みました。"],"えいが":["みました。"],
- "まんが":["よみました。","かいました。"],"しょうせつ":["よみました。","かいました。","かきました。"],
- "おんがく":["ききました。"],"ふく":["かいました。"],"おかし":["たべました。","かいました。","つくりました。"],
- "え":["かきました。","みました。"],"にほんご":["べんきょうしました。","ききました。","よみました。"],"えいご":["べんきょうしました。","ききました。","よみました。"],
- "しゅくだい":["しました。"],
- "しゃしん":["とりました。","みました。"]
+ "ごはん":["たべます。","つくります。","かいます。"],
+ "ビール":["のみます。","かいます。"],
+ "ジュース":["のみます。","かいます。"],
+ "バスケ":["します。","みます。"],"サッカー":["します。","みます。"],"卓球":["します。","みます。"],"ビリヤード":["します。","みます。"],
+ "バレーボール":["します。","みます。"],"バドミントン":["します。","みます。"],"ゲーム":["します。","みます。","かいます。"],"ダンス":["します。","みます。"],
+ "りょうり":["します。","つくります。"],"アルバイト":["します。"],"パーティー":["します。"],"バーベキュー":["します。"],
+ "スマホ":["みます。","かいます。"],"アニメ":["みます。"],"ドラマ":["みます。"],"えいが":["みます。"],
+ "まんが":["よみます。","かいます。"],"しょうせつ":["よみます。","かいます。","かきます。"],
+ "おんがく":["ききます。"],"ふく":["かいます。"],"おかし":["たべます。","かいます。","つくります。"],
+ "え":["かきます。","みます。"],"にほんご":["べんきょうします。","ききます。","よみます。"],"えいご":["べんきょうします。","ききます。","よみます。"],
+ "しゃしん":["とります。","みます。"]
 };
 const noNounVerbs=new Set([
- "かいものしました。","うんどうしました。","あるきました。","さんぽしました。",
- "はしりました。","そうじしました。","うたいました。",
+ "かいものします。","うんどうします。","あるきます。","さんぽします。",
+ "はしります。","そうじします。","うたいます。",
  
- "～と あいました","～と あそびました","～と はなしました","～と でんわしました"
+ "～と あいます","～と あそびます","～と はなします","～と でんわします"
 ]);
 
 /* 場所×名詞：可能性が少しでもある組み合わせは許可。
@@ -1354,9 +1303,9 @@ function nounFitsPlace(noun,place){
 /* 名詞単体では成立しても、その場所で「スポーツをする」だけは不自然な場合 */
 function comboFitsPlace(noun,verb,place){
  if(!place)return true;
- if(place==="しょくどう" && verb==="かいました。" && !["ごはん","ビール","ジュース"].includes(noun))return false;
- if(place==="しょくどう" && noun==="ダンス" && verb==="しました。")return false;
- if(verb==="しました。" && sportsNouns.has(noun) && ["りょう","しょくどう","スーパー","カラオケ"].includes(place)) return false;
+ if(place==="しょくどう" && verb==="かいます。" && !["ごはん","ビール","ジュース"].includes(noun))return false;
+ if(place==="しょくどう" && noun==="ダンス" && verb==="します。")return false;
+ if(verb==="します。" && sportsNouns.has(noun) && ["りょう","しょくどう","スーパー","カラオケ"].includes(place)) return false;
  return true;
 }
 
@@ -1371,15 +1320,15 @@ function verbFitsNoun(verb,noun){
 }
 function verbFitsPlace(verb,place){
  if(!place)return true;
- if(["たいいくかん","コート"].includes(place) && new Set(["かいものしました。","そうじしました。","うたいました。","～と でんわしました","～と あいました"]).has(verb))return false;
- if(place==="スーパー" && verb==="たべました。")return false;
- if(verb==="かいました。" && ["カラオケ","コート","たいいくかん","グラウンド","うち","としょかん"].includes(place))return false;
- if(place==="カラオケ" && new Set(["うんどうしました。","かいものしました。","あるきました。","さんぽしました。","はしりました。","そうじしました。","～と でんわしました","～と あいました"]).has(verb))return false;
+ if(["たいいくかん","コート"].includes(place) && new Set(["かいものします。","そうじします。","うたいます。","～と でんわします","～と あいます"]).has(verb))return false;
+ if(place==="スーパー" && verb==="たべます。")return false;
+ if(verb==="かいます。" && ["カラオケ","コート","たいいくかん","グラウンド","うち","としょかん"].includes(place))return false;
+ if(place==="カラオケ" && new Set(["うんどうします。","かいものします。","あるきます。","さんぽします。","はしります。","そうじします。","～と でんわします","～と あいます"]).has(verb))return false;
  /* 場所が意味上ほぼ決まる動詞だけ制限する */
- if(verb==="やまに のぼりました。")return place==="やま";
+ if(verb==="やまに のぼります。")return place==="やま";
  
- if(verb==="つくりました。" && ["りょう","としょかん","スーパー"].includes(place))return false;
- if(verb==="かいました。" && ["りょう","としょかん"].includes(place))return false;
+ if(verb==="つくります。" && ["りょう","としょかん","スーパー"].includes(place))return false;
+ if(verb==="かいます。" && ["りょう","としょかん"].includes(place))return false;
  return true;
 }
 function hasAvailableVerbForNoun(noun){
@@ -1391,13 +1340,6 @@ function hasAvailableVerbForNoun(noun){
  );
 }
 function refreshCompatibility(){
- if(activityMode==="lunch"){
-   document.querySelectorAll("#verbArea .verb-choice").forEach(btn=>{
-     btn.disabled=false;
-     btn.classList.remove("choice-disabled");
-   });
-   return;
- }
  document.querySelectorAll("#nounArea .noun-choice").forEach(btn=>{
    const n=btn.dataset.value;
    const placeOK=nounFitsPlace(n,selectedPlace);
@@ -1423,28 +1365,6 @@ function refreshCompatibility(){
 function renderNouns(){
  const area=document.getElementById("nounArea");
  area.innerHTML="";
- area.classList.toggle("lunch-noun-area",activityMode==="lunch");
- if(activityMode==="lunch"){
-   lunchFoods.forEach((value,index)=>{
-     const input=document.createElement("input");
-     input.id="lunchFoodInput"+(index+1);
-     input.className="lunch-food-input";
-     input.type="text";
-     input.maxLength=80;
-     input.placeholder=index===1?"（可以不填）":"请输入食物名称（可以用中文）";
-     input.setAttribute("aria-label","食物"+(index+1)+"：请输入食物名称（可以用中文）"+(index===1?"（可以不填）":""));
-     input.value=value;
-     input.addEventListener("input",()=>{
-       lunchFoods[index]=input.value;
-       selectedNoun=lunchFoods.map(name=>name.trim()).filter(Boolean).join("と");
-       updateNounPreview();
-       refreshPostButton();
-     });
-     area.appendChild(input);
-   });
-   selectedNoun=lunchFoods.map(name=>name.trim()).filter(Boolean).join("と");
-   return;
- }
  nouns.forEach(([jp,cn])=>{
    const b=document.createElement("button");
    b.className="choice noun-choice"+(selectedNoun===jp?" selected":"");
@@ -1518,75 +1438,15 @@ function updateVerbPreview(){
  }
  updatePreview();
 }
-const adjectives=[
- {jp:"おいしい",cn:"好吃",stem:"おいし",positive:"很好吃",negative:"不好吃"},
- {jp:"たのしい",cn:"开心",stem:"たのし",positive:"很开心",negative:"不开心"},
- {jp:"おもしろい",cn:"有趣",stem:"おもしろ",positive:"很有趣",negative:"没意思"},
- {jp:"むずかしい",cn:"难",stem:"むずかし",positive:"很难",negative:"不难"},
- {jp:"ひま",cn:"空闲",stem:"ひま",na:true,positive:"很空闲",negative:"不空闲"},
- {jp:"たいへん",cn:"辛苦",stem:"たいへん",na:true,positive:"很辛苦",negative:"不辛苦"}
-];
-let selectedAdjective=null;
-function adjectiveSentences(a){if(!a)return [];return a.na?[a.stem+"でした",a.stem+"じゃなかったです"]:[a.stem+"かったです",a.stem+"くなかったです"];}
-const tasteTranslations=Object.fromEntries(adjectives.flatMap(a=>adjectiveSentences(a).map((sentence,i)=>[sentence,i?a.negative:a.positive])));
-function currentAdjective(){return activityMode==="night"?selectedAdjective:adjectives[0];}
-function currentTasteSentences(){return adjectiveSentences(currentAdjective());}
-let tasteParts=[];
-let tasteErrorTimer;
-const tasteEndings=["かった","です","く","なかった"];
-for(let i=tasteEndings.length-1;i>0;i--){
- const j=Math.floor(Math.random()*(i+1));
- [tasteEndings[i],tasteEndings[j]]=[tasteEndings[j],tasteEndings[i]];
-}
-function currentTasteTokens(){const a=currentAdjective();if(!a)return [];return a.na?[a.stem,...tasteEndings.map(token=>token==="かった"?"でした":token==="く"?"じゃ":token)]:[a.stem,"い",...tasteEndings];}
-function needsTaste(){return activityMode==="night" || ["たべました。","かいました。"].includes(selectedVerb);}
-function tasteComplete(){return currentTasteSentences().includes(tasteParts.join(""));}
-function chooseTaste(part){
- const candidate=tasteParts.join("")+part;
- if(!currentTasteSentences().some(sentence=>sentence.startsWith(candidate))){
-   tasteParts=[];
-   renderTaste();
-   refreshPostButton();
-   const status=document.getElementById("tasteStatus");
-   clearTimeout(tasteErrorTimer);
-   status.textContent="×";
-   tasteErrorTimer=setTimeout(()=>{status.textContent="";},1000);
-   return;
- }
- tasteParts.push(part);renderTaste();refreshPostButton();
-}
-function renderTaste(){
- const selector=document.getElementById("adjectiveArea");selector.hidden=activityMode!=="night";selector.replaceChildren();
- for(const adjective of adjectives){
-   const button=document.createElement("button");button.type="button";
-   button.className="choice verb-choice"+(adjective===selectedAdjective?" selected":"");
-   button.innerHTML=`<span class="jp">${adjective.jp}</span><span class="cn">${adjective.cn}</span>`;
-   button.onclick=()=>{if(selectedAdjective!==adjective){selectedAdjective=adjective;tasteParts=[];}renderTaste();refreshPostButton();};
-   selector.appendChild(button);
- }
-
- const area=document.getElementById("tasteArea");
- area.hidden=false;
- document.getElementById("tasteResult").textContent=currentAdjective()?tasteParts.join("")+(tasteComplete()?"。":""):"";
- document.getElementById("tasteStatus").textContent="";
- const tokens=document.getElementById("tasteTokens");tokens.replaceChildren();
- for(const part of currentTasteTokens()){
-   const button=document.createElement("button");button.type="button";button.className="choice verb-choice";
-   const label=document.createElement("span");label.className="jp";label.textContent=part;button.appendChild(label);
-   button.onclick=()=>chooseTaste(part);tokens.appendChild(button);
- }
-}
 function renderVerbs(){
- renderTaste();
  const area=document.getElementById("verbArea");
  if(!area)return;
- area.classList.toggle("lunch-verb-area",activityMode==="lunch");
  area.innerHTML="";
- verbs.filter(([jp])=>activityMode!=="lunch" || jp in lunchVerbs).forEach(([jp,cn,type])=>{
+ verbs.forEach(([jp,cn,type])=>{
    const b=document.createElement("button");
    b.className="choice verb-choice"+(selectedVerb===jp?" selected":"");
    b.dataset.value=jp;
-   b.innerHTML=`<span class="jp">${activityMode==="lunch"?lunchVerbs[jp]:jp.replace(/。$/,"")}</span><span class="cn">${cn}</span>`;
+   b.innerHTML=`<span class="jp">${jp.replace(/。$/,"")}</span><span class="cn">${cn}</span>`;
    b.onclick=()=>{
      if(b.disabled)return;
      if(type==="to"){
@@ -1626,24 +1486,23 @@ function renderSecondStage(){
  const secondDe=document.getElementById("secondDe");
  if(secondDe)secondDe.style.display="";
  if(placeEl)placeEl.style.display="inline-flex";
- if(selectedPlace==="りょこう" || selectedPlace==="でかけました"){
+ if(selectedPlace==="りょこう" || selectedPlace==="でかけます"){
    updateTravelSecondPlace();
- }else if(selectedPlace==="やまに のぼりました"){
+ }else if(selectedPlace==="やまに のぼります"){
    placeEl.innerHTML=`<span>やま</span><span class="preview-cn">山</span>`;
  }else{
    placeEl.innerHTML=`<span>${selectedPlace}</span><span class="preview-cn">${found?found[1]:""}</span>`;
  }
 }
 function selectPlace(v){
- if(!placeAllowed(v))return;
- if(v!==selectedPlace && (v==="りょこう"||v==="でかけました"))travelDestination="";
+ if(v!==selectedPlace && (v==="りょこう"||v==="でかけます"))travelDestination="";
  selectedPlace=v;
  if(selectedNoun && !nounFitsPlace(selectedNoun,v)) selectedNoun="";
  if(selectedNoun && selectedVerb && !comboFitsPlace(selectedNoun,selectedVerb,v)) selectedVerb="";
  if(selectedVerb && !verbFitsPlace(selectedVerb,v)) selectedVerb="";
  selectedNoun="";
  selectedVerb="";
- selectedPattern=v==="うち"?"かえりました":(v==="やまに のぼりました"?"のぼりました":(v==="でかけました"?"でかけました":(v==="りょう"?"で":"へいきました")));
+ selectedPattern=v==="うち"?"かえります":(v==="やまに のぼります"?"のぼります":(v==="でかけます"?"でかけます":(v==="りょう"?"で":"へいきます")));
  renderPlaces();
  updatePatterns();
  updatePreview();
@@ -1673,10 +1532,10 @@ function updatePreview(){
  let wo=document.getElementById("upperDormWo");
  let travelInput=document.getElementById("travelDestinationInput");
 
- if(selectedPlace==="りょこう" || selectedPlace==="でかけました"){
-   const isOuting=selectedPlace==="でかけました";
+ if(selectedPlace==="りょこう" || selectedPlace==="でかけます"){
+   const isOuting=selectedPlace==="でかけます";
    placeCard.style.display="inline-flex";
-   placeJp.textContent=isOuting?"でかけました。":"りょこう";
+   placeJp.textContent=isOuting?"でかけます。":"りょこう";
    placeCn.textContent=isOuting?"外出":"旅行";
    if(!travelInput){
      travelInput=document.createElement("input");
@@ -1693,12 +1552,12 @@ function updatePreview(){
      pat.insertAdjacentElement("afterend",travelInput);
      const go2=document.createElement("span");
      go2.id="travelGoText";
-     go2.textContent="へ いきました。";
+     go2.textContent="へ いきます。";
      travelInput.insertAdjacentElement("afterend",go2);
    }
    travelInput.style.display="inline-block";
    const go2=document.getElementById("travelGoText"); if(go2)go2.style.display="inline";
-   pat.textContent=isOuting?"":"へ いきました。";
+   pat.textContent=isOuting?"":"へ いきます。";
    const vc=document.getElementById("upperDormVerb"); if(vc)vc.remove();
    if(noun)noun.remove();
    if(wo)wo.remove();
@@ -1714,21 +1573,21 @@ function updatePreview(){
  placeJp.textContent=selectedPlace||"＿＿";
  placeCn.textContent=found?found[1]:"";
 
- if(selectedPlace==="やまに のぼりました"){
+ if(selectedPlace==="やまに のぼります"){
    const vc=document.getElementById("upperDormVerb"); if(vc)vc.remove();
    if(noun)noun.remove(); if(wo)wo.remove();
    placeJp.textContent="やま"; placeCn.textContent="山";
-   pat.textContent="に のぼりました。";
- }else if(selectedPlace==="でかけました"){
+   pat.textContent="に のぼります。";
+ }else if(selectedPlace==="でかけます"){
    const vc=document.getElementById("upperDormVerb"); if(vc)vc.remove();
    if(noun)noun.remove(); if(wo)wo.remove();
-   placeJp.textContent="でかけました。"; placeCn.textContent="外出";
+   placeJp.textContent="でかけます。"; placeCn.textContent="外出";
    pat.textContent="";
  }else if(selectedPlace==="うち"){
    const vc=document.getElementById("upperDormVerb"); if(vc)vc.remove();
    if(noun)noun.remove();
    if(wo)wo.remove();
-   pat.textContent="へ かえりました。";
+   pat.textContent="へ かえります。";
  }else if(selectedPlace==="りょう"){
    pat.textContent="で";
    let deHint=document.getElementById("firstStageDeHint");
@@ -1776,31 +1635,12 @@ function updatePreview(){
    const vc=document.getElementById("upperDormVerb"); if(vc)vc.remove();
    if(noun)noun.remove();
    if(wo)wo.remove();
-   pat.textContent=selectedPattern==="へいきました"?"へ いきました。":(selectedPattern||"＿＿＿＿");
+   pat.textContent=selectedPattern==="へいきます"?"へ いきます。":(selectedPattern||"＿＿＿＿");
  }
  refreshPostButton();
- updateLunchFoodTags();
-}
-function updateLunchFoodTags(){
- document.querySelectorAll(".lunch-food-extra").forEach(el=>el.remove());
- if(activityMode!=="lunch")return;
- const foods=lunchFoods.map(name=>name.trim()).filter(Boolean);
- for(const [cardId,textId] of [["upperDormNoun","upperDormNounJp"],["secondInlineNoun","secondInlineNounJp"]]){
-   const first=document.getElementById(cardId),text=document.getElementById(textId);
-   if(!first||!text)continue;
-   text.textContent=foods[0]||"";
-   if(foods.length<2)continue;
-   const separator=document.createElement("span");
-   separator.className="lunch-food-extra";
-   separator.textContent="と";
-   const second=document.createElement("span");
-   second.className="preview-place lunch-food-extra";
-   second.textContent=foods[1];
-   first.after(separator,second);
- }
 }
 function updateTravelSecondPlace(){
- if(selectedPlace!=="りょこう" && selectedPlace!=="でかけました")return;
+ if(selectedPlace!=="りょこう" && selectedPlace!=="でかけます")return;
  const placeEl=document.getElementById("secondPlace");
  const secondLine=document.getElementById("secondPlaceLine");
  if(secondLine)secondLine.style.visibility="visible";
@@ -1815,49 +1655,27 @@ function updateTravelSecondPlace(){
 function refreshPostButton(){
  const btn=document.getElementById("postBtn");
  if(!btn)return;
- btn.classList.remove("choice-disabled");
- const placeOK=!!selectedPlace && placeAllowed(selectedPlace);
+ const placeOK=!!selectedPlace;
  const verbOK=!!selectedVerb;
- const destinationOK=!["りょこう","でかけました"].includes(selectedPlace) || !!travelDestination;
- btn.disabled=!(placeOK && verbOK && destinationOK && (!needsTaste() || tasteComplete()) && (activityMode!=="lunch" || lunchReady()));
+ const destinationOK=!["りょこう","でかけます"].includes(selectedPlace) || !!travelDestination;
+ btn.disabled=!(placeOK && verbOK && destinationOK);
 }
 
-let activityMode="lunch";
-function placeAllowed(place){
- if(activityMode==="lunch")return lunchPlaces.includes(place);
- return places.some(([name])=>name===place);
-}
-const lunchPlaces=["りょう","そと","おみせ","そとのおみせ","しょくどう","ショッピングモール"];
-const lunchVerbs={"たべました。":"たべました","かいました。":"かいました"};
-function lunchReady(){return lunchPlaces.includes(selectedPlace) && Object.hasOwn(lunchVerbs,selectedVerb) && !!lunchFoods[0].trim();}
+let activityMode="night";
 function setActivityMode(mode){
- const changed=activityMode!==mode;
  activityMode=mode;
- if(changed){
-   lunchFoods=["",""];
-   selectedPlace="";selectedPattern="";selectedNoun="";selectedVerb="";selectedPartner="";travelDestination="";
-   closePartnerModal();
- }
- for(const name of ["lunch","night"]){
+ for(const name of ["afternoon","night","weekend"]){
    document.getElementById(name+"ModeBtn")?.classList.toggle("active",mode===name);
  }
  const guide=document.getElementById("modeGuideText");
- if(guide)guide.textContent={lunch:"说说自己中午做了什么吧。",night:"说说自己昨天晚上做了什么吧。"}[mode];
+ if(guide)guide.textContent={afternoon:"发布一下自己下午的安排吧。",night:"发布一下自己晚上的安排吧。",weekend:"发布一下自己的周末安排吧。"}[mode];
  const question=document.querySelector(".question");
- if(question)question.textContent={lunch:"おひる、どこへ いきましたか。",night:"きのう、よる、なにを しましたか。"}[mode];
- renderPlaces();updatePatterns();updatePreview();renderSecondStage();refreshPostButton();
+ if(question)question.textContent={afternoon:"ごご、なにをしますか。",night:"よる、なにをしますか。",weekend:"しゅうまつ、なにをしますか。"}[mode];
 }
 
 function layoutMeTooButtons(){
  requestAnimationFrame(()=>{
   document.querySelectorAll(".post").forEach(post=>{
-   const author=post.querySelector(".post-author");
-   if(author?.firstChild?.nodeType===Node.TEXT_NODE){
-     const prefix=document.createRange();
-     prefix.setStart(author.firstChild,0);
-     prefix.setEnd(author.firstChild,author.textContent.startsWith("（")?1:0);
-     post.style.setProperty("--post-text-inset",prefix.getBoundingClientRect().width+"px");
-   }
    const wrap=post.querySelector(".me-too-wrap");
    const rows=[...post.querySelectorAll(".posted-row")];
    const name=rows[0]?.querySelector(".posted-name");
@@ -1894,10 +1712,6 @@ function layoutMeTooButtons(){
      wrap.insertBefore(count,wrap.firstChild);
    }
 
-   if(post.querySelector(".posted-taste")){
-     wrap.style.visibility="";
-     return;
-   }
    const lastRow=rows[rows.length-1];
    const content=[...lastRow.children].filter(el=>{
      const cs=getComputedStyle(el);
@@ -1936,31 +1750,31 @@ function layoutMeTooButtons(){
 window.addEventListener("resize",layoutMeTooButtons);
 window.addEventListener("orientationchange",layoutMeTooButtons);
 function postWeekend(){
- if(!selectedPlace||!selectedPattern||!userName||!placeAllowed(selectedPlace))return;
+ if(!selectedPlace||!selectedPattern||!userName)return;
  const lastThree=posts.slice(-3);
  if(lastThree.length===3 && lastThree.every(p=>p.author===userName)){
    alert("发了这么多，谢谢你！");
    return;
  }
- if(!selectedVerb || (activityMode==="lunch" && !lunchReady()) || (needsTaste() && !tasteComplete()))return;
- if(["りょこう","でかけました"].includes(selectedPlace) && !travelDestination)return;
+ if(!selectedVerb)return;
+ if(["りょこう","でかけます"].includes(selectedPlace) && !travelDestination)return;
  
 
  let lines=[];
- if(selectedPlace==="やまに のぼりました"){
-   const line1="やまに のぼりました。";
+ if(selectedPlace==="やまに のぼります"){
+   const line1="やまに のぼります。";
    let line2="やまで";
    if(selectedNoun) line2+=selectedNoun+"を";
    if(selectedVerb) line2+=selectedVerb;
    lines=[line1,line2];
- }else if(selectedPlace==="でかけました"){
-   const line1="でかけました。"+(travelDestination?travelDestination+"へ いきました。":"");
+ }else if(selectedPlace==="でかけます"){
+   const line1="でかけます。"+(travelDestination?travelDestination+"へ いきます。":"");
    let line2=(travelDestination?travelDestination:"")+"で";
    if(selectedNoun) line2+=selectedNoun+"を";
    if(selectedVerb) line2+=selectedVerb;
    lines=[line1,line2];
  }else if(selectedPlace==="うち"){
-   const line1="うちへ かえりました。";
+   const line1="うちへ かえります。";
    let line2="うちで";
    if(selectedNoun) line2+=selectedNoun+"を";
    if(selectedVerb) line2+=selectedVerb;
@@ -1971,32 +1785,27 @@ function postWeekend(){
    if(selectedVerb) line+=selectedVerb;
    lines=[line];
  }else if(selectedPlace==="りょこう"){
-   const line1="りょこうへ いきました。"+(travelDestination?travelDestination+"へ いきました。":"");
+   const line1="りょこうへ いきます。"+(travelDestination?travelDestination+"へ いきます。":"");
    let line2=(travelDestination?travelDestination:"")+"で";
    if(selectedNoun) line2+=selectedNoun+"を";
    if(selectedVerb) line2+=selectedVerb;
    lines=[line1,line2];
  }else{
-   const line1=selectedPlace+"へ いきました。";
+   const line1=selectedPlace+"へ いきます。";
    let line2=selectedPlace+"で";
    if(selectedNoun) line2+=selectedNoun+"を";
    if(selectedVerb) line2+=selectedVerb;
    lines=[line1,line2];
  }
 
- if(needsTaste())lines.push(tasteParts.join("")+"。");
  posts.push({
-   taste:needsTaste()?tasteParts.join(""):"",
    id:Date.now(), author:userName, mode:activityMode, lines,
-   place:selectedPlace, destination:(selectedPlace==="りょこう"||selectedPlace==="でかけました")?travelDestination:"",
-   foods:activityMode==="lunch"?lunchFoods.map(name=>name.trim()).filter(Boolean):[],
+   place:selectedPlace, destination:(selectedPlace==="りょこう"||selectedPlace==="でかけます")?travelDestination:"",
    noun:selectedNoun, verb:(selectedPartner&&selectedVerb.startsWith("～と")?selectedVerb.replace(/^～と\s*/,""):selectedVerb),partner:selectedPartner, pattern:selectedPattern, meTooCount:0
  });
- localStorage.setItem("weekend3_posts_v1",JSON.stringify(posts));
+ localStorage.setItem("weekend_posts_v1",JSON.stringify(posts));
  syncPostToDB(posts[posts.length-1]);
  renderPosts(); layoutMeTooButtons(); forceMeTooCountTopRight();
-
- tasteParts=[];
 
  /* 投稿したら投稿欄を下へ展開 */
  const feed=document.getElementById("feed");
@@ -2006,11 +1815,10 @@ function postWeekend(){
    if(feedBtn)feedBtn.textContent="▲";
  }
 
- lunchFoods=["",""];
  selectedPlace=""; selectedPattern=""; selectedNoun=""; selectedVerb=""; selectedPartner=""; travelDestination="";
  renderPlaces(); updatePatterns(); updatePreview(); renderSecondStage();
 }
-const METOO_KEY="weekend3_metoo_by_name_v1";
+const METOO_KEY="weekend_metoo_by_name_v1";
 function meTooMap(){try{return JSON.parse(localStorage.getItem(METOO_KEY))||{}}catch{return {}}}
 function meTooKey(id){return userName+"::"+id}
 function hasMeToo(id){return !!meTooMap()[meTooKey(id)]}
@@ -2026,7 +1834,7 @@ function toggleMeToo(id){
  if(p.meTooCount==null)p.meTooCount=Array.isArray(p.meToo)?p.meToo.length:0;
  p.meTooCount++;
  incrementMeTooDB(id);
- localStorage.setItem("weekend3_posts_v1",JSON.stringify(posts));
+ localStorage.setItem("weekend_posts_v1",JSON.stringify(posts));
  renderPosts(); layoutMeTooButtons(); forceMeTooCountTopRight();
 }
 function enableAdminLongPress(el,postId){
@@ -2042,7 +1850,7 @@ function enableAdminLongPress(el,postId){
      if(confirm("この投稿を削除しますか？（确定删除这条投稿吗？）")){
        posts=posts.filter(p=>p.id!==postId);
        syncDeleteFromDB(postId);
-       localStorage.setItem("weekend3_posts_v1",JSON.stringify(posts));
+       localStorage.setItem("weekend_posts_v1",JSON.stringify(posts));
        renderPosts(); layoutMeTooButtons(); forceMeTooCountTopRight();
      }
    },750);
@@ -2072,12 +1880,7 @@ function renderPosts(){
      const nounCn=nounFound?nounFound[1]:"";
      const verbCn=verbFound?verbFound[1]:"";
 
-     const escapeText=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-     const card=(jp,cn)=>`<span class="posted-card"><span>${escapeText(String(jp||"").replace(/。+$/,""))}</span><span class="posted-cn">${escapeText(cn)}</span></span>`;
-     const foods=Array.isArray(p.foods)?p.foods.map(food=>String(food??"").trim()).filter(Boolean):[];
-     const foodCards=foods.length
-       ?foods.map(food=>card(food,"")).join("<span>と</span>")
-       :(p.noun?card(p.noun,nounCn):"");
+     const card=(jp,cn)=>`<span class="posted-card"><span>${String(jp||"").replace(/。+$/,"")}</span><span class="posted-cn">${cn}</span></span>`;
      const partnerCnMap={"ともだち":"朋友","かぞく":"家人","こいびと":"恋人"};
      const postedVerb=()=>{
        if(!p.verb)return "";
@@ -2088,49 +1891,37 @@ function renderPosts(){
        return verbCard+"<span>。</span>";
      };
      const name=`<span class="posted-name">${p.author?`（${p.author}）`:""}</span>`;
-     const modePrefix=`<span class="posted-mode-prefix">${p.mode==="lunch"?"おひる、":p.mode==="night"?"きのう、よる、":"しゅうまつ、"}</span>`;
+     const modePrefix=`<span class="posted-mode-prefix">${p.mode==="afternoon"?"ごご、":p.mode==="night"?"よる、":"しゅうまつ、"}</span>`;
 
-     if(p.place==="やまに のぼりました"){
-       const row1=`<div class="posted-row">${name}${modePrefix}${card("やま","山")}<span>に のぼりました。</span></div>`;
-       const row2=`<div class="posted-row posted-row-second"><span class="posted-name posted-name-spacer">${p.author?`（${p.author}）`:""}</span>${card("やま","山")}<span>で</span>${foodCards}${p.noun?"<span>を</span>":""}${postedVerb()}</div>`;
+     if(p.place==="やまに のぼります"){
+       const row1=`<div class="posted-row">${name}${modePrefix}${card("やま","山")}<span>に のぼります。</span></div>`;
+       const row2=`<div class="posted-row posted-row-second"><span class="posted-name posted-name-spacer">${p.author?`（${p.author}）`:""}</span>${card("やま","山")}<span>で</span>${p.noun?card(p.noun,nounCn):""}${p.noun?"<span>を</span>":""}${postedVerb()}</div>`;
        d.innerHTML=row1+row2;
-     }else if(p.place==="でかけました"){
+     }else if(p.place==="でかけます"){
        const dest=p.destination?`<span class="posted-card posted-destination"><span>${p.destination}</span></span>`:"";
-       const row1=`<div class="posted-row">${name}${modePrefix}${card("でかけました。","外出")}${dest}<span>へ いきました。</span></div>`;
-       const row2=`<div class="posted-row posted-row-second"><span class="posted-name posted-name-spacer">${p.author?`（${p.author}）`:""}</span>${dest}<span>で</span>${foodCards}${p.noun?"<span>を</span>":""}${postedVerb()}</div>`;
+       const row1=`<div class="posted-row">${name}${modePrefix}${card("でかけます。","外出")}${dest}<span>へ いきます。</span></div>`;
+       const row2=`<div class="posted-row posted-row-second"><span class="posted-name posted-name-spacer">${p.author?`（${p.author}）`:""}</span>${dest}<span>で</span>${p.noun?card(p.noun,nounCn):""}${p.noun?"<span>を</span>":""}${postedVerb()}</div>`;
        d.innerHTML=row1+row2;
      }else if(p.place==="うち"){
-       const row1=`<div class="posted-row">${name}${modePrefix}${card("うち",placeCn)}<span>へ かえりました。</span></div>`;
-       const row2=`<div class="posted-row posted-row-second"><span class="posted-name posted-name-spacer">${p.author?`（${p.author}）`:""}</span>${card("うち",placeCn)}<span>で</span>${foodCards}${p.noun?"<span>を</span>":""}${postedVerb()}</div>`;
+       const row1=`<div class="posted-row">${name}${modePrefix}${card("うち",placeCn)}<span>へ かえります。</span></div>`;
+       const row2=`<div class="posted-row posted-row-second"><span class="posted-name posted-name-spacer">${p.author?`（${p.author}）`:""}</span>${card("うち",placeCn)}<span>で</span>${p.noun?card(p.noun,nounCn):""}${p.noun?"<span>を</span>":""}${postedVerb()}</div>`;
        d.innerHTML=row1+row2;
      }else if(p.place==="りょう"){
-       d.innerHTML=`<div class="posted-row">${name}${modePrefix}${card("りょう",placeCn)}<span>で</span>${foodCards}${p.noun?"<span>を</span>":""}${postedVerb()}</div>`;
+       d.innerHTML=`<div class="posted-row">${name}${modePrefix}${card("りょう",placeCn)}<span>で</span>${p.noun?card(p.noun,nounCn):""}${p.noun?"<span>を</span>":""}${postedVerb()}</div>`;
      }else if(p.place==="りょこう"){
        const dest=p.destination?`<span class="posted-card posted-destination"><span>${p.destination}</span></span>`:"";
-       const row1=`<div class="posted-row">${name}${modePrefix}${card("りょこう","旅行")}<span>へ いきました。</span>${dest}<span>へ いきました。</span></div>`;
-       const row2=`<div class="posted-row posted-row-second"><span class="posted-name posted-name-spacer">${p.author?`（${p.author}）`:""}</span>${dest}<span>で</span>${foodCards}${p.noun?"<span>を</span>":""}${postedVerb()}</div>`;
+       const row1=`<div class="posted-row">${name}${modePrefix}${card("りょこう","旅行")}<span>へ いきます。</span>${dest}<span>へ いきます。</span></div>`;
+       const row2=`<div class="posted-row posted-row-second"><span class="posted-name posted-name-spacer">${p.author?`（${p.author}）`:""}</span>${dest}<span>で</span>${p.noun?card(p.noun,nounCn):""}${p.noun?"<span>を</span>":""}${postedVerb()}</div>`;
        d.innerHTML=row1+row2;
      }else{
-       const row1=`<div class="posted-row">${name}${modePrefix}${card(p.place,placeCn)}<span>へ いきました。</span></div>`;
-       const row2=`<div class="posted-row posted-row-second"><span class="posted-name posted-name-spacer">${p.author?`（${p.author}）`:""}</span>${card(p.place,placeCn)}<span>で</span>${foodCards}${p.noun?"<span>を</span>":""}${postedVerb()}</div>`;
+       const row1=`<div class="posted-row">${name}${modePrefix}${card(p.place,placeCn)}<span>へ いきます。</span></div>`;
+       const row2=`<div class="posted-row posted-row-second"><span class="posted-name posted-name-spacer">${p.author?`（${p.author}）`:""}</span>${card(p.place,placeCn)}<span>で</span>${p.noun?card(p.noun,nounCn):""}${p.noun?"<span>を</span>":""}${postedVerb()}</div>`;
        d.innerHTML=row1+row2;
      }
    }else{
      d.textContent=(p.author?`（${p.author}）`:"")+(p.text||"");
    }
 
-   if(Object.hasOwn(tasteTranslations,p.taste)){
-     const row=document.createElement("div");row.className="posted-row posted-row-second posted-taste";
-     const name=document.createElement("span");name.className="posted-name posted-name-spacer";
-     name.textContent=p.author?`（${p.author}）`:"";
-     const card=document.createElement("span");card.className="posted-taste-phrase";
-     const jp=document.createElement("span");jp.textContent=p.taste;
-     const cn=document.createElement("span");cn.className="posted-cn";
-     cn.textContent=tasteTranslations[p.taste];
-     card.append(jp,cn);
-     const period=document.createElement("span");period.textContent="。";
-     row.append(name,card,period);d.appendChild(row);
-   }
    {
      const verbText=p.verb||"";
      if(p.meTooCount==null)p.meTooCount=Array.isArray(p.meToo)?p.meToo.length:0;
@@ -2158,11 +1949,6 @@ function renderPosts(){
      });
      row.appendChild(body);
    });
-   const author=d.querySelector(".posted-row .posted-name:not(.posted-name-spacer)");
-   if(author){author.className="post-author";d.prepend(author);}
-   d.querySelectorAll(".posted-name-spacer").forEach(spacer=>spacer.remove());
-   const tasteRow=d.querySelector(".posted-taste");
-   if(tasteRow)tasteRow.appendChild(d.querySelector(".me-too-wrap"));
    d.dataset.id=p.id;
    feed.appendChild(d);
  });
@@ -2227,7 +2013,7 @@ const firebaseConfig={
 };
 let db=null, dbRef=null, dbSet=null, dbRemove=null, dbOnValue=null, dbRunTransaction=null;
 let firebaseReady=false;
-const DB_POSTS_PATH="weekend3Sentence/posts";
+const DB_POSTS_PATH="weekendSentence/posts";
 
 async function initFirebaseSync(){
  try{
@@ -2266,7 +2052,7 @@ async function initFirebaseSync(){
    }
 
    posts=remote.sort((a,b)=>Number(a.createdAt||a.id||0)-Number(b.createdAt||b.id||0));
-   localStorage.setItem("weekend3_posts_v1",JSON.stringify(posts));
+   localStorage.setItem("weekend_posts_v1",JSON.stringify(posts));
    renderPosts();
    layoutMeTooButtons();
    forceMeTooCountTopRight();
@@ -2306,7 +2092,7 @@ async function incrementMeTooDB(id){
 }
 
 /* ===== v112 オフライン操作キュー ===== */
-const OFFLINE_QUEUE_KEY="weekend3_offline_queue_v1";
+const OFFLINE_QUEUE_KEY="weekend_offline_queue_v1";
 function readOfflineQueue(){
  try{return JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY))||[]}
  catch{return []}
@@ -2436,7 +2222,7 @@ setInterval(()=>{
 
 <script>
 /* 投稿欄が展開中なら、操作ボタンを押した時点で収納する。
-   お昼／夜／週末の切替ボタンも含む。三角ボタン自身は除外。 */
+   午後／夜／週末の切替ボタンも含む。三角ボタン自身は除外。 */
 (()=>{
  const feed=document.getElementById("feed");
  const expandBtn=document.getElementById("feedExpandBtn");
