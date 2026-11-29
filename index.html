@@ -1224,16 +1224,16 @@ function preserveFeedPosition(feed){
 <script>
 (() => {
  const questions = [
-  ["しゅうまつ", "どこか", "へ", "いきましたか"],
-  ["はい", "万達", "へ", "服を", "買い", "ます", "に", "行きました"],
-  ["いいえ", "どこへ", "も", "いきません", "でした"]
+  { words: ["しゅうまつ", "どこか", "へ", "いきましたか"] },
+  { words: ["はい", "万達", "へ", "服を", "買い", "に", "いきました"], distractors: ["ます"] },
+  { words: ["いいえ", "どこへ", "も", "いきません", "でした"] }
  ];
  const dialog = document.getElementById("weekendQuiz");
  const questionList = document.getElementById("weekendQuizQuestions");
  const template = document.getElementById("weekendQuizQuestion");
  let complete = false;
 
- const exercises = questions.map((words, index) => {
+ const exercises = questions.map(({ words, distractors = [] }, index) => {
   const question = template.content.firstElementChild.cloneNode(true);
   question.querySelector(".quiz-number").textContent = index + 1;
   const answer = question.querySelector(".quiz-answer");
@@ -1244,12 +1244,12 @@ function preserveFeedPosition(feed){
   let resetting = false;
 
   function shuffleWords(previousOrder = words) {
-   const order = [...words];
+   const order = [...words, ...distractors];
    for (let i = order.length - 1; i > 0; i--) {
     const other = Math.floor(Math.random() * (i + 1));
     [order[i], order[other]] = [order[other], order[i]];
    }
-   while (order.every((word, i) => word === words[i]) ||
+   while (order.filter(word => words.includes(word)).every((word, i) => word === words[i]) ||
           order.every((word, i) => word === previousOrder[i])) {
     order.push(order.shift());
    }
@@ -1264,6 +1264,7 @@ function preserveFeedPosition(feed){
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = word;
+    button.disabled = row === choices && !resetting && selected.length === words.length;
     button.addEventListener("click", () => {
      if (complete || resetting) return;
      if (row === choices && word !== words[selected.length]) {
