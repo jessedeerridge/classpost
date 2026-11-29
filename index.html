@@ -1361,10 +1361,10 @@ function preserveFeedPosition(feed){
  function advanceWhenComplete() {
   if (!exercises.every(isComplete => isComplete())) return;
   complete = true;
+  localStorage.setItem(WEEKEND_QUIZ_PASS_PREFIX + userName, String(Date.now()));
   setTimeout(() => {
-   setActivityMode("weekend");
    dialog.close();
-   document.getElementById("weekendModeBtn").focus();
+   openWeekendActivity();
   }, 600);
  }
 
@@ -1477,6 +1477,13 @@ let selectedPlace="",selectedPattern="";
 let travelDestination="";
 let userName=localStorage.getItem("weekend_user_name_v1")||"";
 let posts=JSON.parse(localStorage.getItem("weekend3_posts_v1")||"[]");
+const WEEKEND_QUIZ_PASS_PREFIX="weekend_quiz_passed_at_v1:";
+const WEEKEND_QUIZ_PASS_DURATION=60*60*1000;
+
+function openWeekendActivity(){
+ setActivityMode("weekend");
+ document.getElementById("weekendModeBtn").focus();
+}
 
 function saveName(){
  const v=document.getElementById("nameInput").value.trim();
@@ -1484,6 +1491,12 @@ function saveName(){
  userName=v;
  localStorage.setItem("weekend_user_name_v1",userName);
  document.getElementById("nameModal").style.display="none";
+ const passedAt=Number(localStorage.getItem(WEEKEND_QUIZ_PASS_PREFIX+userName));
+ const elapsed=Date.now()-passedAt;
+ if(passedAt>0 && elapsed>=0 && elapsed<WEEKEND_QUIZ_PASS_DURATION){
+   openWeekendActivity();
+   return;
+ }
  document.getElementById("weekendQuiz").showModal();
 }
 function syncOutingButtonSizes(){
