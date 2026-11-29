@@ -1232,10 +1232,11 @@ function preserveFeedPosition(feed){
 #weekendQuiz button:disabled{opacity:.5;cursor:default}
 #weekendQuiz button:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
 @media(max-width:400px){
- #weekendQuiz{max-width:none;padding:8px}
- #weekendQuiz .quiz-question{padding-inline:4px}
- #weekendQuiz .quiz-row{gap:6px}
- #weekendQuiz .quiz-row button{--piece-padding:4px;font-size:.8125rem;white-space:nowrap}
+ #weekendQuiz{max-width:none;max-height:96dvh;padding:8px}
+ #weekendQuizQuestions{gap:5px}
+ #weekendQuiz .quiz-question{padding:3px 4px}
+ #weekendQuiz .quiz-row{gap:6px;min-height:32px}
+ #weekendQuiz .quiz-row button{--piece-padding:4px;min-height:32px;font-size:.8125rem;white-space:nowrap}
 }
 </style>
 </head>
@@ -1256,7 +1257,8 @@ function preserveFeedPosition(feed){
  const questions = [
   { words: ["しゅうまつ", "どこか", "へ", "いきましたか"] },
   { words: ["万達", "へ", "えいがを", "見", "に", "いきました"] },
-  { words: ["はい", "万達", "へ", "服を", "買い", "に", "いきました"], distractors: ["ます"] }
+  { words: ["はい", "万達", "へ", "服を", "買い", "に", "いきました"], distractors: ["ます"] },
+  { words: ["いいえ", "どこへ", "も", "いきません", "でした"] }
  ];
  const dialog = document.getElementById("weekendQuiz");
  const questionList = document.getElementById("weekendQuizQuestions");
