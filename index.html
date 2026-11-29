@@ -1138,11 +1138,22 @@ function preserveFeedPosition(feed){
  background:var(--panel);
 }
 #weekendQuiz::backdrop{background:rgba(24,42,21,.65)}
-#weekendQuiz h1{font-size:clamp(1.4rem,4vw,2rem);margin:0}
+#weekendQuiz h1{font-size:1rem;margin:0}
 #weekendQuiz h1:focus{outline:none}
 #weekendQuizQuestions{display:grid;gap:8px;margin:8px 0}
 #weekendQuiz .quiz-question{margin:0;padding:4px 8px 6px;border:1px solid var(--line);border-radius:10px;min-width:0}
-#weekendQuiz .quiz-heading{display:flex;align-items:center;justify-content:space-between;min-height:24px;font-weight:bold}
+#weekendQuiz .quiz-heading{display:flex;align-items:center;justify-content:space-between;min-height:24px}
+#weekendQuiz .quiz-number{
+ display:inline-grid;
+ place-items:center;
+ width:24px;
+ height:24px;
+ border-radius:50%;
+ background:var(--btn);
+ color:var(--dark);
+ font-size:1rem;
+ font-weight:800;
+}
 #weekendQuiz .quiz-status{color:#c62026;font:700 1.4rem/1 sans-serif}
 #weekendQuiz .quiz-row{
  display:flex;
@@ -1189,7 +1200,7 @@ function preserveFeedPosition(feed){
 (() => {
  const questions = [
   ["しゅうまつ", "どこか", "へ", "いきましたか"],
-  ["はい", "公園", "へ", "いきました"],
+  ["はい", "万達", "へ", "服を", "買い", "ます", "に", "行きました"],
   ["いいえ", "どこへ", "も", "いきません", "でした"]
  ];
  const dialog = document.getElementById("weekendQuiz");
@@ -1200,7 +1211,7 @@ function preserveFeedPosition(feed){
 
  const exercises = questions.map((words, index) => {
   const question = template.content.firstElementChild.cloneNode(true);
-  question.querySelector(".quiz-number").textContent = `第 ${index + 1} 問`;
+  question.querySelector(".quiz-number").textContent = index + 1;
   const answer = question.querySelector(".quiz-answer");
   const choices = question.querySelector(".quiz-choices");
   const status = question.querySelector(".quiz-status");
