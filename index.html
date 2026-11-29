@@ -1207,7 +1207,6 @@ function preserveFeedPosition(feed){
  const dialog = document.getElementById("weekendQuiz");
  const questionList = document.getElementById("weekendQuizQuestions");
  const template = document.getElementById("weekendQuizQuestion");
- const title = document.getElementById("weekendQuizTitle");
  let complete = false;
 
  const exercises = questions.map((words, index) => {
@@ -1288,13 +1287,11 @@ function preserveFeedPosition(feed){
   complete = true;
   setTimeout(() => {
    dialog.close();
-   document.getElementById("nameInput").focus();
+   document.querySelector(".mode-switch-btn.active").focus();
   }, 600);
  }
 
  dialog.addEventListener("cancel", event => event.preventDefault());
- dialog.showModal();
- title.focus();
 })();
 </script>
 <div id="nameModal" class="name-modal">
@@ -1406,6 +1403,7 @@ function saveName(){
  userName=v;
  localStorage.setItem("weekend_user_name_v1",userName);
  document.getElementById("nameModal").style.display="none";
+ document.getElementById("weekendQuiz").showModal();
 }
 function renderPlaces(){
  const box=document.getElementById("places");box.innerHTML="";
