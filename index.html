@@ -1207,6 +1207,7 @@ function preserveFeedPosition(feed){
 }
 #weekendQuiz .quiz-status[data-mark="×"]::after{transform:rotate(-45deg)}
 #weekendQuiz .quiz-marked-piece{display:inline-flex;align-items:center;gap:4px}
+#weekendQuiz .quiz-choice-pair{display:inline-flex;gap:inherit}
 #weekendQuiz .quiz-row{
  display:flex;
  flex-wrap:wrap;
@@ -1256,8 +1257,8 @@ function preserveFeedPosition(feed){
 (() => {
  const questions = [
   { words: ["しゅうまつ", "どこか", "へ", "いきましたか"] },
-  { words: ["万達", "へ", "えいがを", "見", "に", "いきました"] },
-  { words: ["はい", "万達", "へ", "服を", "買い", "に", "いきました"], distractors: ["ます"] },
+  { words: ["万達", "へ", "えいがを", "見", "に", "いきました"], masuAfter: "見" },
+  { words: ["はい", "万達", "へ", "服を", "買い", "に", "いきました"], masuAfter: "買い" },
   { words: ["いいえ", "どこへ", "も", "いきません", "でした"] }
  ];
  const dialog = document.getElementById("weekendQuiz");
@@ -1265,25 +1266,28 @@ function preserveFeedPosition(feed){
  const template = document.getElementById("weekendQuizQuestion");
  let complete = false;
 
- const exercises = questions.map(({ words, distractors = [] }, index) => {
+ const exercises = questions.map(({ words, masuAfter }, index) => {
   const question = template.content.firstElementChild.cloneNode(true);
   question.querySelector(".quiz-number").textContent = index + 1;
   const answer = question.querySelector(".quiz-answer");
   const choices = question.querySelector(".quiz-choices");
   const status = question.querySelector(".quiz-status");
   const selected = [];
+  const choiceGroups = words.map(word => word === masuAfter ? [word, "ます"] : [word]);
   let shuffled = shuffleWords();
   let resetting = false;
 
   function shuffleWords(previousOrder = words) {
-   const order = [...words, ...distractors];
-   for (let i = order.length - 1; i > 0; i--) {
+   const groups = [...choiceGroups];
+   for (let i = groups.length - 1; i > 0; i--) {
     const other = Math.floor(Math.random() * (i + 1));
-    [order[i], order[other]] = [order[other], order[i]];
+    [groups[i], groups[other]] = [groups[other], groups[i]];
    }
+   let order = groups.flat();
    while (order.filter(word => words.includes(word)).every((word, i) => word === words[i]) ||
           order.every((word, i) => word === previousOrder[i])) {
-    order.push(order.shift());
+    groups.push(groups.shift());
+    order = groups.flat();
    }
    return order;
   }
@@ -1291,6 +1295,7 @@ function preserveFeedPosition(feed){
   function render(focusWord) {
    answer.replaceChildren();
    choices.replaceChildren();
+   let focusedButton;
 
    function addWord(row, word, showMark = false) {
     const button = document.createElement("button");
@@ -1330,11 +1335,22 @@ function preserveFeedPosition(feed){
     } else {
      row.append(button);
     }
-    if (word === focusWord) button.focus();
+    if (word === focusWord) focusedButton = button;
+    return button;
    }
 
    selected.forEach((word, i) => addWord(answer, word, i === selected.length - 1 && status.textContent !== ""));
-   shuffled.filter(word => !selected.includes(word)).forEach(word => addWord(choices, word));
+   const available = shuffled.filter(word => !selected.includes(word));
+   const choiceButtons = available.map(word => addWord(choices, word));
+   const stem = choiceButtons[available.indexOf(masuAfter)];
+   const masu = choiceButtons[available.indexOf("ます")];
+   if (stem && masu) {
+    const pair = document.createElement("span");
+    pair.className = "quiz-choice-pair";
+    stem.before(pair);
+    pair.append(stem, masu);
+   }
+   focusedButton?.focus();
   }
 
   render();
