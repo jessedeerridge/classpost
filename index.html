@@ -1139,10 +1139,11 @@ function preserveFeedPosition(feed){
 }
 #weekendQuiz::backdrop{background:rgba(24,42,21,.65)}
 #weekendQuiz h1{font-size:clamp(1.4rem,4vw,2rem);margin:0}
+#weekendQuiz h1:focus{outline:none}
 #weekendQuizQuestions{display:grid;gap:8px;margin:8px 0}
 #weekendQuiz .quiz-question{margin:0;padding:4px 8px 6px;border:1px solid var(--line);border-radius:10px;min-width:0}
-#weekendQuiz legend{padding:0 4px;font-weight:bold}
-#weekendQuiz .quiz-status{margin-left:8px;font-size:.9rem}
+#weekendQuiz .quiz-heading{display:flex;align-items:center;justify-content:space-between;min-height:24px;font-weight:bold}
+#weekendQuiz .quiz-status{color:#c62026;font:700 1.4rem/1 sans-serif}
 #weekendQuiz .quiz-row{
  display:flex;
  flex-wrap:wrap;
@@ -1164,7 +1165,6 @@ function preserveFeedPosition(feed){
 }
 #weekendQuiz button:disabled{opacity:.5;cursor:default}
 #weekendQuiz button:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
-#weekendQuiz #weekendQuizAction{background:var(--dark);color:white}
 @media(max-width:400px){
  #weekendQuiz{max-width:none;padding:8px}
  #weekendQuiz .quiz-question{padding-inline:4px}
@@ -1175,16 +1175,15 @@ function preserveFeedPosition(feed){
 </head>
 <body>
 <dialog id="weekendQuiz" aria-labelledby="weekendQuizTitle">
- <h1 id="weekendQuizTitle">しゅうまつの 並べ替え</h1>
+ <h1 id="weekendQuizTitle" lang="zh" tabindex="-1" autofocus>词语排序题</h1>
  <div id="weekendQuizQuestions"></div>
- <button id="weekendQuizAction" type="button" disabled>答え合わせ</button>
 </dialog>
 <template id="weekendQuizQuestion">
- <fieldset class="quiz-question">
-  <legend><span class="quiz-number"></span><span class="quiz-status" role="status"></span></legend>
+ <section class="quiz-question">
+  <div class="quiz-heading"><span class="quiz-number"></span><span class="quiz-status" role="status"></span></div>
   <div class="quiz-row quiz-answer" role="group" aria-label="選んだ ことば"></div>
   <div class="quiz-row quiz-choices" role="group" aria-label="ことばの 選択肢"></div>
- </fieldset>
+ </section>
 </template>
 <script>
 (() => {
@@ -1196,7 +1195,7 @@ function preserveFeedPosition(feed){
  const dialog = document.getElementById("weekendQuiz");
  const questionList = document.getElementById("weekendQuizQuestions");
  const template = document.getElementById("weekendQuizQuestion");
- const action = document.getElementById("weekendQuizAction");
+ const title = document.getElementById("weekendQuizTitle");
  let complete = false;
 
  const exercises = questions.map((words, index) => {
@@ -1207,6 +1206,7 @@ function preserveFeedPosition(feed){
   const status = question.querySelector(".quiz-status");
   const selected = [];
   let shuffled = shuffleWords();
+  let resetting = false;
 
   function shuffleWords(previousOrder = words) {
    const order = [...words];
@@ -1230,19 +1230,24 @@ function preserveFeedPosition(feed){
     button.type = "button";
     button.textContent = word;
     button.addEventListener("click", () => {
+     if (complete || resetting) return;
      if (row === choices && word !== words[selected.length]) {
-      selected.length = 0;
-      shuffled = shuffleWords(shuffled);
-      status.textContent = "もう一度";
-      render(word);
-      updateAction();
+      resetting = true;
+      status.textContent = "×";
+      setTimeout(() => {
+       selected.length = 0;
+       shuffled = shuffleWords(shuffled);
+       resetting = false;
+       status.textContent = "";
+       render(question.contains(document.activeElement) ? word : undefined);
+      }, 1000);
       return;
      }
      if (row === answer) selected.splice(selected.indexOf(word));
      else selected.push(word);
-     status.textContent = "";
+     status.textContent = selected.length === words.length ? "○" : "";
      render(word);
-     updateAction();
+     advanceWhenComplete();
     });
     row.append(button);
     if (word === focusWord) button.focus();
@@ -1254,34 +1259,21 @@ function preserveFeedPosition(feed){
 
   render();
   questionList.append(question);
-  return {
-   isFilled: () => selected.length === words.length,
-   check() {
-    const correct = words.every((word, i) => word === selected[i]);
-    status.textContent = correct ? "正解" : "もう一度";
-    return correct;
-   }
-  };
+  return () => selected.length === words.length;
  });
 
- function updateAction() {
-  action.disabled = !exercises.every(exercise => exercise.isFilled());
- }
-
- action.addEventListener("click", () => {
-  if (complete) {
+ function advanceWhenComplete() {
+  if (!exercises.every(isComplete => isComplete())) return;
+  complete = true;
+  setTimeout(() => {
    dialog.close();
    document.getElementById("nameInput").focus();
-   return;
-  }
-  complete = exercises.map(exercise => exercise.check()).every(Boolean);
-  if (complete) {
-   questionList.querySelectorAll("button").forEach(button => { button.disabled = true; });
-   action.textContent = "ホームへ";
-  }
- });
+  }, 600);
+ }
+
  dialog.addEventListener("cancel", event => event.preventDefault());
  dialog.showModal();
+ title.focus();
 })();
 </script>
 <div id="nameModal" class="name-modal">
