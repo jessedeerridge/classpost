@@ -1,0 +1,35 @@
+#weekendQuiz{
+ width:min(92vw,740px);
+ max-height:90dvh;
+ padding:clamp(20px,5vw,44px);
+ border:2px solid var(--line);
+ border-radius:22px;
+ color:var(--ink);
+ background:var(--panel);
+}
+#weekendQuiz::backdrop{background:rgba(24,42,21,.65)}
+#weekendQuiz h1{font-size:clamp(1.4rem,4vw,2rem);margin:0}
+#weekendQuiz .quiz-row{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:8px;
+ min-height:64px;
+ padding:8px 0;
+}
+#weekendQuiz .quiz-answer{border-bottom:2px solid var(--line);margin-bottom:12px}
+#weekendQuiz button{
+ min-height:44px;
+ padding:8px 14px;
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:var(--btn);
+ color:var(--ink);
+ font:inherit;
+ font-size:1.1rem;
+ cursor:pointer;
+}
+#weekendQuiz button:disabled{opacity:.5;cursor:default}
+#weekendQuiz button:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
+#weekendQuiz #weekendQuizAction{background:var(--dark);color:white}
+#weekendQuizStatus{min-height:1.5em}

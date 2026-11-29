@@ -1127,8 +1127,19 @@ function preserveFeedPosition(feed){
  };
 }
 </script>
+<link rel="stylesheet" href="weekend-quiz.css">
 </head>
 <body>
+<dialog id="weekendQuiz" aria-labelledby="weekendQuizTitle" aria-describedby="weekendQuizInstructions">
+ <h1 id="weekendQuizTitle">しゅうまつの 並べ替え</h1>
+ <p id="weekendQuizProgress" aria-live="polite"></p>
+ <p id="weekendQuizInstructions">ことばを 順番に 押して、文を 作りましょう。選んだ ことばを もう一度 押すと、もどせます。</p>
+ <div id="weekendQuizAnswer" class="quiz-row quiz-answer" role="group" aria-label="選んだ ことば"></div>
+ <div id="weekendQuizChoices" class="quiz-row" role="group" aria-label="ことばの 選択肢"></div>
+ <p id="weekendQuizStatus" role="status"></p>
+ <button id="weekendQuizAction" type="button">答え合わせ</button>
+</dialog>
+<script src="weekend-quiz.js"></script>
 <div id="nameModal" class="name-modal">
  <div class="name-box">
   <input id="nameInput" class="name-input" placeholder="请输入姓名" maxlength="20">

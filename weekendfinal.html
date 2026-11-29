@@ -1169,43 +1169,7 @@ function preserveFeedPosition(feed){
 .taste-result{min-height:1.5em;font-weight:600;color:#000}
 .taste-status{width:24px;font-size:24px;line-height:1;font-weight:700;color:#dc2626}
 </style>
-<style>
-#weekendQuiz{
- width:min(92vw,740px);
- max-height:90dvh;
- padding:clamp(20px,5vw,44px);
- border:2px solid var(--line);
- border-radius:22px;
- color:var(--ink);
- background:var(--panel);
-}
-#weekendQuiz::backdrop{background:rgba(24,42,21,.65)}
-#weekendQuiz h1{font-size:clamp(1.4rem,4vw,2rem);margin:0}
-#weekendQuiz .quiz-row{
- display:flex;
- flex-wrap:wrap;
- align-items:center;
- gap:8px;
- min-height:64px;
- padding:8px 0;
-}
-#weekendQuiz .quiz-answer{border-bottom:2px solid var(--line);margin-bottom:12px}
-#weekendQuiz button{
- min-height:44px;
- padding:8px 14px;
- border:1px solid var(--line);
- border-radius:10px;
- background:var(--btn);
- color:var(--ink);
- font:inherit;
- font-size:1.1rem;
- cursor:pointer;
-}
-#weekendQuiz button:disabled{opacity:.5;cursor:default}
-#weekendQuiz button:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
-#weekendQuiz #weekendQuizAction{background:var(--dark);color:white}
-#weekendQuizStatus{min-height:1.5em}
-</style>
+<link rel="stylesheet" href="weekend-quiz.css">
 </head>
 <body>
 <dialog id="weekendQuiz" aria-labelledby="weekendQuizTitle" aria-describedby="weekendQuizInstructions">
@@ -1217,87 +1181,7 @@ function preserveFeedPosition(feed){
  <p id="weekendQuizStatus" role="status"></p>
  <button id="weekendQuizAction" type="button">答え合わせ</button>
 </dialog>
-<script>
-(() => {
- const questions = [
-  ["しゅうまつ", "どこか", "へ", "いきましたか"],
-  ["はい", "公園", "へ", "いきました"],
-  ["いいえ", "どこへ", "も", "いきません", "でした"]
- ];
- const dialog = document.getElementById("weekendQuiz");
- const progress = document.getElementById("weekendQuizProgress");
- const answer = document.getElementById("weekendQuizAnswer");
- const choices = document.getElementById("weekendQuizChoices");
- const status = document.getElementById("weekendQuizStatus");
- const action = document.getElementById("weekendQuizAction");
- let questionIndex = 0;
- let shuffled = [];
- let selected = [];
- let correct = false;
-
- function render(focusWord) {
-  answer.replaceChildren();
-  choices.replaceChildren();
-  function addWord(row, word) {
-   const button = document.createElement("button");
-   button.type = "button";
-   button.textContent = word;
-   button.disabled = correct;
-   button.addEventListener("click", () => {
-    if (row === answer) selected.splice(selected.indexOf(word), 1);
-    else selected.push(word);
-    status.textContent = "";
-    render(word);
-   });
-   row.append(button);
-   if (word === focusWord) button.focus();
-  }
-  selected.forEach(word => addWord(answer, word));
-  shuffled.filter(word => !selected.includes(word)).forEach(word => addWord(choices, word));
-  action.disabled = selected.length !== shuffled.length;
- }
-
- function showQuestion() {
-  const words = questions[questionIndex];
-  shuffled = [...words];
-  for (let index = shuffled.length - 1; index > 0; index--) {
-   const other = Math.floor(Math.random() * (index + 1));
-   [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
-  }
-  if (shuffled.every((word, index) => word === words[index])) shuffled.push(shuffled.shift());
-  selected = [];
-  correct = false;
-  progress.textContent = `第 ${questionIndex + 1} 問（全 ${questions.length} 問）`;
-  status.textContent = "";
-  action.textContent = "答え合わせ";
-  render();
-  choices.firstElementChild.focus();
- }
-
- action.addEventListener("click", () => {
-  if (correct) {
-   questionIndex++;
-   if (questionIndex < questions.length) showQuestion();
-   else {
-    dialog.close();
-    document.getElementById("nameInput").focus();
-   }
-   return;
-  }
-  if (!questions[questionIndex].every((word, index) => word === selected[index])) {
-   status.textContent = "順番が ちがいます。もう一度 やってみましょう。";
-   return;
-  }
-  correct = true;
-  status.textContent = "正解です！";
-  action.textContent = questionIndex === questions.length - 1 ? "ホームへ" : "次の 問題へ";
-  render();
- });
- dialog.addEventListener("cancel", event => event.preventDefault());
- dialog.showModal();
- showQuestion();
-})();
-</script>
+<script src="weekend-quiz.js"></script>
 <div id="nameModal" class="name-modal">
  <div class="name-box">
   <input id="nameInput" class="name-input" placeholder="请输入姓名" maxlength="20">
