@@ -1152,6 +1152,16 @@ function preserveFeedPosition(feed){
 }
 </style>
 <style>
+.adjective-area.verb-area{background:#f5a33e;grid-template-columns:repeat(3,minmax(0,1fr))}
+.adjective-area[hidden]{display:none}
+.taste-area:has(.adjective-area:not([hidden])) .adjective-area{margin-top:0;border-radius:14px 14px 0 0}
+.taste-area:has(.adjective-area:not([hidden])) .taste-tokens{margin-top:0;border-radius:0 0 14px 14px}
+.taste-area{margin:10px 0 0;border:0;text-align:center}
+.taste-tokens.verb-area{background:#fff0d9;border:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.taste-tokens .verb-choice{display:flex;align-items:center;justify-content:center}
+.taste-result-row{display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px}
+.taste-result{min-height:1.5em;font-weight:600;color:#000}
+.taste-status{width:24px;font-size:24px;line-height:1;font-weight:700;color:#dc2626}
 #weekendQuiz{
  width:min(92vw,740px);
  max-height:90dvh;
@@ -1433,6 +1443,11 @@ function preserveFeedPosition(feed){
     <span>を</span>
    </div>
    <div id="verbArea" class="verb-area"></div>
+   <div id="tasteArea" class="taste-area">
+    <div class="taste-result-row"><div id="tasteResult" class="taste-result" aria-live="polite"></div><span id="tasteStatus" class="taste-status" role="status"></span></div>
+    <div id="adjectiveArea" class="adjective-area verb-area" role="group" aria-label="形容詞" hidden></div>
+    <div id="tasteTokens" class="taste-tokens verb-area" role="group" aria-label="形容詞の文を作る"></div>
+   </div>
    
   
   </div>
@@ -1756,7 +1771,67 @@ function updateVerbPreview(){
  }
  updatePreview();
 }
+const adjectives=[
+ {jp:"おいしい",cn:"好吃",stem:"おいし",positive:"很好吃",negative:"不好吃"},
+ {jp:"たのしい",cn:"开心",stem:"たのし",positive:"很开心",negative:"不开心"},
+ {jp:"おもしろい",cn:"有趣",stem:"おもしろ",positive:"很有趣",negative:"没意思"},
+ {jp:"むずかしい",cn:"难",stem:"むずかし",positive:"很难",negative:"不难"},
+ {jp:"ひま",cn:"空闲",stem:"ひま",na:true,positive:"很空闲",negative:"不空闲"},
+ {jp:"たいへん",cn:"辛苦",stem:"たいへん",na:true,positive:"很辛苦",negative:"不辛苦"}
+];
+let selectedAdjective=null;
+function adjectiveSentences(a){if(!a)return [];return a.na?[a.stem+"でした",a.stem+"じゃなかったです"]:[a.stem+"かったです",a.stem+"くなかったです"];}
+const tasteTranslations=Object.fromEntries(adjectives.flatMap(a=>adjectiveSentences(a).map((sentence,i)=>[sentence,i?a.negative:a.positive])));
+function currentAdjective(){return activityMode==="weekend"?selectedAdjective:adjectives[0];}
+function currentTasteSentences(){return adjectiveSentences(currentAdjective());}
+let tasteParts=[];
+let tasteErrorTimer;
+const tasteEndings=["かった","です","く","なかった"];
+for(let i=tasteEndings.length-1;i>0;i--){
+ const j=Math.floor(Math.random()*(i+1));
+ [tasteEndings[i],tasteEndings[j]]=[tasteEndings[j],tasteEndings[i]];
+}
+function currentTasteTokens(){const a=currentAdjective();if(!a)return [];return a.na?[a.stem,...tasteEndings.map(token=>token==="かった"?"でした":token==="く"?"じゃ":token)]:[a.stem,"い",...tasteEndings];}
+function tasteComplete(){return currentTasteSentences().includes(tasteParts.join(""));}
+function chooseTaste(part){
+ const candidate=tasteParts.join("")+part;
+ if(!currentTasteSentences().some(sentence=>sentence.startsWith(candidate))){
+   tasteParts=[];
+   renderTaste();
+   refreshPostButton();
+   const status=document.getElementById("tasteStatus");
+   clearTimeout(tasteErrorTimer);
+   status.textContent="×";
+   tasteErrorTimer=setTimeout(()=>{status.textContent="";},1000);
+   return;
+ }
+ tasteParts.push(part);renderTaste();refreshPostButton();
+}
+function resetTaste(){
+ selectedAdjective=null;
+ tasteParts=[];
+}
+function renderTaste(){
+ const selector=document.getElementById("adjectiveArea");selector.hidden=activityMode!=="weekend";selector.replaceChildren();
+ for(const adjective of adjectives){
+   const button=document.createElement("button");button.type="button";
+   button.className="choice verb-choice"+(adjective===selectedAdjective?" selected":"");
+   button.innerHTML=`<span class="jp">${adjective.jp}</span><span class="cn">${adjective.cn}</span>`;
+   button.onclick=()=>{if(selectedAdjective!==adjective){selectedAdjective=adjective;tasteParts=[];}renderTaste();refreshPostButton();};
+   selector.appendChild(button);
+ }
+
+ document.getElementById("tasteResult").textContent=currentAdjective()?tasteParts.join("")+(tasteComplete()?"。":""):"";
+ document.getElementById("tasteStatus").textContent="";
+ const tokens=document.getElementById("tasteTokens");tokens.replaceChildren();
+ for(const part of currentTasteTokens()){
+   const button=document.createElement("button");button.type="button";button.className="choice verb-choice";
+   const label=document.createElement("span");label.className="jp";label.textContent=part;button.appendChild(label);
+   button.onclick=()=>chooseTaste(part);tokens.appendChild(button);
+ }
+}
 function renderVerbs(){
+ renderTaste();
  const area=document.getElementById("verbArea");
  if(!area)return;
  area.classList.toggle("lunch-verb-area",activityMode==="lunch");
@@ -1998,7 +2073,7 @@ function refreshPostButton(){
  const placeOK=!!selectedPlace && placeAllowed(selectedPlace);
  const verbOK=!!selectedVerb;
  const destinationOK=!["りょこう","でかけました"].includes(selectedPlace) || !!travelDestination;
- btn.disabled=!(placeOK && verbOK && destinationOK && (activityMode!=="lunch" || lunchReady()));
+ btn.disabled=!(placeOK && verbOK && destinationOK && tasteComplete() && (activityMode!=="lunch" || lunchReady()));
 }
 
 let activityMode="lunch";
@@ -2022,6 +2097,7 @@ function setActivityMode(mode){
  const changed=activityMode!==mode;
  activityMode=mode;
  if(changed){
+   resetTaste();
    outingAnswer="";
    lunchFoods=["",""];
    selectedPlace="";selectedPattern="";selectedNoun="";selectedVerb="";selectedPartner="";travelDestination="";
@@ -2120,7 +2196,7 @@ function postWeekend(){
    alert("发了这么多，谢谢你！");
    return;
  }
- if(!selectedVerb || (activityMode==="lunch" && !lunchReady()))return;
+ if(!selectedVerb || !tasteComplete() || (activityMode==="lunch" && !lunchReady()))return;
  if(["りょこう","でかけました"].includes(selectedPlace) && !travelDestination)return;
  
 
@@ -2162,8 +2238,10 @@ function postWeekend(){
    lines=[line1,line2];
  }
 
+ const taste=tasteParts.join("");
+ lines.push(taste+"。");
  posts.push({
-   id:Date.now(), author:userName, mode:activityMode, lines,
+   taste, id:Date.now(), author:userName, mode:activityMode, lines,
    place:selectedPlace, destination:(selectedPlace==="りょこう"||selectedPlace==="でかけました")?travelDestination:"",
    foods:activityMode==="lunch"?lunchFoods.map(name=>name.trim()).filter(Boolean):[],
    noun:selectedNoun, verb:(selectedPartner&&selectedVerb.startsWith("～と")?selectedVerb.replace(/^～と\s*/,""):selectedVerb),partner:selectedPartner, pattern:selectedPattern, meTooCount:0
@@ -2180,6 +2258,7 @@ function postWeekend(){
    if(feedBtn)feedBtn.textContent="▲";
  }
 
+ resetTaste();
  outingAnswer="";
  lunchFoods=["",""];
  selectedPlace=""; selectedPattern=""; selectedNoun=""; selectedVerb=""; selectedPartner=""; travelDestination="";
@@ -2289,6 +2368,9 @@ function renderPosts(){
        const row1=`<div class="posted-row">${name}${modePrefix}${card(p.place,placeCn)}<span>へ いきました。</span></div>`;
        const row2=`<div class="posted-row posted-row-second"><span class="posted-name posted-name-spacer">${p.author?`（${p.author}）`:""}</span>${card(p.place,placeCn)}<span>で</span>${foodCards}${p.noun?"<span>を</span>":""}${postedVerb()}</div>`;
        d.innerHTML=row1+row2;
+     }
+     if(Object.hasOwn(tasteTranslations,p.taste)){
+       d.insertAdjacentHTML("beforeend",`<div class="posted-row posted-row-second"><span class="posted-name posted-name-spacer">${escapeText(p.author?`（${p.author}）`:"")}</span>${card(p.taste,tasteTranslations[p.taste])}<span>。</span></div>`);
      }
    }else{
      d.textContent=(p.author?`（${p.author}）`:"")+(p.text||"");
