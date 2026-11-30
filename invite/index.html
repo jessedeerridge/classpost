@@ -16,6 +16,7 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px;back
 .intro::backdrop{background:#534a6340}
 .intro p{margin:0 0 18px;font-size:clamp(15px,2.4vw,19px);line-height:1.8;font-weight:700;color:#675b77}
 .intro button{min-height:44px;padding:8px 24px;border:2px solid #d6c5ed;border-radius:14px;background:#f2eaff;color:#534a63;font:inherit;font-weight:700;cursor:pointer}
+.instructions{margin:0 4px 20px;font-size:clamp(15px,2.4vw,19px);line-height:1.8;font-weight:600;color:#675b77}.instructions p{margin:0}.instructions p:first-child{font-weight:800;color:#9b668b;font-size:1.12em;margin-bottom:3px}
 table{width:100%;border-collapse:separate;border-spacing:0 14px;table-layout:fixed;font-size:clamp(22px,4vw,35px);font-weight:700}
 th,td{height:100px;text-align:center;vertical-align:middle;border-top:3px solid var(--border);border-bottom:3px solid var(--border);background:#fffbfd;color:#534a63}th{width:44%;border-left:3px solid var(--border);border-right:2px dashed #dfc8dd;border-radius:22px 0 0 22px;background:#ffe8f0}td{border-right:3px solid var(--border);border-radius:0 22px 22px 0;background:#f6f1ff}tr:nth-child(2) th{background:#fff0d9}tr:nth-child(2) td{background:#fff9ee}tr:nth-child(3) th{background:#e7f5ef}tr:nth-child(3) td{background:#f0faf5}
 .cn{font-size:.47em;font-weight:500;color:#877b93;white-space:nowrap;margin-left:.18em;vertical-align:middle}
@@ -28,6 +29,7 @@ th,td{height:100px;text-align:center;vertical-align:middle;border-top:3px solid 
  <form method="dialog"><button type="submit" autofocus>ＯＫ</button></form>
 </dialog>
 <main class="panel" hidden><span class="sparkle" aria-hidden="true">✿ ✧ ♡</span><button class="refresh" type="button" aria-label="シャッフル" title="シャッフル" onclick="shuffle()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 12-2L20 12M4 12l2.4 3a7 7 0 0 0 12 0"/></svg></button>
+<section class="instructions" lang="zh-CN"><p>这是你的日程表。有空就接受邀请，没空就说明安排并拒绝。</p></section>
 <table aria-label="曜日と予定"><tbody><tr><th scope="row">きんようび<span class="cn">（星期五）</span></th><td id="p0"></td></tr><tr><th scope="row">どようび<span class="cn">（星期六）</span></th><td id="p1"></td></tr><tr><th scope="row">にちようび<span class="cn">（星期日）</span></th><td id="p2"></td></tr></tbody></table>
 </main>
 <script>
