@@ -16,7 +16,11 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { width: min(1100px, 100%); margin: auto; padding: clamp(16px, 4vw, 42px); }
-h1 { margin: 0 0 20px; font-size: clamp(1.6rem, 4vw, 2.5rem); }
+h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.5rem); }
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 20px; }
+#undo { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 6px 10px; border: 1px solid #c4a37c; border-radius: 10px; background: #fffaf1; font-weight: 700; white-space: nowrap; cursor: pointer; }
+#undo:disabled { opacity: .5; cursor: default; }
+#undo span { font-size: 1.3em; line-height: 1; }
 button { font: inherit; color: inherit; }
 button:focus-visible { outline: 3px solid #703409; outline-offset: 3px; }
 #status { margin: 0 0 10px; min-height: 1.5em; font-weight: 700; }
@@ -59,7 +63,10 @@ button:focus-visible { outline: 3px solid #703409; outline-offset: 3px; }
 </head>
 <body>
 <main>
- <h1>たべものトーナメント</h1>
+ <header class="page-header">
+  <h1>たべものトーナメント</h1>
+  <button id="undo" type="button" disabled><span aria-hidden="true">↶</span>戻る</button>
+ </header>
  <p id="status" role="status"></p>
  <div class="board-view" role="region" aria-label="トーナメント表">
   <div class="board" id="board"></div>
@@ -78,6 +85,7 @@ const foods = [
 ];
 const board = document.getElementById("board");
 const status = document.getElementById("status");
+const undoButton = document.getElementById("undo");
 const rounds = [foods, Array(4), Array(2), Array(1)];
 const matches = rounds.slice(1).flatMap((row, level) =>
  Array.from({ length: row.length }, (_, index) => ({ level, index }))
@@ -158,6 +166,7 @@ function renderBoard() {
 
 function updateMatch(moveFocus = true) {
  const match = matches[current];
+ undoButton.disabled = current === 0;
  if (match) {
   const stage = ["1回戦", "準決勝", "決勝"][match.level];
   status.textContent = match.level === 2 ? stage : `${stage}　${match.index + 1}組目`;
@@ -188,6 +197,7 @@ function replaceWinner(entry) {
  updateMatch();
 }
 
+undoButton.addEventListener("click", undo);
 updateMatch(false);
 </script>
 </body>
