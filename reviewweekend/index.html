@@ -200,6 +200,12 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = word;
+    if (row === choices && word === "バドミントン") {
+     const translation = document.createElement("span");
+     translation.lang = "zh-CN";
+     translation.textContent = "（羽毛球）";
+     button.append(translation);
+    }
     button.classList.toggle("quiz-single-character", [...word].length === 1);
     button.classList.toggle("quiz-yes-no", word === "はい" || word === "いいえ");
     button.addEventListener("click", () => {
