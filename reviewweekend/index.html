@@ -8,11 +8,22 @@
 *{box-sizing:border-box}
 :root{color-scheme:light;--panel:#fff;--ink:#292929;--line:#9fbe91;--btn:#edf7e8;--dark:#3f7e2e}
 body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Yu Gothic",Meiryo,sans-serif}
-#reviewName{width:min(360px,92vw);padding:20px;border:2px solid var(--line);border-radius:16px;color:inherit}
-#reviewName::backdrop{background:rgba(24,42,21,.65)}
-#reviewName form{display:grid;gap:10px}
-#reviewName input,#reviewName button{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
-#reviewName button{background:var(--btn);color:var(--dark);cursor:pointer}
+.name-box{border:0;background:#fff;border-radius:16px;padding:22px;width:min(340px,90vw);text-align:center}
+.name-input{width:100%;border:1.5px solid #ccc;border-radius:10px;padding:11px;font-size:16px;text-align:center}
+.name-save{margin-top:12px;border:0;border-radius:9px;background:var(--dark);color:#fff;padding:9px 22px;font-weight:700}
+.name-box::backdrop{background:rgba(0,0,0,.25)}
+#nameInput{
+ background:#fff !important;
+ background-color:#fff !important;
+ color:#315f24 !important;
+ -webkit-text-fill-color:#315f24 !important;
+ opacity:1 !important;
+}
+#nameInput::placeholder{
+ color:#888 !important;
+ -webkit-text-fill-color:#888 !important;
+ opacity:1 !important;
+}
 #reviewResult{margin:8px 0 0;font-weight:700;color:var(--dark);text-align:center}
 #reviewResult:empty{display:none}
 #weekendQuiz{
@@ -108,11 +119,10 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
 </style>
 </head>
 <body>
-<dialog id="reviewName" lang="zh-CN" aria-labelledby="reviewNameLabel">
+<dialog id="nameModal" class="name-box" lang="zh-CN" aria-label="请输入姓名">
  <form>
-  <label id="reviewNameLabel" for="reviewNameInput">请输入姓名</label>
-  <input id="reviewNameInput" type="text" maxlength="20" autocomplete="off" required>
-  <button type="submit">确定</button>
+  <input id="nameInput" class="name-input" type="text" placeholder="请输入姓名" aria-label="请输入姓名" maxlength="20" autocomplete="off" required>
+  <button class="name-save" type="submit">确定</button>
  </form>
 </dialog>
 <main id="weekendQuiz" aria-labelledby="weekendQuizTitle">
@@ -245,9 +255,10 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
 </script>
 <script>
 const nameKey = "weekend_user_name_v1";
-const nameDialog = document.getElementById("reviewName");
-const nameInput = document.getElementById("reviewNameInput");
-if (!localStorage.getItem(nameKey)?.trim()) nameDialog.showModal();
+const nameDialog = document.getElementById("nameModal");
+const nameInput = document.getElementById("nameInput");
+nameInput.value = localStorage.getItem(nameKey) || "";
+nameDialog.showModal();
 nameDialog.addEventListener("cancel", event => event.preventDefault());
 nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
 nameDialog.querySelector("form").addEventListener("submit", event => {
