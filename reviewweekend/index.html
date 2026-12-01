@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>词语排序题</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--panel:#fff;--ink:#292929;--line:#9fbe91;--btn:#edf7e8;--dark:#3f7e2e}
+body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+#reviewName{width:min(360px,92vw);padding:20px;border:2px solid var(--line);border-radius:16px;color:inherit}
+#reviewName::backdrop{background:rgba(24,42,21,.65)}
+#reviewName form{display:grid;gap:10px}
+#reviewName input,#reviewName button{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+#reviewName button{background:var(--btn);color:var(--dark);cursor:pointer}
+#reviewResult{margin:8px 0 0;font-weight:700;color:var(--dark);text-align:center}
+#reviewResult:empty{display:none}
+#weekendQuiz{
+ width:min(92vw,740px);
+ margin:16px auto;
+ padding:clamp(12px,3vw,28px);
+ border:2px solid var(--line);
+ border-radius:22px;
+ color:var(--ink);
+ background:var(--panel);
+}
+#weekendQuiz h1{font-size:1rem;margin:0}
+#weekendQuiz h1:focus{outline:none}
+#weekendQuizQuestions{display:grid;gap:8px;margin:8px 0 8px 32px}
+#weekendQuiz .quiz-question{position:relative;margin:0;padding:4px 8px 6px;border:1px solid var(--line);border-radius:10px;min-width:0}
+#weekendQuiz .quiz-number{
+ position:absolute;
+ top:50%;
+ right:calc(100% + 8px);
+ transform:translateY(-50%);
+ display:inline-grid;
+ place-items:center;
+ width:24px;
+ height:24px;
+ border-radius:50%;
+ background:var(--btn);
+ color:var(--dark);
+ font-size:1rem;
+ font-weight:800;
+}
+#weekendQuiz .quiz-status{
+ --mark-stroke:4px;
+ position:relative;
+ display:inline-grid;
+ place-items:center;
+ width:22px;
+ height:22px;
+ color:#c62026;
+ font-size:0;
+}
+#weekendQuiz .quiz-status[data-mark="○"]{
+ border:var(--mark-stroke) solid currentColor;
+ border-radius:50%;
+}
+#weekendQuiz .quiz-status[data-mark="×"]::before,
+#weekendQuiz .quiz-status[data-mark="×"]::after{
+ content:"";
+ position:absolute;
+ width:24px;
+ height:var(--mark-stroke);
+ border-radius:2px;
+ background:currentColor;
+ transform:rotate(45deg);
+}
+#weekendQuiz .quiz-status[data-mark="×"]::after{transform:rotate(-45deg)}
+#weekendQuiz .quiz-marked-piece{display:inline-flex;align-items:center;gap:4px}
+#weekendQuiz .quiz-choice-pair{display:inline-flex;gap:inherit}
+#weekendQuiz .quiz-row{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:8px;
+ min-height:36px;
+}
+#weekendQuiz .quiz-answer{border-bottom:1px solid var(--line);margin-bottom:4px}
+#weekendQuiz button{
+ --piece-padding:8px;
+ min-height:36px;
+ padding:4px var(--piece-padding);
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:var(--btn);
+ color:var(--ink);
+ font:inherit;
+ font-size:clamp(.875rem,3vw,1.1rem);
+ cursor:pointer;
+}
+#weekendQuiz .quiz-single-character{min-width:calc(1.5em + 3 * var(--piece-padding) + 3px)}
+#weekendQuiz .quiz-yes-no{background:#e9f5fa}
+#weekendQuiz button:disabled{opacity:.5;cursor:default}
+#weekendQuiz button:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
+@media(max-width:400px){
+ #weekendQuiz{max-width:none;padding:8px}
+ #weekendQuizQuestions{gap:5px}
+ #weekendQuiz .quiz-question{padding:3px 4px}
+ #weekendQuiz .quiz-row{gap:6px;min-height:32px}
+ #weekendQuiz .quiz-row button{--piece-padding:4px;min-height:32px;font-size:.8125rem;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<dialog id="reviewName" lang="zh-CN" aria-labelledby="reviewNameLabel">
+ <form>
+  <label id="reviewNameLabel" for="reviewNameInput">请输入姓名</label>
+  <input id="reviewNameInput" type="text" maxlength="20" autocomplete="off" required>
+  <button type="submit">确定</button>
+ </form>
+</dialog>
+<main id="weekendQuiz" aria-labelledby="weekendQuizTitle">
+ <h1 id="weekendQuizTitle" lang="zh" tabindex="-1">词语排序题</h1>
+ <div id="weekendQuizQuestions"></div>
+ <p id="reviewResult" role="status" lang="zh-CN"></p>
+</main>
+<template id="weekendQuizQuestion">
+ <section class="quiz-question">
+  <span class="quiz-number"></span>
+  <div class="quiz-row quiz-answer" role="group" aria-label="選んだ ことば"><span class="quiz-status" role="status"></span></div>
+  <div class="quiz-row quiz-choices" role="group" aria-label="ことばの 選択肢"></div>
+ </section>
+</template>
+<script>
+(() => {
+ const questions = [
+  { words: ["しゅうまつ", "どこか", "へ", "いきましたか"] },
+  { words: ["はい", "万達", "へ", "えいがを", "見", "に", "いきました"], masuAfter: "見" },
+  { words: ["はい", "万達", "へ", "服を", "買い", "に", "いきました"], masuAfter: "買い" },
+  { words: ["いいえ", "どこへ", "も", "いきません", "でした"] }
+ ];
+ const questionList = document.getElementById("weekendQuizQuestions");
+ const template = document.getElementById("weekendQuizQuestion");
+ let complete = false;
+
+ const exercises = questions.map(({ words, masuAfter }, index) => {
+  const question = template.content.firstElementChild.cloneNode(true);
+  question.querySelector(".quiz-number").textContent = index + 1;
+  const answer = question.querySelector(".quiz-answer");
+  const choices = question.querySelector(".quiz-choices");
+  const status = question.querySelector(".quiz-status");
+  const selected = [];
+  const choiceGroups = words.map(word => word === masuAfter ? [word, "ます"] : [word]);
+  let shuffled = shuffleWords();
+  let resetting = false;
+
+  function shuffleWords(previousOrder = words) {
+   const groups = [...choiceGroups];
+   for (let i = groups.length - 1; i > 0; i--) {
+    const other = Math.floor(Math.random() * (i + 1));
+    [groups[i], groups[other]] = [groups[other], groups[i]];
+   }
+   let order = groups.flat();
+   while (order.filter(word => words.includes(word)).every((word, i) => word === words[i]) ||
+          order.every((word, i) => word === previousOrder[i])) {
+    groups.push(groups.shift());
+    order = groups.flat();
+   }
+   return order;
+  }
+
+  function render(focusWord) {
+   answer.replaceChildren();
+   choices.replaceChildren();
+   let focusedButton;
+
+   function addWord(row, word, showMark = false) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = word;
+    button.classList.toggle("quiz-single-character", [...word].length === 1);
+    button.classList.toggle("quiz-yes-no", word === "はい" || word === "いいえ");
+    button.disabled = row === choices && !resetting && selected.length === words.length;
+    button.addEventListener("click", () => {
+     if (complete || resetting) return;
+     if (row === choices && word !== words[selected.length]) {
+      resetting = true;
+      selected.push(word);
+      status.textContent = "×";
+      render(word);
+      setTimeout(() => {
+       selected.length = 0;
+       shuffled = shuffleWords(shuffled);
+       resetting = false;
+       status.textContent = "";
+       render(question.contains(document.activeElement) ? word : undefined);
+      }, 1000);
+      return;
+     }
+     if (row === answer) selected.splice(selected.indexOf(word));
+     else selected.push(word);
+     status.textContent = selected.length === words.length ? "○" : "";
+     render(word);
+     advanceWhenComplete();
+    });
+    if (showMark) {
+     const markedPiece = document.createElement("span");
+     markedPiece.className = "quiz-marked-piece";
+     status.dataset.mark = status.textContent;
+     markedPiece.append(button, status);
+     row.append(markedPiece);
+    } else {
+     row.append(button);
+    }
+    if (word === focusWord) focusedButton = button;
+    return button;
+   }
+
+   selected.forEach((word, i) => addWord(answer, word, i === selected.length - 1 && status.textContent !== ""));
+   const available = shuffled.filter(word => !selected.includes(word));
+   const choiceButtons = available.map(word => addWord(choices, word));
+   const stem = choiceButtons[available.indexOf(masuAfter)];
+   const masu = choiceButtons[available.indexOf("ます")];
+   if (stem && masu) {
+    const pair = document.createElement("span");
+    pair.className = "quiz-choice-pair";
+    stem.before(pair);
+    pair.append(stem, masu);
+   }
+   focusedButton?.focus();
+  }
+
+  render();
+  questionList.append(question);
+  return () => !resetting && selected.length === words.length;
+ });
+
+ function advanceWhenComplete() {
+  if (!exercises.every(isComplete => isComplete())) return;
+  complete = true;
+  document.getElementById("reviewResult").textContent = "全部答对了！";
+ }
+
+})();
+</script>
+<script>
+const nameKey = "weekend_user_name_v1";
+const nameDialog = document.getElementById("reviewName");
+const nameInput = document.getElementById("reviewNameInput");
+if (!localStorage.getItem(nameKey)?.trim()) nameDialog.showModal();
+nameDialog.addEventListener("cancel", event => event.preventDefault());
+nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
+nameDialog.querySelector("form").addEventListener("submit", event => {
+ event.preventDefault();
+ const name = nameInput.value.trim();
+ if (!name) {
+  nameInput.setCustomValidity("请输入姓名。");
+  nameInput.reportValidity();
+  return;
+ }
+ localStorage.setItem(nameKey, name);
+ nameDialog.close();
+ document.getElementById("weekendQuizTitle").focus();
+});
+</script>
+</body>
+</html>
