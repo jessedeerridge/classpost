@@ -18,9 +18,9 @@ body { margin: 0; }
 main { width: min(1100px, 100%); margin: auto; padding: clamp(16px, 4vw, 42px); }
 h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.5rem); }
 .page-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 20px; }
-#undo { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 6px 10px; border: 1px solid #c4a37c; border-radius: 10px; background: #fffaf1; font-weight: 700; white-space: nowrap; cursor: pointer; }
-#undo:disabled { opacity: .5; cursor: default; }
-#undo span { font-size: 1.3em; line-height: 1; }
+#reset { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 6px 10px; border: 1px solid #c4a37c; border-radius: 10px; background: #fffaf1; font-weight: 700; white-space: nowrap; cursor: pointer; }
+#reset:disabled { opacity: .5; cursor: default; }
+#reset span { font-size: 1.3em; line-height: 1; }
 button { font: inherit; color: inherit; }
 button:focus-visible { outline: 3px solid #703409; outline-offset: 3px; }
 #status { margin: 0 0 10px; min-height: 1.5em; font-weight: 700; }
@@ -38,8 +38,6 @@ button:focus-visible { outline: 3px solid #703409; outline-offset: 3px; }
 .card.has-entry { background: var(--tile, #fff8ed); border-color: var(--edge, #d3bda2); }
 .card.pending { border-style: dashed; color: #776754; }
 .card.active { position: relative; z-index: 1; border-color: var(--active); box-shadow: 0 0 0 2px var(--active); cursor: pointer; animation: pulse 1.2s ease-in-out infinite; }
-.card.undo, .card.replace { cursor: pointer; }
-.card.replace:hover, .card.replace:focus-visible { opacity: 1; }
 @keyframes pulse {
  0%, 100% { scale: 1; box-shadow: 0 0 0 1px var(--active); }
  50% { scale: 1.045; box-shadow: 0 0 0 2px var(--active), 0 0 12px 4px #eea635a0; }
@@ -65,7 +63,7 @@ button:focus-visible { outline: 3px solid #703409; outline-offset: 3px; }
 <main>
  <header class="page-header">
   <h1>たべものトーナメント</h1>
-  <button id="undo" type="button" disabled><span aria-hidden="true">↶</span>戻る</button>
+  <button id="reset" type="button" disabled><span aria-hidden="true">↶</span>最初に戻る</button>
  </header>
  <p id="status" role="status"></p>
  <div class="board-view" role="region" aria-label="トーナメント表">
@@ -85,7 +83,7 @@ const foods = [
 ];
 const board = document.getElementById("board");
 const status = document.getElementById("status");
-const undoButton = document.getElementById("undo");
+const resetButton = document.getElementById("reset");
 const rounds = [foods, Array(4), Array(2), Array(1)];
 const matches = rounds.slice(1).flatMap((row, level) =>
  Array.from({ length: row.length }, (_, index) => ({ level, index }))
@@ -94,18 +92,11 @@ let current = 0;
 
 function renderCard(entry, level, index) {
  const match = matches[current];
- const previous = matches[current - 1];
  const pair = Math.floor(index / 2);
  const hasNext = level < rounds.length - 1;
  const winner = hasNext && rounds[level + 1][pair];
  const active = match?.level === level && match.index === pair;
- const previousPair = previous?.level === level && pair === previous.index;
- const replaceable = previousPair && entry && winner !== entry;
- const undoable = previous && entry && (
-  (previousPair && winner === entry) ||
-  (level === previous.level + 1 && index === previous.index)
- );
- const card = document.createElement(active || undoable || replaceable ? "button" : "div");
+ const card = document.createElement(active ? "button" : "div");
  card.className = "card";
  if (!entry) {
   card.classList.add("pending");
@@ -129,12 +120,6 @@ function renderCard(entry, level, index) {
   card.type = "button";
   card.classList.add("active");
   card.addEventListener("click", () => choose(entry));
- } else if (undoable || replaceable) {
-  card.type = "button";
-  card.classList.add(replaceable ? "replace" : "undo");
-  card.title = replaceable ? "直前の勝者を変更" : "直前の対戦に戻る";
-  card.setAttribute("aria-label", `${name}（${card.title}）`);
-  card.addEventListener("click", replaceable ? () => replaceWinner(entry) : undo);
  }
  return card;
 }
@@ -166,7 +151,7 @@ function renderBoard() {
 
 function updateMatch(moveFocus = true) {
  const match = matches[current];
- undoButton.disabled = current === 0;
+ resetButton.disabled = current === 0;
  if (match) {
   const stage = ["1回戦", "準決勝", "決勝"][match.level];
   status.textContent = match.level === 2 ? stage : `${stage}　${match.index + 1}組目`;
@@ -174,7 +159,7 @@ function updateMatch(moveFocus = true) {
   status.textContent = `優勝　${rounds.at(-1)[0][0]}`;
  }
  renderBoard();
- if (moveFocus) board.querySelector(match ? ".active" : ".champion").focus();
+ if (moveFocus) (match ? board.querySelector(".active") : resetButton).focus();
 }
 
 function choose(entry) {
@@ -184,20 +169,11 @@ function choose(entry) {
  updateMatch();
 }
 
-function undo() {
- current--;
- const { level, index } = matches[current];
- rounds[level + 1][index] = undefined;
+resetButton.addEventListener("click", () => {
+ for (const row of rounds.slice(1)) row.fill(undefined);
+ current = 0;
  updateMatch();
-}
-
-function replaceWinner(entry) {
- const { level, index } = matches[current - 1];
- rounds[level + 1][index] = entry;
- updateMatch();
-}
-
-undoButton.addEventListener("click", undo);
+});
 updateMatch(false);
 </script>
 </body>
