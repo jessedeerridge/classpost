@@ -20,13 +20,22 @@ h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.5rem); }
 .page-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 20px; }
 #undo { display: grid; place-items: center; flex: 0 0 44px; height: 44px; padding: 0; border: 1px solid #c4a37c; border-radius: 10px; background: #fffaf1; font-size: 1.5rem; font-weight: 700; cursor: pointer; }
 #undo:disabled { opacity: .5; cursor: default; }
-button { font: inherit; color: inherit; }
-button:focus-visible { outline: 3px solid #703409; outline-offset: 3px; }
+button, input { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible { outline: 3px solid #703409; outline-offset: 3px; }
+#nameDialog { width: min(400px, calc(100% - 32px)); padding: 24px; border: 1px solid #dfc7a8; border-radius: 16px; background: #fffcf5; color: inherit; }
+#nameDialog::backdrop { background: #35241366; }
+#nameDialog form { display: grid; gap: 12px; }
+#namePrompt { font-weight: 600; }
+#namePrompt strong { color: #c5232e; font-weight: 800; }
+#neighborName { width: 100%; min-height: 44px; padding: 8px; border: 1px solid #c4a37c; border-radius: 8px; }
+#nameDialog button { justify-self: end; min-height: 44px; padding: 6px 16px; border: 0; border-radius: 8px; background: #854419; color: #fff; cursor: pointer; }
 #status { margin: 0 0 10px; min-height: 1.5em; font-weight: 700; }
 .board-view { overflow-x: auto; padding: 12px 5px; border: 1px solid #dfc7a8; border-radius: 18px; background: #fffcf5; }
 .board { margin: auto; }
 .round, .links { display: flex; }
 .slot { display: grid; place-items: center; flex: 1 1 0; min-width: 0; padding: 0 4px; }
+.slot.named-result { grid-template-columns: minmax(0, 1fr) min(42%, 128px) minmax(0, 1fr); gap: 8px; }
+.rank-label { justify-self: end; text-align: right; overflow-wrap: anywhere; font-size: clamp(.85rem, 2.4vw, 1.2rem); font-weight: 800; }
 .card {
  display: grid; place-items: center; align-content: center; gap: 4px;
  width: min(100%, 128px); min-height: 64px; padding: 4px;
@@ -59,6 +68,13 @@ button:focus-visible { outline: 3px solid #703409; outline-offset: 3px; }
 </style>
 </head>
 <body>
+<dialog id="nameDialog" lang="zh-CN" aria-labelledby="namePrompt">
+ <form id="nameForm" autocomplete="off">
+  <label id="namePrompt" for="neighborName">请输入<strong>坐在你旁边的人</strong>的名字哦。</label>
+  <input id="neighborName" type="text" maxlength="24" autocomplete="off" required autofocus>
+  <button type="submit">确定</button>
+ </form>
+</dialog>
 <main>
  <header class="page-header">
   <h1>たべものトーナメント</h1>
@@ -83,11 +99,15 @@ const foods = [
 const board = document.getElementById("board");
 const status = document.getElementById("status");
 const undoButton = document.getElementById("undo");
+const nameDialog = document.getElementById("nameDialog");
+const nameForm = document.getElementById("nameForm");
+const nameInput = document.getElementById("neighborName");
 const rounds = [foods, Array(4), Array(2), Array(1)];
 const matches = rounds.slice(1).flatMap((row, level) =>
  Array.from({ length: row.length }, (_, index) => ({ level, index }))
 );
 let current = 0;
+let neighborName = "";
 
 function renderCard(entry, level, index) {
  const match = matches[current];
@@ -131,7 +151,15 @@ function renderBoard() {
   for (let index = 0; index < rounds[level].length; index++) {
    const slot = document.createElement("div");
    slot.className = "slot";
-   slot.append(renderCard(rounds[level][index], level, index));
+   const card = renderCard(rounds[level][index], level, index);
+   if (card.classList.contains("champion")) {
+    const label = document.createElement("span");
+    label.className = "rank-label";
+    label.textContent = `${neighborName}さんの1位`;
+    slot.classList.add("named-result");
+    slot.append(label);
+   }
+   slot.append(card);
    row.append(slot);
   }
   board.append(row);
@@ -174,7 +202,23 @@ undoButton.addEventListener("click", () => {
  rounds[level + 1][index] = undefined;
  updateMatch();
 });
+nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
+nameForm.addEventListener("submit", event => {
+ event.preventDefault();
+ const name = nameInput.value.trim();
+ if (!name) {
+  nameInput.setCustomValidity("请输入名字。");
+  nameInput.reportValidity();
+  return;
+ }
+ neighborName = name;
+ nameForm.reset();
+ nameDialog.close();
+ board.querySelector(".active").focus();
+});
+nameDialog.addEventListener("cancel", event => event.preventDefault());
 updateMatch(false);
+nameDialog.showModal();
 </script>
 </body>
 </html>
