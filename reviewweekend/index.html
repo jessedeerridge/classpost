@@ -93,6 +93,10 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
 #weekendQuiz .quiz-single-character{min-width:calc(1.5em + 3 * var(--piece-padding) + 3px)}
 #weekendQuiz .quiz-yes-no{background:#e9f5fa}
 #weekendQuiz button:disabled{opacity:.5;cursor:default}
+#weekendQuiz .quiz-joined-pair{gap:0}
+#weekendQuiz .quiz-joined-pair button:first-child{border-start-end-radius:0;border-end-end-radius:0}
+#weekendQuiz .quiz-joined-pair button:last-child{border-start-start-radius:0;border-end-start-radius:0;border-inline-start:0}
+#weekendQuiz .quiz-unavailable:disabled{background:#f0f0f0;color:#666;opacity:1}
 #weekendQuiz button:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
 @media(max-width:400px){
  #weekendQuiz{max-width:none;padding:8px}
@@ -129,13 +133,14 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
   { words: ["しゅうまつ", "どこか", "へ", "いきましたか"] },
   { words: ["はい", "万達", "へ", "えいがを", "見", "に", "いきました"], masuAfter: "見" },
   { words: ["はい", "万達", "へ", "服を", "買い", "に", "いきました"], masuAfter: "買い" },
-  { words: ["いいえ", "どこへ", "も", "いきません", "でした"] }
+  { words: ["いいえ", "どこへ", "も", "いきません", "でした"] },
+  { words: ["どようび", "そと", "で", "バドミントン", "を", "し", "ませんか"], masuAfter: "し", disableMasu: true }
  ];
  const questionList = document.getElementById("weekendQuizQuestions");
  const template = document.getElementById("weekendQuizQuestion");
  let complete = false;
 
- const exercises = questions.map(({ words, masuAfter }, index) => {
+ const exercises = questions.map(({ words, masuAfter, disableMasu = false }, index) => {
   const question = template.content.firstElementChild.cloneNode(true);
   question.querySelector(".quiz-number").textContent = index + 1;
   const answer = question.querySelector(".quiz-answer");
@@ -172,7 +177,9 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
     button.textContent = word;
     button.classList.toggle("quiz-single-character", [...word].length === 1);
     button.classList.toggle("quiz-yes-no", word === "はい" || word === "いいえ");
-    button.disabled = row === choices && !resetting && selected.length === words.length;
+    const unavailable = disableMasu && word === "ます";
+    button.classList.toggle("quiz-unavailable", unavailable);
+    button.disabled = unavailable || (row === choices && !resetting && selected.length === words.length);
     button.addEventListener("click", () => {
      if (complete || resetting) return;
      if (row === choices && word !== words[selected.length]) {
@@ -216,6 +223,7 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
    if (stem && masu) {
     const pair = document.createElement("span");
     pair.className = "quiz-choice-pair";
+    pair.classList.toggle("quiz-joined-pair", disableMasu);
     stem.before(pair);
     pair.append(stem, masu);
    }
