@@ -16,8 +16,9 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { width: min(1100px, 100%); margin: auto; padding: clamp(16px, 4vw, 42px); }
-.page-header { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+.board-controls { display: flex; justify-content: flex-end; margin: 0 8px 8px; }
 #undo { display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border: 1px solid #c4a37c; border-radius: 50%; background: #fffaf1; font-size: 2rem; font-weight: 700; cursor: pointer; }
+#undo span { -webkit-text-stroke: 1.4px currentColor; }
 #undo:disabled { opacity: .5; cursor: default; }
 button, input { font: inherit; color: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
@@ -79,11 +80,11 @@ button:focus-visible { outline: 2px dashed var(--active); outline-offset: 3px; }
  </form>
 </dialog>
 <main>
- <header class="page-header">
-  <button id="undo" type="button" aria-label="1試合戻る" title="1試合戻る" disabled><span aria-hidden="true">↶</span></button>
- </header>
  <p id="status" role="status"></p>
  <div class="board-view" role="region" aria-label="トーナメント表">
+  <div class="board-controls">
+   <button id="undo" type="button" aria-label="1試合戻る" title="1試合戻る" disabled><span aria-hidden="true">↶</span></button>
+  </div>
   <div class="board" id="board"></div>
  </div>
 </main>
