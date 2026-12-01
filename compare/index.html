@@ -33,11 +33,11 @@ button:focus-visible { outline: 3px solid #703409; outline-offset: 3px; }
 }
 .card.has-entry { background: var(--tile, #fff8ed); border-color: var(--edge, #d3bda2); }
 .card.pending { border-style: dashed; color: #776754; }
-.card.active { border-color: var(--active); box-shadow: 0 0 0 2px var(--active); cursor: pointer; animation: pulse 1.1s ease-in-out infinite; }
+.card.active { position: relative; z-index: 1; border-color: var(--active); box-shadow: 0 0 0 2px var(--active); cursor: pointer; animation: pulse 1.2s ease-in-out infinite; }
 .card.undo { cursor: pointer; }
 @keyframes pulse {
- 0%, 100% { box-shadow: 0 0 0 1px var(--active); }
- 50% { box-shadow: 0 0 0 3px var(--active), inset 0 0 0 2px #fff8ed; }
+ 0%, 100% { scale: 1; box-shadow: 0 0 0 1px var(--active); }
+ 50% { scale: 1.045; box-shadow: 0 0 0 2px var(--active), 0 0 12px 4px #eea635a0; }
 }
 @media (prefers-reduced-motion: reduce) { .card.active { animation: none; } }
 .card.active:hover { transform: translateY(-2px); }
