@@ -16,17 +16,9 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { width: min(1100px, 100%); margin: auto; padding: clamp(16px, 4vw, 42px); }
-h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.5rem); }
-button, input { font: inherit; color: inherit; }
-button:focus-visible, input:focus-visible { outline: 3px solid #703409; outline-offset: 3px; }
-.controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-.action { padding: 9px 16px; min-height: 44px; border: 1px solid #c4a37c; border-radius: 10px; background: #fffaf1; font-weight: 700; cursor: pointer; }
-.action.primary { color: white; background: #854419; border-color: #854419; }
-#setup { padding: 20px; margin-bottom: 20px; background: #fffdf9; border: 1px solid #dfc7a8; border-radius: 16px; }
-#setup p { margin: 0 0 12px; }
-#names { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 10px; margin-bottom: 16px; }
-#names label { display: flex; align-items: center; gap: 7px; font-weight: 700; }
-#names input { width: 100%; min-width: 0; min-height: 42px; padding: 6px 8px; border: 1px solid #ccae87; border-radius: 8px; background: #fff; }
+h1 { margin: 0 0 20px; font-size: clamp(1.6rem, 4vw, 2.5rem); }
+button { font: inherit; color: inherit; }
+button:focus-visible { outline: 3px solid #703409; outline-offset: 3px; }
 #status { margin: 0 0 10px; min-height: 1.5em; font-weight: 700; }
 .board-view { overflow-x: auto; padding: 12px 5px; border: 1px solid #dfc7a8; border-radius: 18px; background: #fffcf5; }
 .board { margin: auto; }
@@ -41,7 +33,13 @@ button:focus-visible, input:focus-visible { outline: 3px solid #703409; outline-
 }
 .card.has-entry { background: var(--tile, #fff8ed); border-color: var(--edge, #d3bda2); }
 .card.pending { border-style: dashed; color: #776754; }
-.card.active { border-color: var(--active); box-shadow: 0 0 0 2px var(--active); cursor: pointer; }
+.card.active { border-color: var(--active); box-shadow: 0 0 0 2px var(--active); cursor: pointer; animation: pulse 1.1s ease-in-out infinite; }
+.card.undo { cursor: pointer; }
+@keyframes pulse {
+ 0%, 100% { box-shadow: 0 0 0 1px var(--active); }
+ 50% { box-shadow: 0 0 0 3px var(--active), inset 0 0 0 2px #fff8ed; }
+}
+@media (prefers-reduced-motion: reduce) { .card.active { animation: none; } }
 .card.active:hover { transform: translateY(-2px); }
 .card.eliminated { opacity: .55; }
 .card.champion { border: 3px solid #aa6614; box-shadow: 0 0 0 3px #f9dda0; }
@@ -51,7 +49,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid #703409; outline-
 .link::before { content: ""; position: absolute; left: 25%; right: 25%; top: 50%; bottom: 0; border: solid var(--line); border-width: 2px 2px 0; border-radius: 6px 6px 0 0; }
 .link::after { content: ""; position: absolute; left: 50%; top: 0; height: 50%; border-left: 2px solid var(--line); }
 @media (max-width: 480px) {
- #names { grid-template-columns: repeat(2, minmax(0, 1fr)); }
  .board-view { border-radius: 12px; }
  .slot { padding-inline: 2px; }
  .card { padding-inline: 1px; border-radius: 8px; font-size: .72rem; }
@@ -61,94 +58,72 @@ button:focus-visible, input:focus-visible { outline: 3px solid #703409; outline-
 </head>
 <body>
 <main>
- <div class="controls">
-  <h1>たべものトーナメント</h1>
-  <button id="edit" class="action" type="button" hidden>名前を変更</button>
- </div>
- <form id="setup">
-  <p>左から順に、候補の名前を8つ入力してください。</p>
-  <div id="names"></div>
-  <button class="action primary" type="submit">はじめる</button>
- </form>
+ <h1>たべものトーナメント</h1>
  <p id="status" role="status"></p>
  <div class="board-view" role="region" aria-label="トーナメント表">
   <div class="board" id="board"></div>
  </div>
 </main>
 <script>
-const examples = [
+const foods = [
  ["やきにく", "🥩", "#ffe0bc", "#d99255"],
  ["さかな", "🐟", "#d5effc", "#69a9cb"],
  ["ラーメン", "🍜", "#ffedbc", "#dca638"],
- ["米粉", "🥣", "#fde0e6", "#d98a9b"],
+ ["米粉", "🍜", "#fde0e6", "#d98a9b"],
  ["すいか", "🍉", "#ddf4d5", "#80b16f"],
  ["ミカン", "🍊", "#ffebc5", "#da9d4b"],
- ["ポテチ", "🥔", "#eee0fa", "#ab91d3"],
+ ["お菓子", "🍪", "#eee0fa", "#ab91d3"],
  ["チョコ", "🍫", "#ffdde2", "#d78497"]
 ];
-const setup = document.getElementById("setup");
-const names = document.getElementById("names");
 const board = document.getElementById("board");
 const status = document.getElementById("status");
-const edit = document.getElementById("edit");
-const inputs = examples.map(([name], index) => {
- const label = document.createElement("label");
- label.append(String(index + 1));
- const input = document.createElement("input");
- input.type = "text";
- input.value = name;
- input.maxLength = 24;
- input.required = true;
- input.setAttribute("aria-label", `候補 ${index + 1}`);
- input.addEventListener("input", () => input.setCustomValidity(""));
- label.append(input);
- names.append(label);
- return input;
-});
+const rounds = [foods, Array(4), Array(2), Array(1)];
+const matches = rounds.slice(1).flatMap((row, level) =>
+ Array.from({ length: row.length }, (_, index) => ({ level, index }))
+);
+let current = 0;
 
-let rounds;
-let activeRound = 0;
-let activeMatch = 0;
-let playing = false;
-
-function prepare(entries) {
- rounds = [entries.map(name => ({ name })), Array(4), Array(2), Array(1)];
- activeRound = 0;
- activeMatch = 0;
-}
-
-function renderCard(entry, roundIndex, index) {
- const active = playing && roundIndex === activeRound && Math.floor(index / 2) === activeMatch;
- const hasNext = roundIndex < rounds.length - 1;
- const winner = hasNext && rounds[roundIndex + 1][Math.floor(index / 2)];
- const card = document.createElement(active ? "button" : "div");
+function renderCard(entry, level, index) {
+ const match = matches[current];
+ const previous = matches[current - 1];
+ const pair = Math.floor(index / 2);
+ const hasNext = level < rounds.length - 1;
+ const winner = hasNext && rounds[level + 1][pair];
+ const active = match?.level === level && match.index === pair;
+ const undoable = previous && entry && (
+  (level === previous.level && pair === previous.index && winner === entry) ||
+  (level === previous.level + 1 && index === previous.index)
+ );
+ const card = document.createElement(active || undoable ? "button" : "div");
  card.className = "card";
  if (!entry) {
   card.classList.add("pending");
   card.textContent = "—";
   return card;
  }
+ const [name, symbol, tile, edge] = entry;
  card.classList.add("has-entry");
  if (winner && winner !== entry) card.classList.add("eliminated");
  if (!hasNext) card.classList.add("champion");
- const example = examples.find(([name]) => name === entry.name);
- if (example) {
-  const [, symbol, tile, edge] = example;
-  card.style.setProperty("--tile", tile);
-  card.style.setProperty("--edge", edge);
-  const icon = document.createElement("span");
-  icon.className = "icon";
-  icon.setAttribute("aria-hidden", "true");
-  icon.textContent = symbol;
-  card.append(icon);
- }
+ card.style.setProperty("--tile", tile);
+ card.style.setProperty("--edge", edge);
+ const icon = document.createElement("span");
+ icon.className = "icon";
+ icon.setAttribute("aria-hidden", "true");
+ icon.textContent = symbol;
  const title = document.createElement("span");
- title.textContent = entry.name;
- card.append(title);
+ title.textContent = name;
+ card.append(icon, title);
  if (active) {
   card.type = "button";
   card.classList.add("active");
   card.addEventListener("click", () => choose(entry));
+ } else if (undoable) {
+  card.type = "button";
+  card.classList.add("undo");
+  card.title = "直前の対戦に戻る";
+  card.setAttribute("aria-label", `${name}（直前の対戦に戻る）`);
+  card.addEventListener("click", undo);
  }
  return card;
 }
@@ -178,58 +153,33 @@ function renderBoard() {
  }
 }
 
-function updateMatch() {
- const champion = rounds.at(-1)[0];
- if (champion) {
-  playing = false;
-  status.textContent = `優勝　${champion.name}`;
+function updateMatch(moveFocus = true) {
+ const match = matches[current];
+ if (match) {
+  const stage = ["1回戦", "準決勝", "決勝"][match.level];
+  status.textContent = match.level === 2 ? stage : `${stage}　${match.index + 1}組目`;
  } else {
-  const stage = ["1回戦", "準決勝", "決勝"][activeRound];
-  status.textContent = activeRound === 2 ? stage : `${stage}　${activeMatch + 1}組目`;
+  status.textContent = `優勝　${rounds.at(-1)[0][0]}`;
  }
  renderBoard();
- if (playing) board.querySelector(".active").focus();
- else edit.focus();
+ if (moveFocus) board.querySelector(match ? ".active" : ".champion").focus();
 }
 
 function choose(entry) {
- rounds[activeRound + 1][activeMatch] = entry;
- activeMatch++;
- if (activeMatch === rounds[activeRound + 1].length) {
-  activeRound++;
-  activeMatch = 0;
- }
+ const { level, index } = matches[current];
+ rounds[level + 1][index] = entry;
+ current++;
  updateMatch();
 }
 
-setup.addEventListener("submit", event => {
- event.preventDefault();
- const entries = inputs.map(input => input.value.trim());
- const blank = entries.indexOf("");
- if (blank !== -1) {
-  inputs[blank].setCustomValidity("候補の名前を入力してください。");
-  inputs[blank].reportValidity();
-  return;
- }
- prepare(entries);
- playing = true;
- setup.hidden = true;
- edit.hidden = false;
+function undo() {
+ current--;
+ const { level, index } = matches[current];
+ rounds[level + 1][index] = undefined;
  updateMatch();
-});
+}
 
-edit.addEventListener("click", () => {
- playing = false;
- setup.hidden = false;
- edit.hidden = true;
- status.textContent = "";
- prepare(inputs.map(input => input.value.trim()));
- renderBoard();
- inputs[0].focus();
-});
-
-prepare(examples.map(([name]) => name));
-renderBoard();
+updateMatch(false);
 </script>
 </body>
 </html>
