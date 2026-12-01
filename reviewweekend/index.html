@@ -118,11 +118,20 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
 }
 #weekendQuiz .quiz-joined-pair button:last-child{
  --characters:2;
+ position:relative;
  padding-inline-start:0;
  border-inline-start:0;
  border-start-start-radius:0;
  border-end-start-radius:0;
  text-align:start;
+}
+#weekendQuiz .quiz-joined-pair button:last-child::before{
+ content:"";
+ position:absolute;
+ inset-block:5px;
+ inset-inline-start:0;
+ border-inline-start:1px dotted #bdc5b9;
+ pointer-events:none;
 }
 #weekendQuiz .quiz-unavailable:disabled{background:#f0f0f0;color:#666;opacity:1}
 #weekendQuiz button:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
