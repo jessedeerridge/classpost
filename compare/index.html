@@ -16,9 +16,14 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { width: min(1100px, 100%); margin: auto; padding: clamp(16px, 4vw, 42px); }
-.board-controls { display: flex; justify-content: flex-end; margin: 0 8px 8px; }
-#undo { display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border: 1px solid #c4a37c; border-radius: 50%; background: #fffaf1; font-size: 2rem; font-weight: 700; cursor: pointer; }
-#undo span { -webkit-text-stroke: 1.4px currentColor; }
+.board-controls { display: flex; justify-content: flex-end; margin: 0 0 6px; }
+#undo {
+ display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+ min-height: 44px; padding: 0 12px; border: 1px solid #c4a37c; border-radius: 8px;
+ background: #fffaf1; font: inherit; font-size: .875rem; font-weight: 700;
+ white-space: nowrap; cursor: pointer; touch-action: manipulation;
+}
+#undo:active:not(:disabled) { background: #f4e3cc; }
 #undo:disabled { opacity: .5; cursor: default; }
 button, input { font: inherit; color: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
@@ -63,10 +68,15 @@ button:focus-visible { outline: 2px dashed var(--active); outline-offset: 3px; }
 .link { position: relative; flex: 1 1 0; height: clamp(26px, 5vw, 54px); }
 .link::before { content: ""; position: absolute; left: 25%; right: 25%; top: 50%; bottom: 0; border: solid var(--line); border-width: 2px 2px 0; border-radius: 6px 6px 0 0; }
 .link::after { content: ""; position: absolute; left: 50%; top: 0; height: 50%; border-left: 2px solid var(--line); }
-@media (max-width: 480px) {
- .board-view { border-radius: 12px; }
- .slot { padding-inline: 2px; }
- .card { padding-inline: 1px; border-radius: 8px; font-size: .72rem; }
+@media (max-width: 600px) {
+ main { padding: 8px 0; }
+ .board-controls { margin-inline: 4px; }
+ .board-view { padding-inline: 0; border-inline: 0; border-radius: 0; }
+ .slot { padding-inline: 1px; }
+ .slot.named-result { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+ .rank-label { justify-self: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ .card { padding-inline: 0; border-radius: 8px; font-size: clamp(.5rem, 2.6vw, .875rem); white-space: nowrap; }
+ .card.active { border-width: 2px; animation: none; }
  .icon { font-size: 1.15rem; }
 }
 </style>
@@ -81,10 +91,10 @@ button:focus-visible { outline: 2px dashed var(--active); outline-offset: 3px; }
 </dialog>
 <main>
  <p id="status" role="status"></p>
+ <div class="board-controls">
+  <button id="undo" type="button" disabled><span aria-hidden="true">←</span> 1試合戻る</button>
+ </div>
  <div class="board-view" role="region" aria-label="トーナメント表">
-  <div class="board-controls">
-   <button id="undo" type="button" aria-label="1試合戻る" title="1試合戻る" disabled><span aria-hidden="true">↶</span></button>
-  </div>
   <div class="board" id="board"></div>
  </div>
 </main>
@@ -159,6 +169,7 @@ function renderBoard() {
     const label = document.createElement("span");
     label.className = "rank-label";
     label.textContent = `${neighborName}さんの1位は`;
+    label.title = label.textContent;
     slot.classList.add("named-result");
     slot.append(label);
    }
@@ -189,7 +200,7 @@ function updateMatch(moveFocus = true) {
   status.textContent = `優勝　${rounds.at(-1)[0][0]}`;
  }
  renderBoard();
- if (moveFocus) (match ? board.querySelector(".active") : undoButton).focus();
+ if (moveFocus) (match ? board.querySelector(".active") : undoButton).focus({ preventScroll: true });
 }
 
 function choose(entry) {
@@ -200,10 +211,11 @@ function choose(entry) {
 }
 
 undoButton.addEventListener("click", () => {
+ if (current === 0) return;
  current--;
  const { level, index } = matches[current];
  rounds[level + 1][index] = undefined;
- updateMatch();
+ updateMatch(current === 0);
 });
 nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
 nameForm.addEventListener("submit", event => {
