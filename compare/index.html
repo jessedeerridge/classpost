@@ -20,7 +20,7 @@ main { width: min(1100px, 100%); margin: auto; padding: clamp(16px, 4vw, 42px); 
 #undo {
  display: grid; place-items: center;
  width: 44px; height: 44px; padding: 0; border: 1px solid #c4a37c; border-radius: 8px;
- background: #fffaf1; font-size: 1.4rem; line-height: 1; font-weight: 700;
+ background: #fffaf1;
  cursor: pointer; touch-action: manipulation;
 }
 #undo:active:not(:disabled) { background: #f4e3cc; }
@@ -98,10 +98,14 @@ button:focus-visible { outline: 2px dashed var(--active); outline-offset: 3px; }
 </dialog>
 <main>
  <p id="status" role="status"></p>
- <div class="board-controls">
-  <button id="undo" type="button" aria-label="1試合戻る" title="1試合戻る" disabled><span aria-hidden="true">←</span></button>
- </div>
  <div class="board-view" role="region" aria-label="トーナメント表">
+  <div class="board-controls">
+   <button id="undo" type="button" aria-label="1試合戻る" title="1試合戻る" disabled>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+     <path d="M3 13l4 4 4-4m-4 4v-5a7 7 0 0 1 14 0v5"/>
+    </svg>
+   </button>
+  </div>
   <div class="board" id="board"></div>
  </div>
 </main>
