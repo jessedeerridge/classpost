@@ -33,13 +33,13 @@ button:focus-visible { outline: 2px dashed var(--active); outline-offset: 3px; }
 #nameDialog form { display: grid; gap: 12px; }
 #namePrompt { font-weight: 600; }
 #namePrompt:focus { outline: none; }
-#namePrompt strong { color: #c5232e; font-weight: 800; text-decoration: underline wavy; text-underline-offset: .2em; }
+#namePrompt strong { color: #c5232e; font-weight: 800; text-decoration: underline wavy 2px; text-decoration-skip-ink: none; text-underline-offset: .2em; }
 #neighborName { width: 100%; min-height: 44px; padding: 8px; border: 1px solid #c4a37c; border-radius: 8px; }
 #neighborName:focus { outline: none; border-color: var(--active); }
 #nameDialog button { min-height: 44px; padding: 6px 16px; border: 0; border-radius: 8px; background: #854419; color: #fff; cursor: pointer; touch-action: manipulation; }
 #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 600px), (max-height: 450px) {
- #nameDialog { inset-block: 12px auto; margin-block: 0; padding: 16px; }
+ #nameDialog { padding: 16px; }
 }
 .board-view { overflow-x: auto; padding: 12px 5px; border: 1px solid #dfc7a8; border-radius: 18px; background: #fffcf5; }
 .board { margin: auto; }
