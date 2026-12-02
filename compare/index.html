@@ -180,7 +180,7 @@ function renderBoard() {
    if (level === rounds.length - 1 && neighborName) {
     const label = document.createElement("span");
     label.className = "rank-label";
-    label.textContent = `${neighborName}さんの1位は`;
+    label.textContent = `${neighborName}さんのNo.1`;
     label.title = label.textContent;
     slot.classList.add("named-result");
     slot.append(label);
