@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>きのう、よる、なにを しましたか。</title>
+<title>きのう、よる、なにをしましたか。</title>
 <style>
 *{box-sizing:border-box}
 :root{
@@ -2152,7 +2152,7 @@ function setActivityMode(mode){
  const guide=document.getElementById("modeGuideText");
  if(guide)guide.textContent={lunch:"说说自己中午做了什么吧。",night:"说说自己昨天晚上做了什么吧。"}[mode];
  const question=document.querySelector(".question");
- if(question)question.textContent={lunch:"おひる、どこへ いきましたか。",night:"きのう、よる、どこかへ いきましたか。"}[mode];
+ if(question)question.textContent={lunch:"おひる、どこへ いきましたか。",night:"きのう、よる、なにをしましたか。"}[mode];
  renderPlaces();updatePatterns();updatePreview();renderSecondStage();refreshPostButton();
 }
 
