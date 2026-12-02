@@ -1305,6 +1305,8 @@ function preserveFeedPosition(feed){
   { words: ["すみません", "にちようび", "は", "ちょっと...", "ようじ", "が", "あります"] }
  ];
  const translations = { "バドミントンを": "羽毛球", "ようじ": "有事" };
+ const title = document.getElementById("weekendQuizTitle");
+ title.textContent = `${title.textContent}（共 ${questions.length} 题）`;
  const dialog = document.getElementById("weekendQuiz");
  const questionList = document.getElementById("weekendQuizQuestions");
  const template = document.getElementById("weekendQuizQuestion");
