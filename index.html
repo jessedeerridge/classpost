@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>しゅうまつ、なにをしましたか。</title>
+<title>きのう、よる、なにを しましたか。</title>
 <style>
 *{box-sizing:border-box}
 :root{
@@ -546,7 +546,7 @@ padding:7px 10px;font:600 17px inherit;cursor:pointer;transition:.15s}
 }
 
 
-/* ひる／しゅうまつ 切り替え */
+/* ひる／きのうのよる 切り替え */
 .mode-switch-wrap{
  display:flex;
  justify-content:flex-start;
@@ -1417,7 +1417,7 @@ function preserveFeedPosition(feed){
   localStorage.setItem(WEEKEND_QUIZ_PASS_PREFIX + userName, String(Date.now()));
   setTimeout(() => {
    dialog.close();
-   openWeekendActivity();
+   openNightActivity();
   }, 600);
  }
 
@@ -1452,7 +1452,7 @@ function preserveFeedPosition(feed){
 <div class="mode-switch-wrap">
   <div class="mode-switch" role="group" aria-label="時間帯切り替え">
     <button type="button" id="lunchModeBtn" class="mode-switch-btn active" onclick="setActivityMode('lunch')">中午</button>
-    <button type="button" id="weekendModeBtn" class="mode-switch-btn" onclick="setActivityMode('weekend')">周末</button>
+    <button type="button" id="nightModeBtn" class="mode-switch-btn" onclick="setActivityMode('night')">昨天晚上</button>
   </div>
 </div>
 <div class="question">おひる、どこへ いきましたか。</div>
@@ -1538,9 +1538,9 @@ let posts=JSON.parse(localStorage.getItem("weekend3_posts_v1")||"[]");
 const WEEKEND_QUIZ_PASS_PREFIX="weekend_quiz_passed_at_v2:";
 const WEEKEND_QUIZ_PASS_DURATION=60*60*1000;
 
-function openWeekendActivity(){
- setActivityMode("weekend");
- document.getElementById("weekendModeBtn").focus();
+function openNightActivity(){
+ setActivityMode("night");
+ document.getElementById("nightModeBtn").focus();
 }
 
 function saveName(){
@@ -1552,7 +1552,7 @@ function saveName(){
  const passedAt=Number(localStorage.getItem(WEEKEND_QUIZ_PASS_PREFIX+userName));
  const elapsed=Date.now()-passedAt;
  if(passedAt>0 && elapsed>=0 && elapsed<WEEKEND_QUIZ_PASS_DURATION){
-   openWeekendActivity();
+   openNightActivity();
    return;
  }
  document.getElementById("weekendQuiz").showModal();
@@ -1825,7 +1825,7 @@ const adjectives=[
 let selectedAdjective=null;
 function adjectiveSentences(a){if(!a)return [];return a.na?[a.stem+"でした",a.stem+"じゃなかったです"]:[a.stem+"かったです",a.stem+"くなかったです"];}
 const tasteTranslations=Object.fromEntries(adjectives.flatMap(a=>adjectiveSentences(a).map((sentence,i)=>[sentence,i?a.negative:a.positive])));
-function currentAdjective(){return activityMode==="weekend"?selectedAdjective:adjectives[0];}
+function currentAdjective(){return activityMode==="night"?selectedAdjective:adjectives[0];}
 function currentTasteSentences(){return adjectiveSentences(currentAdjective());}
 let tasteParts=[];
 let tasteErrorTimer;
@@ -1855,7 +1855,7 @@ function resetTaste(){
  tasteParts=[];
 }
 function renderTaste(){
- const selector=document.getElementById("adjectiveArea");selector.hidden=activityMode!=="weekend";selector.replaceChildren();
+ const selector=document.getElementById("adjectiveArea");selector.hidden=activityMode!=="night";selector.replaceChildren();
  for(const adjective of adjectives){
    const button=document.createElement("button");button.type="button";
    button.className="choice verb-choice"+(adjective===selectedAdjective?" selected":"");
@@ -2146,13 +2146,13 @@ function setActivityMode(mode){
    selectedPlace="";selectedPattern="";selectedNoun="";selectedVerb="";selectedPartner="";travelDestination="";
    closePartnerModal();
  }
- for(const name of ["lunch","weekend"]){
+ for(const name of ["lunch","night"]){
    document.getElementById(name+"ModeBtn")?.classList.toggle("active",mode===name);
  }
  const guide=document.getElementById("modeGuideText");
- if(guide)guide.textContent={lunch:"说说自己中午做了什么吧。",weekend:"说说自己周末做了什么吧。"}[mode];
+ if(guide)guide.textContent={lunch:"说说自己中午做了什么吧。",night:"说说自己昨天晚上做了什么吧。"}[mode];
  const question=document.querySelector(".question");
- if(question)question.textContent={lunch:"おひる、どこへ いきましたか。",weekend:"しゅうまつ、どこかへ いきましたか。"}[mode];
+ if(question)question.textContent={lunch:"おひる、どこへ いきましたか。",night:"きのう、よる、どこかへ いきましたか。"}[mode];
  renderPlaces();updatePatterns();updatePreview();renderSecondStage();refreshPostButton();
 }
 
@@ -2385,7 +2385,7 @@ function renderPosts(){
        return verbCard+"<span>。</span>";
      };
      const name=`<span class="posted-name">${p.author?`（${p.author}）`:""}</span>`;
-     const modePrefix=`<span class="posted-mode-prefix">${p.mode==="lunch"?"おひる、":p.mode==="night"?"きのう、":"しゅうまつ、"}</span>`;
+     const modePrefix=`<span class="posted-mode-prefix">${p.mode==="lunch"?"おひる、":p.mode==="night"?"きのう、よる、":"しゅうまつ、"}</span>`;
 
      if(p.place==="やまに のぼりました"){
        const row1=`<div class="posted-row">${name}${modePrefix}${card("やま","山")}<span>に のぼりました。</span></div>`;
@@ -2719,7 +2719,7 @@ setInterval(()=>{
 
 <script>
 /* 投稿欄が展開中なら、操作ボタンを押した時点で収納する。
-   お昼／夜／週末の切替ボタンも含む。三角ボタン自身は除外。 */
+   お昼／きのうの夜の切替ボタンも含む。三角ボタン自身は除外。 */
 (()=>{
  const feed=document.getElementById("feed");
  const expandBtn=document.getElementById("feedExpandBtn");
