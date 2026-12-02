@@ -1226,6 +1226,7 @@ function preserveFeedPosition(feed){
  cursor:pointer;
 }
 #weekendQuiz .quiz-single-character{min-width:calc(1.5em + 3 * var(--piece-padding) + 3px)}
+#weekendQuiz .quiz-yes-no{background:#e9f5fa}
 #weekendQuiz button:disabled{opacity:.5;cursor:default}
 #weekendQuiz .quiz-joined-pair{--divider-padding:2px;display:inline-flex;gap:0}
 #weekendQuiz .quiz-joined-pair button{
@@ -1284,9 +1285,9 @@ function preserveFeedPosition(feed){
 (() => {
  const questions = [
   { words: ["しゅうまつ", "どこか", "へ", "いきましたか"] },
-  { words: ["万達", "へ", "えいがを", "み", "に", "いきました"], masuAfter: ["み"] },
-  { words: ["万達", "へ", "服を", "かい", "に", "いきました"], masuAfter: ["かい"] },
-  { words: ["どこへ", "も", "いきません", "でした"] },
+  { words: ["はい", "万達", "へ", "えいがを", "み", "に", "いきました"], masuAfter: ["み"] },
+  { words: ["はい", "万達", "へ", "服を", "かい", "に", "いきました"], masuAfter: ["かい"] },
+  { words: ["いいえ", "どこへ", "も", "いきません", "でした"] },
   { words: ["どようび", "そと", "で", "バドミントンを", "し", "ませんか"], masuAfter: ["し"] },
   { words: ["にちようび", "万達", "へ", "ごはんを", "たべ", "に", "いき", "ませんか"], masuAfter: ["たべ", "いき"] },
   { words: ["すみません", "にちようび", "は", "ちょっと...", "ようじ", "が", "あります"] }
@@ -1338,6 +1339,7 @@ function preserveFeedPosition(feed){
      button.append(translation);
     }
     button.classList.toggle("quiz-single-character", [...word].length === 1);
+    button.classList.toggle("quiz-yes-no", word === "はい" || word === "いいえ");
     button.addEventListener("click", () => {
      if (complete || resetting) return;
      if (row === choices && word !== words[selected.length]) {
