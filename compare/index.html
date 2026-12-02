@@ -59,7 +59,7 @@ button:focus-visible { outline: 2px dashed var(--active); outline-offset: 3px; }
 .card.active { position: relative; z-index: 1; border: 3px solid var(--active); cursor: pointer; animation: pulse 1.1s ease-in-out infinite; }
 @keyframes pulse {
  0%, 100% { transform: scale(1); }
- 50% { transform: scale(var(--pulse-x, 1.08), var(--pulse-y, 1.08)); }
+ 50% { transform: scale(1.04); }
 }
 @media (prefers-reduced-motion: reduce) {
  .card.active { animation: none; }
@@ -80,8 +80,6 @@ button:focus-visible { outline: 2px dashed var(--active); outline-offset: 3px; }
  .rank-label { justify-self: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
  .card { padding-inline: 0; border-radius: 8px; font-size: clamp(.5rem, 2.5vw, .875rem); white-space: nowrap; }
  .card.active {
-  --pulse-x: 1.05;
-  --pulse-y: 1.18;
   width: min(95%, 128px);
   border-width: 2px;
   touch-action: manipulation;
