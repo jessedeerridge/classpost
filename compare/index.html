@@ -18,11 +18,12 @@ body { margin: 0; }
 main { width: min(1100px, 100%); margin: auto; padding: clamp(16px, 4vw, 42px); }
 .board-controls { display: flex; justify-content: flex-end; margin: 0 0 6px; }
 #undo {
- display: grid; place-items: center;
+ display: grid; place-items: center; align-content: center; gap: 1px;
  width: 44px; height: 44px; padding: 0; border: 1px solid #c4a37c; border-radius: 8px;
  background: #fffaf1;
  cursor: pointer; touch-action: manipulation;
 }
+#undo span { font-size: 11px; line-height: 1.2; }
 #undo:active:not(:disabled) { background: #f4e3cc; }
 #undo:disabled { opacity: .5; cursor: default; }
 button, input { font: inherit; color: inherit; }
@@ -100,10 +101,11 @@ button:focus-visible { outline: 2px dashed var(--active); outline-offset: 3px; }
  <p id="status" role="status"></p>
  <div class="board-view" role="region" aria-label="トーナメント表">
   <div class="board-controls">
-   <button id="undo" type="button" aria-label="1試合戻る" title="1試合戻る" disabled>
+   <button id="undo" type="button" lang="zh-CN" disabled>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
      <path d="M12 5l-7 7 7 7M5 12h14"/>
     </svg>
+    <span>撤销</span>
    </button>
   </div>
   <div class="board" id="board"></div>
