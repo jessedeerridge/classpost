@@ -1447,15 +1447,15 @@ function preserveFeedPosition(feed){
  <button id="feedExpandBtn" class="feed-expand-btn" type="button" aria-label="展开投稿">▼</button>
 
  <div class="composer">
-  <div class="guide"><span id="modeGuideText">说说自己中午做了什么吧。</span></div>
+  <div class="guide"><span id="modeGuideText">说说自己昨天晚上做了什么吧。</span></div>
   <div class="mode-question-row">
 <div class="mode-switch-wrap">
   <div class="mode-switch" role="group" aria-label="時間帯切り替え">
-    <button type="button" id="lunchModeBtn" class="mode-switch-btn active" onclick="setActivityMode('lunch')">中午</button>
-    <button type="button" id="nightModeBtn" class="mode-switch-btn" onclick="setActivityMode('night')">昨天晚上</button>
+    <button type="button" id="lunchModeBtn" class="mode-switch-btn" onclick="setActivityMode('lunch')">中午</button>
+    <button type="button" id="nightModeBtn" class="mode-switch-btn active" onclick="setActivityMode('night')">昨天晚上</button>
   </div>
 </div>
-<div class="question">おひる、どこへ いきましたか。</div>
+<div class="question">きのう、よる、なにをしましたか。</div>
 </div>
 
   <div class="preview">
@@ -2119,7 +2119,7 @@ function refreshPostButton(){
  btn.disabled=!(placeOK && verbOK && destinationOK && tasteComplete() && (activityMode!=="lunch" || lunchReady()));
 }
 
-let activityMode="lunch";
+let activityMode="night";
 let outingAnswer="";
 function placeAllowed(place){
  if(activityMode==="lunch")return lunchPlaces.includes(place);
