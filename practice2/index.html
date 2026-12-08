@@ -1318,7 +1318,7 @@ function startMode(mode){
   document.getElementById('startScreen').style.display='none';
   document.getElementById('modebar').style.display='flex';
   document.getElementById('modeText').innerHTML=mode==='A'
-    ? 'Aさん｜给朋友打电话，问问朋友现在在哪里。<span class="follow-up">问清地点后，说<span lang="ja">「<ruby>今<rt>いま</rt></ruby>、そこへいきます！」</span>，再选图。</span>'
+    ? 'Aさん｜给朋友打电话，问问朋友现在在哪里。<span class="follow-up">问清地点后，说<span lang="ja">「<ruby>今<rt>いま</rt></ruby> そこへ いきます！」</span>，再选图。</span>'
     : 'Bさん｜你迷路了。<br>请在电话里告诉朋友你现在在哪儿。';
   const scene=document.getElementById('bScene');
   scene.classList.remove('active');scene.replaceChildren();
