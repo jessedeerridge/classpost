@@ -75,12 +75,23 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 .match-question button{min-width:88px;min-height:44px;margin:0 4px;padding:6px 14px;border:0;border-radius:12px;background:white;color:#244b68;font:inherit;cursor:pointer}
 .match-question button:first-of-type{background:#287047;color:white}
 .arriving-friend{transform:translate(466px,428px)}
+.arriving-friend.searching{transform:translate(155px,383px)}
 @media(prefers-reduced-motion:no-preference){
   .arriving-friend{animation:friend-arrives 2.4s linear both}
   .friend-leg{transform-origin:0 0;animation:friend-step .6s ease-in-out 4}
   .friend-leg-back{animation-delay:-.3s}
+  .arriving-friend.searching{animation:friend-searches 4.2s linear both}
+  .searching .friend-leg{animation-iteration-count:7}
 }
 @keyframes friend-arrives{from{transform:translate(1220px,428px)}to{transform:translate(466px,428px)}}
+@keyframes friend-searches{
+  0%{transform:translate(1220px,383px)}
+  61%{transform:translate(155px,383px)}
+  71%{transform:translate(105px,383px)}
+  83%{transform:translate(205px,383px)}
+  93%{transform:translate(125px,383px)}
+  100%{transform:translate(155px,383px)}
+}
 @keyframes friend-step{0%,100%{transform:rotate(-17deg)}50%{transform:rotate(17deg)}}
 
 </style></head><body><section class="start-screen" id="startScreen"><div class="start-card"><p>请选择 Aさん 或 Bさん，开始练习二。</p><div class="choices"><button class="choice" onclick="startMode('A')"><b>Aさん</b><span class="role-desc">给朋友打电话，<br>问问朋友现在在哪里。</span></button><button class="choice b" onclick="startMode('B')"><b>Bさん</b><span class="role-desc">你迷路了。<br>请在电话里告诉朋友你现在在哪儿。</span><span class="b-warning" lang="zh-CN">不要让Aさん看到你的画面！</span></button></div></div></section><div class="modebar" id="modebar"><button aria-label="返回" onclick="goHome()" title="戻る"><svg aria-hidden="true" class="cute-back-icon" height="32" viewbox="0 0 48 48" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M22 13 L11 24 L22 35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><path d="M12 24 H38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path></svg></button><span id="modeText"></span></div><section aria-label="ランダムな場所" class="b-scene" id="bScene"></section><main class="grid" id="sceneGrid"><div class="frame"><svg aria-label="ぎんこうとスーパー" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
@@ -104,7 +115,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <circle cx="30" cy="54" fill="white" r="5.5" stroke="none"></circle><circle cx="62" cy="54" fill="white" r="5.5" stroke="none"></circle>
 </g>
 <text fill="white" font-size="82" text-anchor="middle" x="925" y="191" dominant-baseline="central">スーパー</text><rect fill="#b9e3ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect><path d="M800 337V515M970 337V515" stroke="#536b75" stroke-width="7"></path><rect fill="#c8edf5" height="146" stroke="#536b75" stroke-width="6" width="130" x="822" y="369"></rect><path d="M887 369V515" stroke="#536b75" stroke-width="5"></path><rect fill="#536b75" height="23" rx="3" width="7" x="874" y="432"></rect><rect fill="#536b75" height="23" rx="3" width="7" x="893" y="432"></rect><rect fill="#d5a875" height="55" width="95" x="680" y="446"></rect><circle cx="699" cy="439" fill="#ed6658" r="15"></circle><circle cx="729" cy="438" fill="#ffad4b" r="15"></circle><circle cx="756" cy="440" fill="#83bd58" r="15"></circle><rect fill="#d5a875" height="53" width="94" x="992" y="447"></rect><circle cx="1010" cy="441" fill="#83bd58" r="14"></circle><circle cx="1039" cy="439" fill="#ed6658" r="14"></circle><circle cx="1067" cy="440" fill="#ffad4b" r="14"></circle>
-<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -186,7 +197,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="666" y="363"></rect>
 <rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="1057" y="363"></rect>
 </g>
-<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -257,7 +268,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <rect fill="#e8a85a" height="12" rx="3" width="73" x="1006" y="369"></rect><rect fill="#7db78e" height="12" rx="3" width="73" x="1006" y="390"></rect>
 <rect fill="#d5a875" height="52" rx="4" width="100" x="678" y="449"></rect><circle cx="700" cy="441" fill="#ed6658" r="13"></circle><circle cx="730" cy="441" fill="#83bd58" r="13"></circle><circle cx="756" cy="441" fill="#ffad4b" r="13"></circle>
 <rect fill="#d5a875" height="52" rx="4" width="99" x="992" y="449"></rect><circle cx="1013" cy="441" fill="#83bd58" r="13"></circle><circle cx="1042" cy="441" fill="#ffad4b" r="13"></circle><circle cx="1070" cy="441" fill="#ed6658" r="13"></circle>
-<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -335,7 +346,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="666" y="363"></rect>
 <rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="1057" y="363"></rect>
 </g>
-<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -398,7 +409,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <circle cx="691" cy="383" fill="#71b877" r="57" stroke="#487f53" stroke-width="4"></circle><circle cx="1097" cy="375" fill="#78bd7a" r="61" stroke="#487f53" stroke-width="4"></circle>
 <rect fill="#b87f51" height="14" rx="4" width="116" x="805" y="467"></rect><path d="M814 481V501M913 481V501" stroke="#785d4b" stroke-width="8"></path>
 <g fill="#e4b86d"><circle cx="769" cy="484" r="7"></circle><circle cx="1031" cy="484" r="7"></circle></g>
-<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -461,7 +472,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <rect height="5" rx="2" width="74" x="0" y="73"></rect>
 </g>
 <text fill="white" font-size="82" text-anchor="middle" x="378" y="192" dominant-baseline="central">ぎんこう</text><rect fill="#a6d8ee" height="88" rx="5" stroke="#506c7e" stroke-width="7" width="430" x="110" y="254"></rect><path d="M250 254V342M397 254V342" stroke="#506c7e" stroke-width="6"></path><rect fill="#8fcce6" height="152" rx="3" stroke="#526878" stroke-width="8" width="334" x="158" y="363"></rect><path d="M325 363V515" stroke="#526878" stroke-width="7"></path><rect fill="#f8f5e8" height="24" rx="3" width="8" x="309" y="430"></rect><rect fill="#f8f5e8" height="24" rx="3" width="8" x="333" y="430"></rect><rect fill="#607a90" height="16" rx="4" width="379" x="135" y="354"></rect>
-</g><g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+</g><g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -532,7 +543,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <rect height="5" rx="2" width="74" x="0" y="73"></rect>
 </g>
 <text fill="white" font-size="82" text-anchor="middle" x="378" y="192" dominant-baseline="central">ぎんこう</text><rect fill="#a6d8ee" height="88" rx="5" stroke="#506c7e" stroke-width="7" width="430" x="110" y="254"></rect><path d="M250 254V342M397 254V342" stroke="#506c7e" stroke-width="6"></path><rect fill="#8fcce6" height="152" rx="3" stroke="#526878" stroke-width="8" width="334" x="158" y="363"></rect><path d="M325 363V515" stroke="#526878" stroke-width="7"></path><rect fill="#f8f5e8" height="24" rx="3" width="8" x="309" y="430"></rect><rect fill="#f8f5e8" height="24" rx="3" width="8" x="333" y="430"></rect><rect fill="#607a90" height="16" rx="4" width="379" x="135" y="354"></rect>
-</g><g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+</g><g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -603,7 +614,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <circle cx="691" cy="383" fill="#71b877" r="57" stroke="#487f53" stroke-width="4"></circle><circle cx="1097" cy="375" fill="#78bd7a" r="61" stroke="#487f53" stroke-width="4"></circle>
 <rect fill="#b87f51" height="14" rx="4" width="116" x="805" y="467"></rect><path d="M814 481V501M913 481V501" stroke="#785d4b" stroke-width="8"></path>
 <g fill="#e4b86d"><circle cx="769" cy="484" r="7"></circle><circle cx="1031" cy="484" r="7"></circle></g>
-<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -670,7 +681,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <circle cx="30" cy="54" fill="white" r="5.5" stroke="none"></circle><circle cx="62" cy="54" fill="white" r="5.5" stroke="none"></circle>
 </g>
 <text fill="white" font-size="82" text-anchor="middle" x="925" y="191" dominant-baseline="central">スーパー</text><rect fill="#b9e3ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect><path d="M800 337V515M970 337V515" stroke="#536b75" stroke-width="7"></path><rect fill="#c8edf5" height="146" stroke="#536b75" stroke-width="6" width="130" x="822" y="369"></rect><path d="M887 369V515" stroke="#536b75" stroke-width="5"></path><rect fill="#536b75" height="23" rx="3" width="7" x="874" y="432"></rect><rect fill="#536b75" height="23" rx="3" width="7" x="893" y="432"></rect><rect fill="#d5a875" height="55" width="95" x="680" y="446"></rect><circle cx="699" cy="439" fill="#ed6658" r="15"></circle><circle cx="729" cy="438" fill="#ffad4b" r="15"></circle><circle cx="756" cy="440" fill="#83bd58" r="15"></circle><rect fill="#d5a875" height="53" width="94" x="992" y="447"></rect><circle cx="1010" cy="441" fill="#83bd58" r="14"></circle><circle cx="1039" cy="439" fill="#ed6658" r="14"></circle><circle cx="1067" cy="440" fill="#ffad4b" r="14"></circle>
-<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -752,7 +763,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="666" y="363"></rect>
 <rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="1057" y="363"></rect>
 </g>
-<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -815,7 +826,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <circle cx="691" cy="383" fill="#71b877" r="57" stroke="#487f53" stroke-width="4"></circle><circle cx="1097" cy="375" fill="#78bd7a" r="61" stroke="#487f53" stroke-width="4"></circle>
 <rect fill="#b87f51" height="14" rx="4" width="116" x="805" y="467"></rect><path d="M814 481V501M913 481V501" stroke="#785d4b" stroke-width="8"></path>
 <g fill="#e4b86d"><circle cx="769" cy="484" r="7"></circle><circle cx="1031" cy="484" r="7"></circle></g>
-<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -857,7 +868,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
 </g>
 </g>
- sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+ sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -938,7 +949,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="666" y="363"></rect>
 <rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="1057" y="363"></rect>
 </g>
-<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -1009,7 +1020,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <rect fill="#e8a85a" height="12" rx="3" width="73" x="1006" y="369"></rect><rect fill="#7db78e" height="12" rx="3" width="73" x="1006" y="390"></rect>
 <rect fill="#d5a875" height="52" rx="4" width="100" x="678" y="449"></rect><circle cx="700" cy="441" fill="#ed6658" r="13"></circle><circle cx="730" cy="441" fill="#83bd58" r="13"></circle><circle cx="756" cy="441" fill="#ffad4b" r="13"></circle>
 <rect fill="#d5a875" height="52" rx="4" width="99" x="992" y="449"></rect><circle cx="1013" cy="441" fill="#83bd58" r="13"></circle><circle cx="1042" cy="441" fill="#ffad4b" r="13"></circle><circle cx="1070" cy="441" fill="#ed6658" r="13"></circle>
-<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -1051,7 +1062,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
 </g>
 </g>
- sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+ sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -1132,7 +1143,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="666" y="363"></rect>
 <rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="1057" y="363"></rect>
 </g>
-<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -1195,7 +1206,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <circle cx="30" cy="54" fill="white" r="5.5" stroke="none"></circle><circle cx="62" cy="54" fill="white" r="5.5" stroke="none"></circle>
 </g>
 <text fill="white" font-size="82" text-anchor="middle" x="925" y="191" dominant-baseline="central">スーパー</text><rect fill="#b9e3ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect><path d="M800 337V515M970 337V515" stroke="#536b75" stroke-width="7"></path><rect fill="#c8edf5" height="146" stroke="#536b75" stroke-width="6" width="130" x="822" y="369"></rect><path d="M887 369V515" stroke="#536b75" stroke-width="5"></path><rect fill="#536b75" height="23" rx="3" width="7" x="874" y="432"></rect><rect fill="#536b75" height="23" rx="3" width="7" x="893" y="432"></rect><rect fill="#d5a875" height="55" width="95" x="680" y="446"></rect><circle cx="699" cy="439" fill="#ed6658" r="15"></circle><circle cx="729" cy="438" fill="#ffad4b" r="15"></circle><circle cx="756" cy="440" fill="#83bd58" r="15"></circle><rect fill="#d5a875" height="53" width="94" x="992" y="447"></rect><circle cx="1010" cy="441" fill="#83bd58" r="14"></circle><circle cx="1039" cy="439" fill="#ed6658" r="14"></circle><circle cx="1067" cy="440" fill="#ffad4b" r="14"></circle>
-<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -1237,7 +1248,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
 </g>
 </g>
- sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+ sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
 <!-- university student talking on smartphone: casual clothes, backpack -->
 <ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
 <!-- trousers and sneakers -->
@@ -1386,14 +1397,21 @@ document.querySelectorAll('#sceneGrid .frame').forEach(frame=>{frame.tabIndex=0;
     overlay.classList.add('open');
     matchYes.focus();
   }frame.addEventListener('click',show);frame.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})});
-matchYes.addEventListener('click',()=>{
+function showArrival(matched){
+  const scene=large.querySelector('svg');
   const friend=document.getElementById('arrivingFriend').content.querySelector('g').cloneNode(true);
-  large.querySelector('svg').appendChild(friend);
+  if(!matched){
+    scene.querySelectorAll('.waiting-student').forEach(student=>student.remove());
+    friend.classList.add('searching');
+    friend.setAttribute('aria-label','来回寻找的朋友');
+  }
+  scene.appendChild(friend);
   matchQuestion.hidden=true;
   closeButton.hidden=false;
   closeButton.focus();
-});
-document.getElementById('matchNo').addEventListener('click',close);
+}
+matchYes.addEventListener('click',()=>showArrival(true));
+document.getElementById('matchNo').addEventListener('click',()=>showArrival(false));
 function close(){
   overlay.classList.remove('open');
   large.replaceChildren();
