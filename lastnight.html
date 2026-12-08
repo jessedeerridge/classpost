@@ -1337,7 +1337,8 @@ const startWeekendQuiz = (() => {
   const status = question.querySelector(".quiz-status");
   const selected = [];
   let shuffled = shuffleWords();
-  let resetting = false;
+  let showingMistake = false;
+  let consecutiveMistakes = 0;
 
   function shuffleWords(previousOrder = words) {
    const order = [...words];
@@ -1370,28 +1371,37 @@ const startWeekendQuiz = (() => {
     button.classList.toggle("quiz-single-character", [...word].length === 1);
     button.classList.toggle("quiz-yes-no", word === "はい" || word === "いいえ");
     button.addEventListener("click", () => {
-     if (finished || resetting) return;
+     if (finished || showingMistake) return;
      if (Date.now() >= deadline) {
       finishQuiz(false);
       return;
      }
      if (row === choices && word !== words[selected.length]) {
-      resetting = true;
+      showingMistake = true;
+      consecutiveMistakes++;
       selected.push(word);
       status.textContent = "×";
       render(word);
       setTimeout(() => {
        if (finished) return;
-       selected.length = 0;
-       shuffled = shuffleWords(shuffled);
-       resetting = false;
+       if (consecutiveMistakes === 3) {
+        selected.length = 0;
+        shuffled = shuffleWords(shuffled);
+        consecutiveMistakes = 0;
+       } else {
+        selected.pop();
+       }
+       showingMistake = false;
        status.textContent = "";
        render(question.contains(document.activeElement) ? word : undefined);
       }, 1000);
       return;
      }
      if (row === answer) selected.splice(selected.indexOf(word));
-     else selected.push(word);
+     else {
+      selected.push(word);
+      consecutiveMistakes = 0;
+     }
      status.textContent = selected.length === words.length ? "○" : "";
      render(word);
      advanceWhenComplete();
@@ -1432,7 +1442,7 @@ const startWeekendQuiz = (() => {
 
   render();
   questionList.append(question);
-  return () => !resetting && selected.length === words.length;
+  return () => !showingMistake && selected.length === words.length;
  });
 
  function advanceWhenComplete() {
