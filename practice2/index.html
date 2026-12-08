@@ -24,6 +24,7 @@ body.mode-b, body:not(.mode-b){padding-top:24px}
 .modebar #modeText{display:block;min-height:96px;line-height:1.65;padding:4px 58px 0;align-self:flex-start}
 body #sceneGrid{margin-top:20px}
 .b-scene{margin-top:20px}
+@media(max-width:600px){#sceneGrid{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.modebar{min-height:116px}.modebar #modeText{min-height:116px;font-size:14px;padding-left:54px;padding-right:12px}}
  .b-warning{display:block;margin-top:10px;color:#d92e48;font-size:18px;font-weight:800;line-height:1.5;text-align:center}
 .practice-home,.practice-one{position:fixed;inset:0;z-index:60;background:linear-gradient(145deg,#e8f7ff,#f5f2ff);display:flex;align-items:center;justify-content:center;padding:24px}
