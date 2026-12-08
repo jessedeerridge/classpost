@@ -1216,6 +1216,8 @@ function preserveFeedPosition(feed){
 #weekendQuiz .quiz-answer{flex-wrap:nowrap;gap:5px;margin-bottom:4px}
 #weekendQuiz .quiz-answer-text:empty{display:none}
 #weekendQuiz .quiz-answer-text{flex:0 1 auto;width:max-content;min-width:0;min-height:32px;overflow-x:auto;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--btn);font-size:.95rem;line-height:1.35;white-space:nowrap}
+#weekendQuiz .quiz-hint{flex:none;max-width:55%;color:#267044;font-size:.875rem;font-weight:700;line-height:1.25}
+#weekendQuiz .quiz-hint:empty{display:none}
 #weekendQuiz .quiz-status:empty{display:none}
 #weekendQuiz .quiz-status{flex:none}
 #weekendQuiz button{
@@ -1286,7 +1288,7 @@ function preserveFeedPosition(feed){
 <template id="weekendQuizQuestion">
  <section class="quiz-question">
   <span class="quiz-number"></span>
-  <div class="quiz-row quiz-answer" role="group" aria-label="選んだ ことば"><span class="quiz-answer-text" tabindex="-1"></span><span class="quiz-status" role="status"></span></div>
+  <div class="quiz-row quiz-answer" role="group" aria-label="選んだ ことば"><span class="quiz-answer-text" tabindex="-1"></span><span class="quiz-hint" lang="zh-CN" role="status"></span><span class="quiz-status" role="status"></span></div>
   <div class="quiz-row quiz-choices" role="group" aria-label="ことばの 選択肢"></div>
  </section>
 </template>
@@ -1302,6 +1304,11 @@ const startWeekendQuiz = (() => {
   { words: ["すみません", "にちようび", "は", "ちょっと...", "ようじ", "が", "あります"] }
  ];
  const translations = { "ようじ": { text: "有事", lang: "zh-CN" }, "パーティーを": { text: "party", lang: "en" } };
+ const hints = {
+  "しゅうまつ": "什么时候？", "にちようび": "什么时候？", "こんど": "什么时候？",
+  "どこか": "哪里？", "どこへ": "哪里？", "万達": "哪里？", "うち": "哪里？",
+  "はい": "先回答是或不是。", "いいえ": "先回答是或不是。"
+ };
  const dialog = document.getElementById("weekendQuiz");
  const questionList = document.getElementById("weekendQuizQuestions");
  const template = document.getElementById("weekendQuizQuestion");
@@ -1339,6 +1346,7 @@ const startWeekendQuiz = (() => {
   const answer = question.querySelector(".quiz-answer-text");
   const choices = question.querySelector(".quiz-choices");
   const status = question.querySelector(".quiz-status");
+  const hint = question.querySelector(".quiz-hint");
   const selected = [];
   let shuffled = shuffleWords();
   let showingMistake = false;
@@ -1385,6 +1393,7 @@ const startWeekendQuiz = (() => {
      if (word !== words[selected.length]) {
       showingMistake = true;
       consecutiveMistakes++;
+      hint.textContent = hints[words[selected.length]] || "";
       selected.push(word);
       status.textContent = "×";
       render(word);
@@ -1394,6 +1403,7 @@ const startWeekendQuiz = (() => {
         selected.length = 0;
         shuffled = shuffleWords(shuffled);
         consecutiveMistakes = 0;
+        hint.textContent = hints[words[0]] || "";
        } else {
         selected.pop();
        }
@@ -1405,6 +1415,7 @@ const startWeekendQuiz = (() => {
      }
      selected.push(word);
      consecutiveMistakes = 0;
+     hint.textContent = "";
      status.textContent = selected.length === words.length ? "○" : "";
      render(word);
      advanceWhenComplete();
