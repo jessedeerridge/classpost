@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>练习二｜校园外的地点</title><style>*{box-sizing:border-box}body{margin:0;padding:18px;background:#e8f4fa}.grid{width:min(96vw,1050px);margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.frame{aspect-ratio:1200 / 680;background:#fff;border:2px solid #a8c4d4;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}.frame{cursor:zoom-in;transition:box-shadow .15s}.frame:focus-visible{outline:4px solid #237eaf;outline-offset:3px}.frame:hover{box-shadow:0 3px 14px #37627b45}.frame svg{display:block;width:100%;height:100%;object-fit:contain}text{font-family:'Noto Sans JP','Yu Gothic',sans-serif;font-weight:800}@media(max-width:600px){body{padding:6px}.grid{width:100%;gap:5px}.frame{border-width:1px;border-radius:5px}}.overlay{position:fixed;inset:0;background:rgba(14,30,42,.84);display:none;align-items:center;justify-content:center;z-index:20;padding:42px 18px}.overlay.open{display:flex}.large{width:min(96vw,1400px);max-height:90vh;aspect-ratio:1200/680;background:white;border-radius:12px;overflow:hidden}.large svg{width:100%;height:100%;display:block}.close{position:absolute;top:10px;right:14px;border:0;border-radius:50%;width:42px;height:42px;font-size:27px;background:white;cursor:pointer}@media(max-width:600px){.overlay{padding:35px 6px}.close{top:5px;right:6px}}
+.start-screen{position:fixed;inset:0;z-index:50;background:linear-gradient(145deg,#e8f7ff,#f5f2ff);display:flex;align-items:center;justify-content:center;padding:24px;font-family:'Noto Sans SC','Microsoft YaHei',sans-serif}
+.start-card{width:min(680px,100%);background:white;border-radius:28px;padding:42px 35px;box-shadow:0 18px 55px #35618b28;text-align:center}
+.start-card h1{font-size:clamp(25px,4vw,38px);color:#244b68;margin:0 0 12px}.start-card p{font-size:19px;color:#566b7d;margin:0 0 32px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:18px}.choice{border:3px solid #c9e2ef;border-radius:20px;background:#f5fbff;padding:26px 16px;cursor:pointer;color:#244b68;font-size:19px;line-height:1.6;transition:transform .15s,background .15s}.choice:hover{transform:translateY(-3px);background:#e7f6ff}.choice b{display:block;font-size:42px;margin-bottom:10px;color:#1978b1}.choice.b{background:#f5f1ff;border-color:#dfd5fa}.choice.b:hover{background:#eee6ff}.choice.b b{color:#7755b6}
+.modebar{display:none;width:min(96vw,1050px);margin:0 auto 14px;align-items:center;justify-content:space-between;gap:10px;font:700 17px 'Noto Sans SC','Microsoft YaHei',sans-serif;color:#244b68}.modebar button{border:0;border-radius:12px;background:#fff;padding:10px 16px;cursor:pointer;font-weight:700;color:#28648a}
+@media(max-width:520px){.choices{grid-template-columns:1fr}.start-card{padding:26px 18px}.choice{padding:12px}.start-card p{margin-bottom:20px}}
+
+.modebar{position:relative;justify-content:center;min-height:48px}.modebar button{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:8px;border-radius:13px}.modebar #modeText{text-align:center;padding:0 52px}.start-card p{margin-top:0}
+
+.b-scene{display:none;width:min(96vw,1400px);margin:20px auto 0;align-items:center;justify-content:center}
+.b-scene.active{display:flex}
+.b-scene svg{display:block;width:100%;height:auto;max-height:calc(100vh - 125px);border-radius:12px;background:white}
+body.mode-b{padding-top:12px}
+body.mode-b .grid{display:grid;margin-top:20px}
+body.mode-b .modebar{display:flex}
+.modebar button{border-radius:50%;background:#ff86b4;color:#fff;box-shadow:0 3px 9px #b94e7b45}.modebar button:hover{background:#f46b9e}.modebar button:focus-visible{outline:3px solid #a72966;outline-offset:3px}body:not(.mode-b){padding-top:32px}body #sceneGrid{margin-top:20px}
+/* A/B共通レイアウト: 戻るボタン・説明・絵の開始位置を統一 */
+body.mode-b, body:not(.mode-b){padding-top:24px}
+.modebar{height:96px;min-height:96px;margin-bottom:0;align-items:flex-start;padding-top:0}
+.modebar button{top:0}
+.modebar #modeText{display:block;min-height:96px;line-height:1.65;padding:4px 58px 0;align-self:flex-start}
+body #sceneGrid{margin-top:20px}
+.b-scene{margin-top:20px}
+@media(max-width:600px){.modebar{height:116px;min-height:116px}.modebar #modeText{min-height:116px;font-size:14px;padding-left:54px;padding-right:12px}}
+ .b-warning{display:block;margin-top:10px;color:#d92e48;font-size:18px;font-weight:800;line-height:1.5;text-align:center}
+.practice-home,.practice-one{position:fixed;inset:0;z-index:60;background:linear-gradient(145deg,#e8f7ff,#f5f2ff);display:flex;align-items:center;justify-content:center;padding:24px}
+.practice-one[hidden]{display:none}
+.practice-card{width:min(700px,100%);display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.practice-choice{min-height:200px;border:3px solid #c9e2ef;border-radius:26px;background:white;box-shadow:0 12px 35px #35618b20;cursor:pointer;font-size:clamp(26px,4vw,40px);color:#244b68}
+.practice-choice:nth-child(2){background:#fff4fa;border-color:#f3c7dd}
+.practice-choice:hover{transform:translateY(-3px)}
+.practice-back,.start-back{position:absolute;left:22px;top:22px;width:52px;height:52px;border:0;border-radius:50%;background:#ff86b4;color:white;font-size:30px;cursor:pointer}
+.start-card{position:relative}.start-back{left:15px;top:15px;width:44px;height:44px;font-size:26px}
+.practice-one-text{font-size:32px;font-weight:700;color:#244b68}
+@media(max-width:520px){.practice-card{gap:12px}.practice-choice{min-height:145px}}
+
+.practice-one{padding:0;display:block;overflow:auto;background:#e8f7ff}.practice-one .practice-back{z-index:70;position:fixed;top:12px;left:12px}.practice-one[hidden]{display:none}
+/* All back buttons share the same viewport-fixed geometry and appearance. */
+.practice-one .practice-back,
+.start-screen .start-back,
+.modebar > button {
+ position:fixed!important;top:16px!important;left:16px!important;
+ width:52px!important;height:52px!important;border:0!important;
+ border-radius:50%!important;background:#ff86b4!important;color:#fff!important;
+ box-shadow:0 3px 9px #b94e7b45!important;
+ display:flex;align-items:center;justify-content:center;
+ padding:0!important;font-size:30px!important;z-index:110!important;
+}
+.start-card{position:static!important}
+
+/* Unified Japanese and Chinese typography */
+:root{font-family:'Noto Sans JP','Yu Gothic','Meiryo','Microsoft YaHei',sans-serif}
+body,button,input,select,textarea,.word-chip,.bank-heading{font-family:'Noto Sans JP','Yu Gothic','Meiryo','Microsoft YaHei',sans-serif!important}
+svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;font-weight:800}
+</style><style>.practice-back .cute-back-icon,.start-back .cute-back-icon,.modebar button .cute-back-icon{display:block!important;width:32px!important;height:32px!important;flex-shrink:0}.practice-back:hover,.start-back:hover,.modebar>button:hover{background:#f46b9e!important;transform:scale(1.05)}</style><style>html,body{max-width:100%;overflow-x:hidden} .practice-one,.practice-home,.start-screen{max-width:100%;overflow-x:hidden} iframe{max-width:100%}</style><style>.practice-choice{font-size:20px!important}.start-card p,.start-card .choice,.b-warning,.modebar #modeText{font-size:12px!important}.start-card .choice b{font-size:42px!important}</style><style>
+#startScreen{padding:75px 24px 24px;font-family:inherit}
+#startScreen .start-card{display:contents}
+#startScreen .start-card>p{display:none}
+#startScreen .choices{width:min(668px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,325px));gap:18px;align-items:stretch;justify-content:center}
+#startScreen .choice{width:100%;min-height:225px;border:3px solid #c9e2ef;border-radius:20px;background:#f5fbff;color:#244b68;box-shadow:none;padding:26px 16px;text-align:center;font-family:inherit;font-size:12px!important;line-height:1.65}
+#startScreen .choice.b{background:#fff4fa;border-color:#f3c7dd}
+#startScreen .choice:hover{background:#e7f6ff}#startScreen .choice.b:hover{background:#eee6ff}
+#startScreen .choice b{display:block;font-size:42px!important;line-height:1.2;margin:0 0 12px;color:#244b68}
+#startScreen .role-desc{display:block;font-size:12px;line-height:1.65}
+#startScreen .b-warning{display:block;margin-top:10px;color:#d92e48;font-size:12px!important;font-weight:800;line-height:1.5}
+@media(max-width:560px){#startScreen{padding:75px 18px 18px}#startScreen .choices{grid-template-columns:minmax(0,450px);gap:12px}#startScreen .choice{min-height:140px;padding:15px}}
+</style><style>#sceneGrid .frame{pointer-events:auto;cursor:pointer} #sceneGrid .frame svg{pointer-events:none} #overlay.open{display:flex!important;z-index:200} #overlay .large{min-height:0} </style><style>body.mode-b.b-selected #sceneGrid{display:none!important}body.mode-b #bScene.active{display:flex!important}body.mode-b #bScene svg{transform-origin:top left}@keyframes bExpand{from{transform:scale(.35);opacity:.65}to{transform:scale(1);opacity:1}}</style></head><body><section class="start-screen" id="startScreen"><div class="start-card"><a aria-label="返回练习选择" class="start-back" href="../place.html"><svg aria-hidden="true" class="cute-back-icon" height="32" viewbox="0 0 48 48" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M22 13 L11 24 L22 35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><path d="M12 24 H38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path></svg></a><p>请选择 Aさん 或 Bさん，开始练习二。</p><div class="choices"><button class="choice" onclick="startMode('A')"><b>Aさん</b><span class="role-desc">给朋友打电话，<br>问问朋友现在在哪里。</span></button><button class="choice b" onclick="startMode('B')"><b>Bさん</b><span class="role-desc">请朋友到这里来接你。</span><span class="b-warning" lang="zh-CN">不要让Aさん看到你的画面！</span></button></div></div></section><div class="modebar" id="modebar"><button aria-label="返回" onclick="goHome()" title="戻る"><svg aria-hidden="true" class="cute-back-icon" height="32" viewbox="0 0 48 48" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M22 13 L11 24 L22 35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><path d="M12 24 H38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path></svg></button><span id="modeText"></span></div><section aria-label="ランダムな場所" class="b-scene" id="bScene"></section><main class="grid" id="sceneGrid"><div class="frame"><svg aria-label="ぎんこうとスーパー" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+<!-- bank building --> <rect fill="#f5e9d7" height="390" rx="8" stroke="#596675" stroke-width="5" width="525" x="65" y="125"></rect><rect fill="#2365a8" height="82" rx="7" width="495" x="80" y="144"></rect><!-- bank icon: geometric, optically centered and symmetric -->
+<g aria-label="ぎんこうのマーク" fill="white" transform="translate(135 146)">
+<!-- balanced classical bank symbol -->
+<path d="M37 0 L73 20 Q76 22 73 26 H1 Q-2 22 1 20 Z"></path>
+<rect height="5" rx="2" width="62" x="6" y="29"></rect>
+<rect height="27" rx="1.5" width="12" x="10" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="31" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="52" y="36"></rect>
+<rect height="5" rx="2" width="64" x="5" y="65"></rect>
+<rect height="5" rx="2" width="74" x="0" y="73"></rect>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="365" y="216">ぎんこう</text><rect fill="#a6d8ee" height="88" rx="5" stroke="#506c7e" stroke-width="7" width="430" x="110" y="254"></rect><path d="M250 254V342M397 254V342" stroke="#506c7e" stroke-width="6"></path><rect fill="#8fcce6" height="152" rx="3" stroke="#526878" stroke-width="8" width="334" x="158" y="363"></rect><path d="M325 363V515" stroke="#526878" stroke-width="7"></path><rect fill="#f8f5e8" height="24" rx="3" width="8" x="309" y="430"></rect><rect fill="#f8f5e8" height="24" rx="3" width="8" x="333" y="430"></rect><rect fill="#607a90" height="16" rx="4" width="379" x="135" y="354"></rect>
+<!-- supermarket --> <rect fill="#fff0d4" height="390" rx="7" stroke="#596675" stroke-width="5" width="525" x="633" y="125"></rect><rect fill="#228665" height="94" rx="8" width="490" x="650" y="144"></rect><!-- スーパー：整ったショッピングカートのアイコン -->
+<g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" transform="translate(715 159)">
+<path d="M0 4H12L22 43H65" stroke-width="5"></path>
+<path d="M17 12H76L67 36H23Z" stroke-width="4"></path>
+<path d="M35 14L38 35 M55 14L53 35 M21 24H72" stroke-width="3"></path>
+<circle cx="30" cy="54" fill="white" r="5.5" stroke="none"></circle><circle cx="62" cy="54" fill="white" r="5.5" stroke="none"></circle>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="942" y="222">スーパー</text><rect fill="#b9e3ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect><path d="M800 337V515M970 337V515" stroke="#536b75" stroke-width="7"></path><rect fill="#c8edf5" height="146" stroke="#536b75" stroke-width="6" width="130" x="822" y="369"></rect><path d="M887 369V515" stroke="#536b75" stroke-width="5"></path><rect fill="#536b75" height="23" rx="3" width="7" x="874" y="432"></rect><rect fill="#536b75" height="23" rx="3" width="7" x="893" y="432"></rect><rect fill="#d5a875" height="55" width="95" x="680" y="446"></rect><circle cx="699" cy="439" fill="#ed6658" r="15"></circle><circle cx="729" cy="438" fill="#ffad4b" r="15"></circle><circle cx="756" cy="440" fill="#83bd58" r="15"></circle><rect fill="#d5a875" height="53" width="94" x="992" y="447"></rect><circle cx="1010" cy="441" fill="#83bd58" r="14"></circle><circle cx="1039" cy="439" fill="#ed6658" r="14"></circle><circle cx="1067" cy="440" fill="#ffad4b" r="14"></circle>
+<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+<!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="ぎんこうとえき" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+<!-- bank building --> <rect fill="#f5e9d7" height="390" rx="8" stroke="#596675" stroke-width="5" width="525" x="65" y="125"></rect><rect fill="#2365a8" height="82" rx="7" width="495" x="80" y="144"></rect><!-- bank icon: geometric, optically centered and symmetric -->
+<g aria-label="ぎんこうのマーク" fill="white" transform="translate(135 146)">
+<!-- balanced classical bank symbol -->
+<path d="M37 0 L73 20 Q76 22 73 26 H1 Q-2 22 1 20 Z"></path>
+<rect height="5" rx="2" width="62" x="6" y="29"></rect>
+<rect height="27" rx="1.5" width="12" x="10" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="31" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="52" y="36"></rect>
+<rect height="5" rx="2" width="64" x="5" y="65"></rect>
+<rect height="5" rx="2" width="74" x="0" y="73"></rect>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="365" y="216">ぎんこう</text><rect fill="#a6d8ee" height="88" rx="5" stroke="#506c7e" stroke-width="7" width="430" x="110" y="254"></rect><path d="M250 254V342M397 254V342" stroke="#506c7e" stroke-width="6"></path><rect fill="#8fcce6" height="152" rx="3" stroke="#526878" stroke-width="8" width="334" x="158" y="363"></rect><path d="M325 363V515" stroke="#526878" stroke-width="7"></path><rect fill="#f8f5e8" height="24" rx="3" width="8" x="309" y="430"></rect><rect fill="#f8f5e8" height="24" rx="3" width="8" x="333" y="430"></rect><rect fill="#607a90" height="16" rx="4" width="379" x="135" y="354"></rect>
+<!-- station: wider horizontal facade -->
+<g transform="translate(-63.3 0) scale(1.1 1)">
+<rect fill="#e8edf4" height="320" rx="7" stroke="#596675" stroke-width="5" width="505" x="633" y="195"></rect>
+<rect fill="#4267a6" height="94" rx="8" width="470" x="650" y="213"></rect>
+<g fill="none" stroke="white" stroke-linejoin="round" stroke-width="5" transform="translate(708 232)"><rect height="47" rx="9" width="68" x="4" y="5"></rect><path d="M15 18H61V34H15Z" fill="white" stroke="none"></path><path d="M16 52L7 66M60 52L69 66" stroke-linecap="round"></path><circle cx="20" cy="43" fill="white" r="3"></circle><circle cx="56" cy="43" fill="white" r="3"></circle></g>
+<text fill="white" font-size="64" text-anchor="middle" x="939" y="291">えき</text>
+<!-- Open station concourse: broad unobstructed entrance, no closed glass doors -->
+<rect fill="#b9d6e5" height="178" width="450" x="660" y="337"></rect>
+<rect fill="#526e81" height="166" width="316" x="728" y="349"></rect>
+<rect fill="#e6f2f5" height="152" width="304" x="734" y="357"></rect>
+<!-- visible interior: roof beams, platform and passage depth -->
+<path d="M734 377H1038M734 402H1038" stroke="#a3bdcb" stroke-width="7"></path>
+<path d="M760 357V507M1010 357V507" stroke="#9bb5c4" stroke-width="10"></path>
+<path d="M734 507L810 442H962L1038 507Z" fill="#b3c8d0"></path>
+<path d="M810 442L839 415H933L962 442Z" fill="#809eae"></path>
+<path d="M886 415V506" stroke="#dcebf0" stroke-width="5"></path>
+<!-- simple overhead directional sign -->
+<rect fill="#4267a6" height="27" rx="3" width="126" x="822" y="365"></rect>
+<path d="M842 378H863M855 371L863 378L855 385" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+<path d="M887 374H933M887 382H920" stroke="white" stroke-width="3"></path>
+<!-- wide open portal posts and canopy -->
+<path d="M720 515V343H1052V515" fill="none" stroke="#526b7b" stroke-linejoin="round" stroke-width="12"></path>
+<rect fill="#eef5f7" height="18" width="470" x="650" y="326"></rect>
+<!-- side windows -->
+<rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="666" y="363"></rect>
+<rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="1057" y="363"></rect>
+</g>
+<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+<!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="ぎんこうとコンビニ" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+<!-- bank building --> <rect fill="#f5e9d7" height="390" rx="8" stroke="#596675" stroke-width="5" width="525" x="65" y="125"></rect><rect fill="#2365a8" height="82" rx="7" width="495" x="80" y="144"></rect><!-- bank icon: geometric, optically centered and symmetric -->
+<g aria-label="ぎんこうのマーク" fill="white" transform="translate(135 146)">
+<!-- balanced classical bank symbol -->
+<path d="M37 0 L73 20 Q76 22 73 26 H1 Q-2 22 1 20 Z"></path>
+<rect height="5" rx="2" width="62" x="6" y="29"></rect>
+<rect height="27" rx="1.5" width="12" x="10" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="31" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="52" y="36"></rect>
+<rect height="5" rx="2" width="64" x="5" y="65"></rect>
+<rect height="5" rx="2" width="74" x="0" y="73"></rect>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="365" y="216">ぎんこう</text><rect fill="#a6d8ee" height="88" rx="5" stroke="#506c7e" stroke-width="7" width="430" x="110" y="254"></rect><path d="M250 254V342M397 254V342" stroke="#506c7e" stroke-width="6"></path><rect fill="#8fcce6" height="152" rx="3" stroke="#526878" stroke-width="8" width="334" x="158" y="363"></rect><path d="M325 363V515" stroke="#526878" stroke-width="7"></path><rect fill="#f8f5e8" height="24" rx="3" width="8" x="309" y="430"></rect><rect fill="#f8f5e8" height="24" rx="3" width="8" x="333" y="430"></rect><rect fill="#607a90" height="16" rx="4" width="379" x="135" y="354"></rect>
+<!-- convenience store: newly designed, original bank and student preserved -->
+<rect fill="#f9f5ed" height="320" rx="7" stroke="#596675" stroke-width="5" width="505" x="633" y="195"></rect>
+<rect fill="#238477" height="94" rx="8" width="470" x="650" y="213"></rect>
+<g fill="none" stroke="white" stroke-linejoin="round" stroke-width="4" transform="translate(708 232)"><path d="M7 24H71V68H7Z"></path><path d="M4 24L12 5H66L74 24Z" fill="white"></path><path d="M18 5V24M32 5V24M46 5V24M60 5V24" stroke="#238477"></path><path d="M19 68V42H39V68M48 41H62V53H48Z"></path></g>
+<text fill="white" font-size="64" text-anchor="middle" x="947" y="291">コンビニ</text>
+<rect fill="#bce4ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect>
+<path d="M798 337V515M976 337V515" stroke="#536b75" stroke-width="7"></path>
+<rect fill="#d5f2f6" height="149" stroke="#536b75" stroke-width="6" width="140" x="817" y="366"></rect>
+<path d="M887 366V515" stroke="#536b75" stroke-width="5"></path>
+<rect fill="#536b75" height="24" rx="3" width="7" x="875" y="430"></rect><rect fill="#536b75" height="24" rx="3" width="7" x="896" y="430"></rect>
+<rect fill="#f7faf7" height="68" rx="5" stroke="#78958c" stroke-width="3" width="101" x="679" y="358"></rect>
+<rect fill="#e8a85a" height="10" rx="3" width="81" x="689" y="367"></rect><rect fill="#7db78e" height="10" rx="3" width="81" x="689" y="384"></rect><rect fill="#e8a85a" height="10" rx="3" width="81" x="689" y="401"></rect>
+<rect fill="#f7faf7" height="68" rx="5" stroke="#78958c" stroke-width="3" width="95" x="995" y="358"></rect>
+<rect fill="#e8a85a" height="12" rx="3" width="73" x="1006" y="369"></rect><rect fill="#7db78e" height="12" rx="3" width="73" x="1006" y="390"></rect>
+<rect fill="#d5a875" height="52" rx="4" width="100" x="678" y="449"></rect><circle cx="700" cy="441" fill="#ed6658" r="13"></circle><circle cx="730" cy="441" fill="#83bd58" r="13"></circle><circle cx="756" cy="441" fill="#ffad4b" r="13"></circle>
+<rect fill="#d5a875" height="52" rx="4" width="99" x="992" y="449"></rect><circle cx="1013" cy="441" fill="#83bd58" r="13"></circle><circle cx="1042" cy="441" fill="#ffad4b" r="13"></circle><circle cx="1070" cy="441" fill="#ed6658" r="13"></circle>
+<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+<!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="スーパーとえき" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+<g transform="translate(-568 0)"><!-- supermarket --> <rect fill="#fff0d4" height="390" rx="7" stroke="#596675" stroke-width="5" width="525" x="633" y="125"></rect><rect fill="#228665" height="94" rx="8" width="490" x="650" y="144"></rect><!-- スーパー：整ったショッピングカートのアイコン -->
+<g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" transform="translate(715 159)">
+<path d="M0 4H12L22 43H65" stroke-width="5"></path>
+<path d="M17 12H76L67 36H23Z" stroke-width="4"></path>
+<path d="M35 14L38 35 M55 14L53 35 M21 24H72" stroke-width="3"></path>
+<circle cx="30" cy="54" fill="white" r="5.5" stroke="none"></circle><circle cx="62" cy="54" fill="white" r="5.5" stroke="none"></circle>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="942" y="222">スーパー</text><rect fill="#b9e3ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect><path d="M800 337V515M970 337V515" stroke="#536b75" stroke-width="7"></path><rect fill="#c8edf5" height="146" stroke="#536b75" stroke-width="6" width="130" x="822" y="369"></rect><path d="M887 369V515" stroke="#536b75" stroke-width="5"></path><rect fill="#536b75" height="23" rx="3" width="7" x="874" y="432"></rect><rect fill="#536b75" height="23" rx="3" width="7" x="893" y="432"></rect><rect fill="#d5a875" height="55" width="95" x="680" y="446"></rect><circle cx="699" cy="439" fill="#ed6658" r="15"></circle><circle cx="729" cy="438" fill="#ffad4b" r="15"></circle><circle cx="756" cy="440" fill="#83bd58" r="15"></circle><rect fill="#d5a875" height="53" width="94" x="992" y="447"></rect><circle cx="1010" cy="441" fill="#83bd58" r="14"></circle><circle cx="1039" cy="439" fill="#ed6658" r="14"></circle><circle cx="1067" cy="440" fill="#ffad4b" r="14"></circle>
+</g><!-- station: wider horizontal facade -->
+<g transform="translate(-63.3 0) scale(1.1 1)">
+<rect fill="#e8edf4" height="320" rx="7" stroke="#596675" stroke-width="5" width="505" x="633" y="195"></rect>
+<rect fill="#4267a6" height="94" rx="8" width="470" x="650" y="213"></rect>
+<g fill="none" stroke="white" stroke-linejoin="round" stroke-width="5" transform="translate(708 232)"><rect height="47" rx="9" width="68" x="4" y="5"></rect><path d="M15 18H61V34H15Z" fill="white" stroke="none"></path><path d="M16 52L7 66M60 52L69 66" stroke-linecap="round"></path><circle cx="20" cy="43" fill="white" r="3"></circle><circle cx="56" cy="43" fill="white" r="3"></circle></g>
+<text fill="white" font-size="64" text-anchor="middle" x="939" y="291">えき</text>
+<!-- Open station concourse: broad unobstructed entrance, no closed glass doors -->
+<rect fill="#b9d6e5" height="178" width="450" x="660" y="337"></rect>
+<rect fill="#526e81" height="166" width="316" x="728" y="349"></rect>
+<rect fill="#e6f2f5" height="152" width="304" x="734" y="357"></rect>
+<!-- visible interior: roof beams, platform and passage depth -->
+<path d="M734 377H1038M734 402H1038" stroke="#a3bdcb" stroke-width="7"></path>
+<path d="M760 357V507M1010 357V507" stroke="#9bb5c4" stroke-width="10"></path>
+<path d="M734 507L810 442H962L1038 507Z" fill="#b3c8d0"></path>
+<path d="M810 442L839 415H933L962 442Z" fill="#809eae"></path>
+<path d="M886 415V506" stroke="#dcebf0" stroke-width="5"></path>
+<!-- simple overhead directional sign -->
+<rect fill="#4267a6" height="27" rx="3" width="126" x="822" y="365"></rect>
+<path d="M842 378H863M855 371L863 378L855 385" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+<path d="M887 374H933M887 382H920" stroke="white" stroke-width="3"></path>
+<!-- wide open portal posts and canopy -->
+<path d="M720 515V343H1052V515" fill="none" stroke="#526b7b" stroke-linejoin="round" stroke-width="12"></path>
+<rect fill="#eef5f7" height="18" width="470" x="650" y="326"></rect>
+<!-- side windows -->
+<rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="666" y="363"></rect>
+<rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="1057" y="363"></rect>
+</g>
+<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+<!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="スーパーとこうえん" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+<g transform="translate(-568 0)"><!-- supermarket --> <rect fill="#fff0d4" height="390" rx="7" stroke="#596675" stroke-width="5" width="525" x="633" y="125"></rect><rect fill="#228665" height="94" rx="8" width="490" x="650" y="144"></rect><!-- スーパー：整ったショッピングカートのアイコン -->
+<g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" transform="translate(715 159)">
+<path d="M0 4H12L22 43H65" stroke-width="5"></path>
+<path d="M17 12H76L67 36H23Z" stroke-width="4"></path>
+<path d="M35 14L38 35 M55 14L53 35 M21 24H72" stroke-width="3"></path>
+<circle cx="30" cy="54" fill="white" r="5.5" stroke="none"></circle><circle cx="62" cy="54" fill="white" r="5.5" stroke="none"></circle>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="942" y="222">スーパー</text><rect fill="#b9e3ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect><path d="M800 337V515M970 337V515" stroke="#536b75" stroke-width="7"></path><rect fill="#c8edf5" height="146" stroke="#536b75" stroke-width="6" width="130" x="822" y="369"></rect><path d="M887 369V515" stroke="#536b75" stroke-width="5"></path><rect fill="#536b75" height="23" rx="3" width="7" x="874" y="432"></rect><rect fill="#536b75" height="23" rx="3" width="7" x="893" y="432"></rect><rect fill="#d5a875" height="55" width="95" x="680" y="446"></rect><circle cx="699" cy="439" fill="#ed6658" r="15"></circle><circle cx="729" cy="438" fill="#ffad4b" r="15"></circle><circle cx="756" cy="440" fill="#83bd58" r="15"></circle><rect fill="#d5a875" height="53" width="94" x="992" y="447"></rect><circle cx="1010" cy="441" fill="#83bd58" r="14"></circle><circle cx="1039" cy="439" fill="#ed6658" r="14"></circle><circle cx="1067" cy="440" fill="#ffad4b" r="14"></circle>
+</g><!-- park: open green space with a low entrance fence, trees, walking path, bench -->
+<rect fill="#b9dfa0" height="201" rx="8" stroke="#6a986a" stroke-width="4" width="525" x="633" y="314"></rect>
+<path d="M633 515 L795 515 L846 431 L955 431 L1010 515 L1158 515" fill="#f1d7ac"></path>
+<path d="M633 515V459M1158 515V459" stroke="#79996c" stroke-width="7"></path>
+<!-- single central post behind the taller sign -->
+<rect fill="#52775a" height="103" rx="5" stroke="#30513c" stroke-width="3" width="16" x="889" y="263"></rect>
+<rect fill="#357d58" height="104" rx="11" stroke="#e6f2dc" stroke-width="5" width="490" x="650" y="184"></rect>
+<text dominant-baseline="auto" fill="white" font-size="68" text-anchor="middle" x="895" y="254">こうえん</text>
+<path d="M691 460V409M1097 460V403" stroke="#7d674b" stroke-width="13"></path>
+<circle cx="691" cy="383" fill="#71b877" r="57" stroke="#487f53" stroke-width="4"></circle><circle cx="1097" cy="375" fill="#78bd7a" r="61" stroke="#487f53" stroke-width="4"></circle>
+<rect fill="#b87f51" height="14" rx="4" width="116" x="805" y="467"></rect><path d="M814 481V501M913 481V501" stroke="#785d4b" stroke-width="8"></path>
+<g fill="#e4b86d"><circle cx="769" cy="484" r="7"></circle><circle cx="1031" cy="484" r="7"></circle></g>
+<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+<!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="スーパーとぎんこう" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+<g transform="translate(-568 0)"><!-- supermarket --> <rect fill="#fff0d4" height="390" rx="7" stroke="#596675" stroke-width="5" width="525" x="633" y="125"></rect><rect fill="#228665" height="94" rx="8" width="490" x="650" y="144"></rect><!-- スーパー：整ったショッピングカートのアイコン -->
+<g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" transform="translate(715 159)">
+<path d="M0 4H12L22 43H65" stroke-width="5"></path>
+<path d="M17 12H76L67 36H23Z" stroke-width="4"></path>
+<path d="M35 14L38 35 M55 14L53 35 M21 24H72" stroke-width="3"></path>
+<circle cx="30" cy="54" fill="white" r="5.5" stroke="none"></circle><circle cx="62" cy="54" fill="white" r="5.5" stroke="none"></circle>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="942" y="222">スーパー</text><rect fill="#b9e3ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect><path d="M800 337V515M970 337V515" stroke="#536b75" stroke-width="7"></path><rect fill="#c8edf5" height="146" stroke="#536b75" stroke-width="6" width="130" x="822" y="369"></rect><path d="M887 369V515" stroke="#536b75" stroke-width="5"></path><rect fill="#536b75" height="23" rx="3" width="7" x="874" y="432"></rect><rect fill="#536b75" height="23" rx="3" width="7" x="893" y="432"></rect><rect fill="#d5a875" height="55" width="95" x="680" y="446"></rect><circle cx="699" cy="439" fill="#ed6658" r="15"></circle><circle cx="729" cy="438" fill="#ffad4b" r="15"></circle><circle cx="756" cy="440" fill="#83bd58" r="15"></circle><rect fill="#d5a875" height="53" width="94" x="992" y="447"></rect><circle cx="1010" cy="441" fill="#83bd58" r="14"></circle><circle cx="1039" cy="439" fill="#ed6658" r="14"></circle><circle cx="1067" cy="440" fill="#ffad4b" r="14"></circle>
+</g><g transform="translate(568 0)"><!-- bank building --> <rect fill="#f5e9d7" height="390" rx="8" stroke="#596675" stroke-width="5" width="525" x="65" y="125"></rect><rect fill="#2365a8" height="82" rx="7" width="495" x="80" y="144"></rect><!-- bank icon: geometric, optically centered and symmetric -->
+<g aria-label="ぎんこうのマーク" fill="white" transform="translate(135 146)">
+<!-- balanced classical bank symbol -->
+<path d="M37 0 L73 20 Q76 22 73 26 H1 Q-2 22 1 20 Z"></path>
+<rect height="5" rx="2" width="62" x="6" y="29"></rect>
+<rect height="27" rx="1.5" width="12" x="10" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="31" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="52" y="36"></rect>
+<rect height="5" rx="2" width="64" x="5" y="65"></rect>
+<rect height="5" rx="2" width="74" x="0" y="73"></rect>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="365" y="216">ぎんこう</text><rect fill="#a6d8ee" height="88" rx="5" stroke="#506c7e" stroke-width="7" width="430" x="110" y="254"></rect><path d="M250 254V342M397 254V342" stroke="#506c7e" stroke-width="6"></path><rect fill="#8fcce6" height="152" rx="3" stroke="#526878" stroke-width="8" width="334" x="158" y="363"></rect><path d="M325 363V515" stroke="#526878" stroke-width="7"></path><rect fill="#f8f5e8" height="24" rx="3" width="8" x="309" y="430"></rect><rect fill="#f8f5e8" height="24" rx="3" width="8" x="333" y="430"></rect><rect fill="#607a90" height="16" rx="4" width="379" x="135" y="354"></rect>
+</g><g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+<!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="コンビニとぎんこう" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+<g transform="translate(-568 0)"><!-- convenience store: newly designed, original bank and student preserved -->
+<rect fill="#f9f5ed" height="320" rx="7" stroke="#596675" stroke-width="5" width="505" x="633" y="195"></rect>
+<rect fill="#238477" height="94" rx="8" width="470" x="650" y="213"></rect>
+<g fill="none" stroke="white" stroke-linejoin="round" stroke-width="4" transform="translate(708 232)"><path d="M7 24H71V68H7Z"></path><path d="M4 24L12 5H66L74 24Z" fill="white"></path><path d="M18 5V24M32 5V24M46 5V24M60 5V24" stroke="#238477"></path><path d="M19 68V42H39V68M48 41H62V53H48Z"></path></g>
+<text fill="white" font-size="64" text-anchor="middle" x="947" y="291">コンビニ</text>
+<rect fill="#bce4ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect>
+<path d="M798 337V515M976 337V515" stroke="#536b75" stroke-width="7"></path>
+<rect fill="#d5f2f6" height="149" stroke="#536b75" stroke-width="6" width="140" x="817" y="366"></rect>
+<path d="M887 366V515" stroke="#536b75" stroke-width="5"></path>
+<rect fill="#536b75" height="24" rx="3" width="7" x="875" y="430"></rect><rect fill="#536b75" height="24" rx="3" width="7" x="896" y="430"></rect>
+<rect fill="#f7faf7" height="68" rx="5" stroke="#78958c" stroke-width="3" width="101" x="679" y="358"></rect>
+<rect fill="#e8a85a" height="10" rx="3" width="81" x="689" y="367"></rect><rect fill="#7db78e" height="10" rx="3" width="81" x="689" y="384"></rect><rect fill="#e8a85a" height="10" rx="3" width="81" x="689" y="401"></rect>
+<rect fill="#f7faf7" height="68" rx="5" stroke="#78958c" stroke-width="3" width="95" x="995" y="358"></rect>
+<rect fill="#e8a85a" height="12" rx="3" width="73" x="1006" y="369"></rect><rect fill="#7db78e" height="12" rx="3" width="73" x="1006" y="390"></rect>
+<rect fill="#d5a875" height="52" rx="4" width="100" x="678" y="449"></rect><circle cx="700" cy="441" fill="#ed6658" r="13"></circle><circle cx="730" cy="441" fill="#83bd58" r="13"></circle><circle cx="756" cy="441" fill="#ffad4b" r="13"></circle>
+<rect fill="#d5a875" height="52" rx="4" width="99" x="992" y="449"></rect><circle cx="1013" cy="441" fill="#83bd58" r="13"></circle><circle cx="1042" cy="441" fill="#ffad4b" r="13"></circle><circle cx="1070" cy="441" fill="#ed6658" r="13"></circle>
+</g><g transform="translate(568 0)"><!-- bank building --> <rect fill="#f5e9d7" height="390" rx="8" stroke="#596675" stroke-width="5" width="525" x="65" y="125"></rect><rect fill="#2365a8" height="82" rx="7" width="495" x="80" y="144"></rect><!-- bank icon: geometric, optically centered and symmetric -->
+<g aria-label="ぎんこうのマーク" fill="white" transform="translate(135 146)">
+<!-- balanced classical bank symbol -->
+<path d="M37 0 L73 20 Q76 22 73 26 H1 Q-2 22 1 20 Z"></path>
+<rect height="5" rx="2" width="62" x="6" y="29"></rect>
+<rect height="27" rx="1.5" width="12" x="10" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="31" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="52" y="36"></rect>
+<rect height="5" rx="2" width="64" x="5" y="65"></rect>
+<rect height="5" rx="2" width="74" x="0" y="73"></rect>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="365" y="216">ぎんこう</text><rect fill="#a6d8ee" height="88" rx="5" stroke="#506c7e" stroke-width="7" width="430" x="110" y="254"></rect><path d="M250 254V342M397 254V342" stroke="#506c7e" stroke-width="6"></path><rect fill="#8fcce6" height="152" rx="3" stroke="#526878" stroke-width="8" width="334" x="158" y="363"></rect><path d="M325 363V515" stroke="#526878" stroke-width="7"></path><rect fill="#f8f5e8" height="24" rx="3" width="8" x="309" y="430"></rect><rect fill="#f8f5e8" height="24" rx="3" width="8" x="333" y="430"></rect><rect fill="#607a90" height="16" rx="4" width="379" x="135" y="354"></rect>
+</g><g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+<!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="コンビニとこうえん" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+<g transform="translate(-568 0)"><!-- convenience store: newly designed, original bank and student preserved -->
+<rect fill="#f9f5ed" height="320" rx="7" stroke="#596675" stroke-width="5" width="505" x="633" y="195"></rect>
+<rect fill="#238477" height="94" rx="8" width="470" x="650" y="213"></rect>
+<g fill="none" stroke="white" stroke-linejoin="round" stroke-width="4" transform="translate(708 232)"><path d="M7 24H71V68H7Z"></path><path d="M4 24L12 5H66L74 24Z" fill="white"></path><path d="M18 5V24M32 5V24M46 5V24M60 5V24" stroke="#238477"></path><path d="M19 68V42H39V68M48 41H62V53H48Z"></path></g>
+<text fill="white" font-size="64" text-anchor="middle" x="947" y="291">コンビニ</text>
+<rect fill="#bce4ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect>
+<path d="M798 337V515M976 337V515" stroke="#536b75" stroke-width="7"></path>
+<rect fill="#d5f2f6" height="149" stroke="#536b75" stroke-width="6" width="140" x="817" y="366"></rect>
+<path d="M887 366V515" stroke="#536b75" stroke-width="5"></path>
+<rect fill="#536b75" height="24" rx="3" width="7" x="875" y="430"></rect><rect fill="#536b75" height="24" rx="3" width="7" x="896" y="430"></rect>
+<rect fill="#f7faf7" height="68" rx="5" stroke="#78958c" stroke-width="3" width="101" x="679" y="358"></rect>
+<rect fill="#e8a85a" height="10" rx="3" width="81" x="689" y="367"></rect><rect fill="#7db78e" height="10" rx="3" width="81" x="689" y="384"></rect><rect fill="#e8a85a" height="10" rx="3" width="81" x="689" y="401"></rect>
+<rect fill="#f7faf7" height="68" rx="5" stroke="#78958c" stroke-width="3" width="95" x="995" y="358"></rect>
+<rect fill="#e8a85a" height="12" rx="3" width="73" x="1006" y="369"></rect><rect fill="#7db78e" height="12" rx="3" width="73" x="1006" y="390"></rect>
+<rect fill="#d5a875" height="52" rx="4" width="100" x="678" y="449"></rect><circle cx="700" cy="441" fill="#ed6658" r="13"></circle><circle cx="730" cy="441" fill="#83bd58" r="13"></circle><circle cx="756" cy="441" fill="#ffad4b" r="13"></circle>
+<rect fill="#d5a875" height="52" rx="4" width="99" x="992" y="449"></rect><circle cx="1013" cy="441" fill="#83bd58" r="13"></circle><circle cx="1042" cy="441" fill="#ffad4b" r="13"></circle><circle cx="1070" cy="441" fill="#ed6658" r="13"></circle>
+</g><!-- park: open green space with a low entrance fence, trees, walking path, bench -->
+<rect fill="#b9dfa0" height="201" rx="8" stroke="#6a986a" stroke-width="4" width="525" x="633" y="314"></rect>
+<path d="M633 515 L795 515 L846 431 L955 431 L1010 515 L1158 515" fill="#f1d7ac"></path>
+<path d="M633 515V459M1158 515V459" stroke="#79996c" stroke-width="7"></path>
+<!-- single central post behind the taller sign -->
+<rect fill="#52775a" height="103" rx="5" stroke="#30513c" stroke-width="3" width="16" x="889" y="263"></rect>
+<rect fill="#357d58" height="104" rx="11" stroke="#e6f2dc" stroke-width="5" width="490" x="650" y="184"></rect>
+<text dominant-baseline="auto" fill="white" font-size="68" text-anchor="middle" x="895" y="254">こうえん</text>
+<path d="M691 460V409M1097 460V403" stroke="#7d674b" stroke-width="13"></path>
+<circle cx="691" cy="383" fill="#71b877" r="57" stroke="#487f53" stroke-width="4"></circle><circle cx="1097" cy="375" fill="#78bd7a" r="61" stroke="#487f53" stroke-width="4"></circle>
+<rect fill="#b87f51" height="14" rx="4" width="116" x="805" y="467"></rect><path d="M814 481V501M913 481V501" stroke="#785d4b" stroke-width="8"></path>
+<g fill="#e4b86d"><circle cx="769" cy="484" r="7"></circle><circle cx="1031" cy="484" r="7"></circle></g>
+<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+<!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="コンビニとスーパー" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+<g transform="translate(-568 0)"><!-- convenience store: newly designed, original bank and student preserved -->
+<rect fill="#f9f5ed" height="320" rx="7" stroke="#596675" stroke-width="5" width="505" x="633" y="195"></rect>
+<rect fill="#238477" height="94" rx="8" width="470" x="650" y="213"></rect>
+<g fill="none" stroke="white" stroke-linejoin="round" stroke-width="4" transform="translate(708 232)"><path d="M7 24H71V68H7Z"></path><path d="M4 24L12 5H66L74 24Z" fill="white"></path><path d="M18 5V24M32 5V24M46 5V24M60 5V24" stroke="#238477"></path><path d="M19 68V42H39V68M48 41H62V53H48Z"></path></g>
+<text fill="white" font-size="64" text-anchor="middle" x="947" y="291">コンビニ</text>
+<rect fill="#bce4ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect>
+<path d="M798 337V515M976 337V515" stroke="#536b75" stroke-width="7"></path>
+<rect fill="#d5f2f6" height="149" stroke="#536b75" stroke-width="6" width="140" x="817" y="366"></rect>
+<path d="M887 366V515" stroke="#536b75" stroke-width="5"></path>
+<rect fill="#536b75" height="24" rx="3" width="7" x="875" y="430"></rect><rect fill="#536b75" height="24" rx="3" width="7" x="896" y="430"></rect>
+<rect fill="#f7faf7" height="68" rx="5" stroke="#78958c" stroke-width="3" width="101" x="679" y="358"></rect>
+<rect fill="#e8a85a" height="10" rx="3" width="81" x="689" y="367"></rect><rect fill="#7db78e" height="10" rx="3" width="81" x="689" y="384"></rect><rect fill="#e8a85a" height="10" rx="3" width="81" x="689" y="401"></rect>
+<rect fill="#f7faf7" height="68" rx="5" stroke="#78958c" stroke-width="3" width="95" x="995" y="358"></rect>
+<rect fill="#e8a85a" height="12" rx="3" width="73" x="1006" y="369"></rect><rect fill="#7db78e" height="12" rx="3" width="73" x="1006" y="390"></rect>
+<rect fill="#d5a875" height="52" rx="4" width="100" x="678" y="449"></rect><circle cx="700" cy="441" fill="#ed6658" r="13"></circle><circle cx="730" cy="441" fill="#83bd58" r="13"></circle><circle cx="756" cy="441" fill="#ffad4b" r="13"></circle>
+<rect fill="#d5a875" height="52" rx="4" width="99" x="992" y="449"></rect><circle cx="1013" cy="441" fill="#83bd58" r="13"></circle><circle cx="1042" cy="441" fill="#ffad4b" r="13"></circle><circle cx="1070" cy="441" fill="#ed6658" r="13"></circle>
+</g><!-- supermarket --> <rect fill="#fff0d4" height="390" rx="7" stroke="#596675" stroke-width="5" width="525" x="633" y="125"></rect><rect fill="#228665" height="94" rx="8" width="490" x="650" y="144"></rect><!-- スーパー：整ったショッピングカートのアイコン -->
+<g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" transform="translate(715 159)">
+<path d="M0 4H12L22 43H65" stroke-width="5"></path>
+<path d="M17 12H76L67 36H23Z" stroke-width="4"></path>
+<path d="M35 14L38 35 M55 14L53 35 M21 24H72" stroke-width="3"></path>
+<circle cx="30" cy="54" fill="white" r="5.5" stroke="none"></circle><circle cx="62" cy="54" fill="white" r="5.5" stroke="none"></circle>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="942" y="222">スーパー</text><rect fill="#b9e3ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect><path d="M800 337V515M970 337V515" stroke="#536b75" stroke-width="7"></path><rect fill="#c8edf5" height="146" stroke="#536b75" stroke-width="6" width="130" x="822" y="369"></rect><path d="M887 369V515" stroke="#536b75" stroke-width="5"></path><rect fill="#536b75" height="23" rx="3" width="7" x="874" y="432"></rect><rect fill="#536b75" height="23" rx="3" width="7" x="893" y="432"></rect><rect fill="#d5a875" height="55" width="95" x="680" y="446"></rect><circle cx="699" cy="439" fill="#ed6658" r="15"></circle><circle cx="729" cy="438" fill="#ffad4b" r="15"></circle><circle cx="756" cy="440" fill="#83bd58" r="15"></circle><rect fill="#d5a875" height="53" width="94" x="992" y="447"></rect><circle cx="1010" cy="441" fill="#83bd58" r="14"></circle><circle cx="1039" cy="439" fill="#ed6658" r="14"></circle><circle cx="1067" cy="440" fill="#ffad4b" r="14"></circle>
+<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+<!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="えきとこうえん" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><svg height="680" preserveaspectratio="none" viewbox="600 0 600 680" width="600" x="0" y="0"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+ bank building  <rect fill="#f5e9d7" height="390" rx="8" stroke="#596675" stroke-width="5" width="525" x="65" y="125"></rect><rect fill="#2365a8" height="82" rx="7" width="495" x="80" y="144"></rect> bank icon: geometric, optically centered and symmetric
+<g aria-label="ぎんこうのマーク" fill="white" transform="translate(135 146)">
+<!-- balanced classical bank symbol -->
+<path d="M37 0 L73 20 Q76 22 73 26 H1 Q-2 22 1 20 Z"></path>
+<rect height="5" rx="2" width="62" x="6" y="29"></rect>
+<rect height="27" rx="1.5" width="12" x="10" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="31" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="52" y="36"></rect>
+<rect height="5" rx="2" width="64" x="5" y="65"></rect>
+<rect height="5" rx="2" width="74" x="0" y="73"></rect>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="365" y="216">ぎんこう</text><rect fill="#a6d8ee" height="88" rx="5" stroke="#506c7e" stroke-width="7" width="430" x="110" y="254"></rect><path d="M250 254V342M397 254V342" stroke="#506c7e" stroke-width="6"></path><rect fill="#8fcce6" height="152" rx="3" stroke="#526878" stroke-width="8" width="334" x="158" y="363"></rect><path d="M325 363V515" stroke="#526878" stroke-width="7"></path><rect fill="#f8f5e8" height="24" rx="3" width="8" x="309" y="430"></rect><rect fill="#f8f5e8" height="24" rx="3" width="8" x="333" y="430"></rect><rect fill="#607a90" height="16" rx="4" width="379" x="135" y="354"></rect>
+ station: wider horizontal facade
+<g transform="translate(-63.3 0) scale(1.1 1)">
+<rect fill="#e8edf4" height="320" rx="7" stroke="#596675" stroke-width="5" width="505" x="633" y="195"></rect>
+<rect fill="#4267a6" height="94" rx="8" width="470" x="650" y="213"></rect>
+<g fill="none" stroke="white" stroke-linejoin="round" stroke-width="5" transform="translate(708 232)"><rect height="47" rx="9" width="68" x="4" y="5"></rect><path d="M15 18H61V34H15Z" fill="white" stroke="none"></path><path d="M16 52L7 66M60 52L69 66" stroke-linecap="round"></path><circle cx="20" cy="43" fill="white" r="3"></circle><circle cx="56" cy="43" fill="white" r="3"></circle></g>
+<text fill="white" font-size="64" text-anchor="middle" x="939" y="291">えき</text>
+<!-- Open station concourse: broad unobstructed entrance, no closed glass doors -->
+<rect fill="#b9d6e5" height="178" width="450" x="660" y="337"></rect>
+<rect fill="#526e81" height="166" width="316" x="728" y="349"></rect>
+<rect fill="#e6f2f5" height="152" width="304" x="734" y="357"></rect>
+<!-- visible interior: roof beams, platform and passage depth -->
+<path d="M734 377H1038M734 402H1038" stroke="#a3bdcb" stroke-width="7"></path>
+<path d="M760 357V507M1010 357V507" stroke="#9bb5c4" stroke-width="10"></path>
+<path d="M734 507L810 442H962L1038 507Z" fill="#b3c8d0"></path>
+<path d="M810 442L839 415H933L962 442Z" fill="#809eae"></path>
+<path d="M886 415V506" stroke="#dcebf0" stroke-width="5"></path>
+<!-- simple overhead directional sign -->
+<rect fill="#4267a6" height="27" rx="3" width="126" x="822" y="365"></rect>
+<path d="M842 378H863M855 371L863 378L855 385" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+<path d="M887 374H933M887 382H920" stroke="white" stroke-width="3"></path>
+<!-- wide open portal posts and canopy -->
+<path d="M720 515V343H1052V515" fill="none" stroke="#526b7b" stroke-linejoin="round" stroke-width="12"></path>
+<rect fill="#eef5f7" height="18" width="470" x="650" y="326"></rect>
+<!-- side windows -->
+<rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="666" y="363"></rect>
+<rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="1057" y="363"></rect>
+</g>
+<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+ sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><svg height="680" preserveaspectratio="none" viewbox="600 0 600 680" width="600" x="600" y="0"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+<g transform="translate(-568 0)"><!-- supermarket --> <rect fill="#fff0d4" height="390" rx="7" stroke="#596675" stroke-width="5" width="525" x="633" y="125"></rect><rect fill="#228665" height="94" rx="8" width="490" x="650" y="144"></rect><!-- スーパー：整ったショッピングカートのアイコン -->
+<g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" transform="translate(715 159)">
+<path d="M0 4H12L22 43H65" stroke-width="5"></path>
+<path d="M17 12H76L67 36H23Z" stroke-width="4"></path>
+<path d="M35 14L38 35 M55 14L53 35 M21 24H72" stroke-width="3"></path>
+<circle cx="30" cy="54" fill="white" r="5.5" stroke="none"></circle><circle cx="62" cy="54" fill="white" r="5.5" stroke="none"></circle>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="942" y="222">スーパー</text><rect fill="#b9e3ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect><path d="M800 337V515M970 337V515" stroke="#536b75" stroke-width="7"></path><rect fill="#c8edf5" height="146" stroke="#536b75" stroke-width="6" width="130" x="822" y="369"></rect><path d="M887 369V515" stroke="#536b75" stroke-width="5"></path><rect fill="#536b75" height="23" rx="3" width="7" x="874" y="432"></rect><rect fill="#536b75" height="23" rx="3" width="7" x="893" y="432"></rect><rect fill="#d5a875" height="55" width="95" x="680" y="446"></rect><circle cx="699" cy="439" fill="#ed6658" r="15"></circle><circle cx="729" cy="438" fill="#ffad4b" r="15"></circle><circle cx="756" cy="440" fill="#83bd58" r="15"></circle><rect fill="#d5a875" height="53" width="94" x="992" y="447"></rect><circle cx="1010" cy="441" fill="#83bd58" r="14"></circle><circle cx="1039" cy="439" fill="#ed6658" r="14"></circle><circle cx="1067" cy="440" fill="#ffad4b" r="14"></circle>
+</g> park: open green space with a low entrance fence, trees, walking path, bench
+<rect fill="#b9dfa0" height="201" rx="8" stroke="#6a986a" stroke-width="4" width="525" x="633" y="314"></rect>
+<path d="M633 515 L795 515 L846 431 L955 431 L1010 515 L1158 515" fill="#f1d7ac"></path>
+<path d="M633 515V459M1158 515V459" stroke="#79996c" stroke-width="7"></path>
+<!-- single central post behind the taller sign -->
+<rect fill="#52775a" height="103" rx="5" stroke="#30513c" stroke-width="3" width="16" x="889" y="263"></rect>
+<rect fill="#357d58" height="104" rx="11" stroke="#e6f2dc" stroke-width="5" width="490" x="650" y="184"></rect>
+<text dominant-baseline="auto" fill="white" font-size="68" text-anchor="middle" x="895" y="254">こうえん</text>
+<path d="M691 460V409M1097 460V403" stroke="#7d674b" stroke-width="13"></path>
+<circle cx="691" cy="383" fill="#71b877" r="57" stroke="#487f53" stroke-width="4"></circle><circle cx="1097" cy="375" fill="#78bd7a" r="61" stroke="#487f53" stroke-width="4"></circle>
+<rect fill="#b87f51" height="14" rx="4" width="116" x="805" y="467"></rect><path d="M814 481V501M913 481V501" stroke="#785d4b" stroke-width="8"></path>
+<g fill="#e4b86d"><circle cx="769" cy="484" r="7"></circle><circle cx="1031" cy="484" r="7"></circle></g>
+<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+ sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g></svg></div><div class="frame"><svg aria-label="えきとコンビニ" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><svg height="680" preserveaspectratio="none" viewbox="600 0 600 680" width="600" x="0" y="0"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+ bank building  <rect fill="#f5e9d7" height="390" rx="8" stroke="#596675" stroke-width="5" width="525" x="65" y="125"></rect><rect fill="#2365a8" height="82" rx="7" width="495" x="80" y="144"></rect> bank icon: geometric, optically centered and symmetric
+<g aria-label="ぎんこうのマーク" fill="white" transform="translate(135 146)">
+<!-- balanced classical bank symbol -->
+<path d="M37 0 L73 20 Q76 22 73 26 H1 Q-2 22 1 20 Z"></path>
+<rect height="5" rx="2" width="62" x="6" y="29"></rect>
+<rect height="27" rx="1.5" width="12" x="10" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="31" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="52" y="36"></rect>
+<rect height="5" rx="2" width="64" x="5" y="65"></rect>
+<rect height="5" rx="2" width="74" x="0" y="73"></rect>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="365" y="216">ぎんこう</text><rect fill="#a6d8ee" height="88" rx="5" stroke="#506c7e" stroke-width="7" width="430" x="110" y="254"></rect><path d="M250 254V342M397 254V342" stroke="#506c7e" stroke-width="6"></path><rect fill="#8fcce6" height="152" rx="3" stroke="#526878" stroke-width="8" width="334" x="158" y="363"></rect><path d="M325 363V515" stroke="#526878" stroke-width="7"></path><rect fill="#f8f5e8" height="24" rx="3" width="8" x="309" y="430"></rect><rect fill="#f8f5e8" height="24" rx="3" width="8" x="333" y="430"></rect><rect fill="#607a90" height="16" rx="4" width="379" x="135" y="354"></rect>
+ station: wider horizontal facade
+<g transform="translate(-63.3 0) scale(1.1 1)">
+<rect fill="#e8edf4" height="320" rx="7" stroke="#596675" stroke-width="5" width="505" x="633" y="195"></rect>
+<rect fill="#4267a6" height="94" rx="8" width="470" x="650" y="213"></rect>
+<g fill="none" stroke="white" stroke-linejoin="round" stroke-width="5" transform="translate(708 232)"><rect height="47" rx="9" width="68" x="4" y="5"></rect><path d="M15 18H61V34H15Z" fill="white" stroke="none"></path><path d="M16 52L7 66M60 52L69 66" stroke-linecap="round"></path><circle cx="20" cy="43" fill="white" r="3"></circle><circle cx="56" cy="43" fill="white" r="3"></circle></g>
+<text fill="white" font-size="64" text-anchor="middle" x="939" y="291">えき</text>
+<!-- Open station concourse: broad unobstructed entrance, no closed glass doors -->
+<rect fill="#b9d6e5" height="178" width="450" x="660" y="337"></rect>
+<rect fill="#526e81" height="166" width="316" x="728" y="349"></rect>
+<rect fill="#e6f2f5" height="152" width="304" x="734" y="357"></rect>
+<!-- visible interior: roof beams, platform and passage depth -->
+<path d="M734 377H1038M734 402H1038" stroke="#a3bdcb" stroke-width="7"></path>
+<path d="M760 357V507M1010 357V507" stroke="#9bb5c4" stroke-width="10"></path>
+<path d="M734 507L810 442H962L1038 507Z" fill="#b3c8d0"></path>
+<path d="M810 442L839 415H933L962 442Z" fill="#809eae"></path>
+<path d="M886 415V506" stroke="#dcebf0" stroke-width="5"></path>
+<!-- simple overhead directional sign -->
+<rect fill="#4267a6" height="27" rx="3" width="126" x="822" y="365"></rect>
+<path d="M842 378H863M855 371L863 378L855 385" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+<path d="M887 374H933M887 382H920" stroke="white" stroke-width="3"></path>
+<!-- wide open portal posts and canopy -->
+<path d="M720 515V343H1052V515" fill="none" stroke="#526b7b" stroke-linejoin="round" stroke-width="12"></path>
+<rect fill="#eef5f7" height="18" width="470" x="650" y="326"></rect>
+<!-- side windows -->
+<rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="666" y="363"></rect>
+<rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="1057" y="363"></rect>
+</g>
+<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+ sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><svg height="680" preserveaspectratio="none" viewbox="600 0 600 680" width="600" x="600" y="0"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+ bank building  <rect fill="#f5e9d7" height="390" rx="8" stroke="#596675" stroke-width="5" width="525" x="65" y="125"></rect><rect fill="#2365a8" height="82" rx="7" width="495" x="80" y="144"></rect> bank icon: geometric, optically centered and symmetric
+<g aria-label="ぎんこうのマーク" fill="white" transform="translate(135 146)">
+<!-- balanced classical bank symbol -->
+<path d="M37 0 L73 20 Q76 22 73 26 H1 Q-2 22 1 20 Z"></path>
+<rect height="5" rx="2" width="62" x="6" y="29"></rect>
+<rect height="27" rx="1.5" width="12" x="10" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="31" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="52" y="36"></rect>
+<rect height="5" rx="2" width="64" x="5" y="65"></rect>
+<rect height="5" rx="2" width="74" x="0" y="73"></rect>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="365" y="216">ぎんこう</text><rect fill="#a6d8ee" height="88" rx="5" stroke="#506c7e" stroke-width="7" width="430" x="110" y="254"></rect><path d="M250 254V342M397 254V342" stroke="#506c7e" stroke-width="6"></path><rect fill="#8fcce6" height="152" rx="3" stroke="#526878" stroke-width="8" width="334" x="158" y="363"></rect><path d="M325 363V515" stroke="#526878" stroke-width="7"></path><rect fill="#f8f5e8" height="24" rx="3" width="8" x="309" y="430"></rect><rect fill="#f8f5e8" height="24" rx="3" width="8" x="333" y="430"></rect><rect fill="#607a90" height="16" rx="4" width="379" x="135" y="354"></rect>
+ convenience store: newly designed, original bank and student preserved
+<rect fill="#f9f5ed" height="320" rx="7" stroke="#596675" stroke-width="5" width="505" x="633" y="195"></rect>
+<rect fill="#238477" height="94" rx="8" width="470" x="650" y="213"></rect>
+<g fill="none" stroke="white" stroke-linejoin="round" stroke-width="4" transform="translate(708 232)"><path d="M7 24H71V68H7Z"></path><path d="M4 24L12 5H66L74 24Z" fill="white"></path><path d="M18 5V24M32 5V24M46 5V24M60 5V24" stroke="#238477"></path><path d="M19 68V42H39V68M48 41H62V53H48Z"></path></g>
+<text fill="white" font-size="64" text-anchor="middle" x="947" y="291">コンビニ</text>
+<rect fill="#bce4ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect>
+<path d="M798 337V515M976 337V515" stroke="#536b75" stroke-width="7"></path>
+<rect fill="#d5f2f6" height="149" stroke="#536b75" stroke-width="6" width="140" x="817" y="366"></rect>
+<path d="M887 366V515" stroke="#536b75" stroke-width="5"></path>
+<rect fill="#536b75" height="24" rx="3" width="7" x="875" y="430"></rect><rect fill="#536b75" height="24" rx="3" width="7" x="896" y="430"></rect>
+<rect fill="#f7faf7" height="68" rx="5" stroke="#78958c" stroke-width="3" width="101" x="679" y="358"></rect>
+<rect fill="#e8a85a" height="10" rx="3" width="81" x="689" y="367"></rect><rect fill="#7db78e" height="10" rx="3" width="81" x="689" y="384"></rect><rect fill="#e8a85a" height="10" rx="3" width="81" x="689" y="401"></rect>
+<rect fill="#f7faf7" height="68" rx="5" stroke="#78958c" stroke-width="3" width="95" x="995" y="358"></rect>
+<rect fill="#e8a85a" height="12" rx="3" width="73" x="1006" y="369"></rect><rect fill="#7db78e" height="12" rx="3" width="73" x="1006" y="390"></rect>
+<rect fill="#d5a875" height="52" rx="4" width="100" x="678" y="449"></rect><circle cx="700" cy="441" fill="#ed6658" r="13"></circle><circle cx="730" cy="441" fill="#83bd58" r="13"></circle><circle cx="756" cy="441" fill="#ffad4b" r="13"></circle>
+<rect fill="#d5a875" height="52" rx="4" width="99" x="992" y="449"></rect><circle cx="1013" cy="441" fill="#83bd58" r="13"></circle><circle cx="1042" cy="441" fill="#ffad4b" r="13"></circle><circle cx="1070" cy="441" fill="#ed6658" r="13"></circle>
+<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+ sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g></svg></div><div class="frame"><svg aria-label="えきとスーパー" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><svg height="680" preserveaspectratio="none" viewbox="600 0 600 680" width="600" x="0" y="0"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+ bank building  <rect fill="#f5e9d7" height="390" rx="8" stroke="#596675" stroke-width="5" width="525" x="65" y="125"></rect><rect fill="#2365a8" height="82" rx="7" width="495" x="80" y="144"></rect> bank icon: geometric, optically centered and symmetric
+<g aria-label="ぎんこうのマーク" fill="white" transform="translate(135 146)">
+<!-- balanced classical bank symbol -->
+<path d="M37 0 L73 20 Q76 22 73 26 H1 Q-2 22 1 20 Z"></path>
+<rect height="5" rx="2" width="62" x="6" y="29"></rect>
+<rect height="27" rx="1.5" width="12" x="10" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="31" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="52" y="36"></rect>
+<rect height="5" rx="2" width="64" x="5" y="65"></rect>
+<rect height="5" rx="2" width="74" x="0" y="73"></rect>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="365" y="216">ぎんこう</text><rect fill="#a6d8ee" height="88" rx="5" stroke="#506c7e" stroke-width="7" width="430" x="110" y="254"></rect><path d="M250 254V342M397 254V342" stroke="#506c7e" stroke-width="6"></path><rect fill="#8fcce6" height="152" rx="3" stroke="#526878" stroke-width="8" width="334" x="158" y="363"></rect><path d="M325 363V515" stroke="#526878" stroke-width="7"></path><rect fill="#f8f5e8" height="24" rx="3" width="8" x="309" y="430"></rect><rect fill="#f8f5e8" height="24" rx="3" width="8" x="333" y="430"></rect><rect fill="#607a90" height="16" rx="4" width="379" x="135" y="354"></rect>
+ station: wider horizontal facade
+<g transform="translate(-63.3 0) scale(1.1 1)">
+<rect fill="#e8edf4" height="320" rx="7" stroke="#596675" stroke-width="5" width="505" x="633" y="195"></rect>
+<rect fill="#4267a6" height="94" rx="8" width="470" x="650" y="213"></rect>
+<g fill="none" stroke="white" stroke-linejoin="round" stroke-width="5" transform="translate(708 232)"><rect height="47" rx="9" width="68" x="4" y="5"></rect><path d="M15 18H61V34H15Z" fill="white" stroke="none"></path><path d="M16 52L7 66M60 52L69 66" stroke-linecap="round"></path><circle cx="20" cy="43" fill="white" r="3"></circle><circle cx="56" cy="43" fill="white" r="3"></circle></g>
+<text fill="white" font-size="64" text-anchor="middle" x="939" y="291">えき</text>
+<!-- Open station concourse: broad unobstructed entrance, no closed glass doors -->
+<rect fill="#b9d6e5" height="178" width="450" x="660" y="337"></rect>
+<rect fill="#526e81" height="166" width="316" x="728" y="349"></rect>
+<rect fill="#e6f2f5" height="152" width="304" x="734" y="357"></rect>
+<!-- visible interior: roof beams, platform and passage depth -->
+<path d="M734 377H1038M734 402H1038" stroke="#a3bdcb" stroke-width="7"></path>
+<path d="M760 357V507M1010 357V507" stroke="#9bb5c4" stroke-width="10"></path>
+<path d="M734 507L810 442H962L1038 507Z" fill="#b3c8d0"></path>
+<path d="M810 442L839 415H933L962 442Z" fill="#809eae"></path>
+<path d="M886 415V506" stroke="#dcebf0" stroke-width="5"></path>
+<!-- simple overhead directional sign -->
+<rect fill="#4267a6" height="27" rx="3" width="126" x="822" y="365"></rect>
+<path d="M842 378H863M855 371L863 378L855 385" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+<path d="M887 374H933M887 382H920" stroke="white" stroke-width="3"></path>
+<!-- wide open portal posts and canopy -->
+<path d="M720 515V343H1052V515" fill="none" stroke="#526b7b" stroke-linejoin="round" stroke-width="12"></path>
+<rect fill="#eef5f7" height="18" width="470" x="650" y="326"></rect>
+<!-- side windows -->
+<rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="666" y="363"></rect>
+<rect fill="#d7eef6" height="128" rx="3" stroke="#6c8b9e" stroke-width="5" width="51" x="1057" y="363"></rect>
+</g>
+<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+ sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><svg height="680" preserveaspectratio="none" viewbox="600 0 600 680" width="600" x="600" y="0"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
+ bank building  <rect fill="#f5e9d7" height="390" rx="8" stroke="#596675" stroke-width="5" width="525" x="65" y="125"></rect><rect fill="#2365a8" height="82" rx="7" width="495" x="80" y="144"></rect> bank icon: geometric, optically centered and symmetric
+<g aria-label="ぎんこうのマーク" fill="white" transform="translate(135 146)">
+<!-- balanced classical bank symbol -->
+<path d="M37 0 L73 20 Q76 22 73 26 H1 Q-2 22 1 20 Z"></path>
+<rect height="5" rx="2" width="62" x="6" y="29"></rect>
+<rect height="27" rx="1.5" width="12" x="10" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="31" y="36"></rect>
+<rect height="27" rx="1.5" width="12" x="52" y="36"></rect>
+<rect height="5" rx="2" width="64" x="5" y="65"></rect>
+<rect height="5" rx="2" width="74" x="0" y="73"></rect>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="365" y="216">ぎんこう</text><rect fill="#a6d8ee" height="88" rx="5" stroke="#506c7e" stroke-width="7" width="430" x="110" y="254"></rect><path d="M250 254V342M397 254V342" stroke="#506c7e" stroke-width="6"></path><rect fill="#8fcce6" height="152" rx="3" stroke="#526878" stroke-width="8" width="334" x="158" y="363"></rect><path d="M325 363V515" stroke="#526878" stroke-width="7"></path><rect fill="#f8f5e8" height="24" rx="3" width="8" x="309" y="430"></rect><rect fill="#f8f5e8" height="24" rx="3" width="8" x="333" y="430"></rect><rect fill="#607a90" height="16" rx="4" width="379" x="135" y="354"></rect>
+ supermarket  <rect fill="#fff0d4" height="390" rx="7" stroke="#596675" stroke-width="5" width="525" x="633" y="125"></rect><rect fill="#228665" height="94" rx="8" width="490" x="650" y="144"></rect> スーパー：整ったショッピングカートのアイコン
+<g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" transform="translate(715 159)">
+<path d="M0 4H12L22 43H65" stroke-width="5"></path>
+<path d="M17 12H76L67 36H23Z" stroke-width="4"></path>
+<path d="M35 14L38 35 M55 14L53 35 M21 24H72" stroke-width="3"></path>
+<circle cx="30" cy="54" fill="white" r="5.5" stroke="none"></circle><circle cx="62" cy="54" fill="white" r="5.5" stroke="none"></circle>
+</g>
+<text fill="white" font-size="64" text-anchor="middle" x="942" y="222">スーパー</text><rect fill="#b9e3ed" height="178" stroke="#536b75" stroke-width="7" width="450" x="660" y="337"></rect><path d="M800 337V515M970 337V515" stroke="#536b75" stroke-width="7"></path><rect fill="#c8edf5" height="146" stroke="#536b75" stroke-width="6" width="130" x="822" y="369"></rect><path d="M887 369V515" stroke="#536b75" stroke-width="5"></path><rect fill="#536b75" height="23" rx="3" width="7" x="874" y="432"></rect><rect fill="#536b75" height="23" rx="3" width="7" x="893" y="432"></rect><rect fill="#d5a875" height="55" width="95" x="680" y="446"></rect><circle cx="699" cy="439" fill="#ed6658" r="15"></circle><circle cx="729" cy="438" fill="#ffad4b" r="15"></circle><circle cx="756" cy="440" fill="#83bd58" r="15"></circle><rect fill="#d5a875" height="53" width="94" x="992" y="447"></rect><circle cx="1010" cy="441" fill="#83bd58" r="14"></circle><circle cx="1039" cy="439" fill="#ed6658" r="14"></circle><circle cx="1067" cy="440" fill="#ffad4b" r="14"></circle>
+<g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g>
+ sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><g transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
+<!-- university student talking on smartphone: casual clothes, backpack -->
+<ellipse cx="434" cy="557" fill="#8e9da6" opacity=".35" rx="36" ry="8"></ellipse>
+<!-- trousers and sneakers -->
+<path d="M411 458L408 543Q419 550 430 544L436 487L440 544Q451 550 460 543L457 458Z" fill="#547ba3" stroke="#344b64" stroke-width="3"></path>
+<path d="M408 540H429L431 553Q414 559 400 552Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<path d="M440 540H461L467 552Q450 559 436 553Z" fill="#f8fafb" stroke="#65717b" stroke-width="2"></path>
+<!-- backpack behind shoulders -->
+<path d="M450 391Q478 391 479 418L476 463Q470 473 459 466Z" fill="#e5a34d" stroke="#93612d" stroke-width="3"></path>
+<!-- hoodie -->
+<path d="M410 390Q431 379 455 391L461 466Q433 473 406 466Z" fill="#79b6a2" stroke="#365f59" stroke-width="3"></path>
+<path d="M417 388Q431 408 447 388" fill="none" stroke="#e0f2e9" stroke-width="6"></path>
+<path d="M430 415V463" stroke="#4c8073" stroke-width="3"></path>
+<path d="M417 443Q431 448 448 443" fill="none" stroke="#4c8073" stroke-width="2"></path>
+<!-- neck and face -->
+<rect fill="#efb78f" height="24" rx="6" width="17" x="425" y="370"></rect>
+<ellipse cx="433" cy="347" fill="#efb78f" rx="23" ry="29" stroke="#865d4a" stroke-width="2"></ellipse>
+<!-- neutral short, softly layered haircut -->
+<path d="M409 351 Q403 334 411 322 Q420 310 437 313 Q453 314 457 329 L455 349 L450 341 L448 331 Q439 337 431 330 Q421 340 414 337 L414 353Z" fill="#51443e" stroke="#403631" stroke-width="2"></path>
+<path d="M417 324Q425 318 435 321M436 319Q445 323 450 330" fill="none" stroke="#75645b" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="425" cy="349" fill="#322b2b" r="2"></circle><circle cx="443" cy="349" fill="#322b2b" r="2"></circle>
+<path d="M429 360Q435 363 440 359" fill="none" stroke="#aa6c62" stroke-linecap="round" stroke-width="2"></path>
+<!-- right arm relaxed at side -->
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
+<path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
+<!-- back upper arm: angled down and outward from shoulder -->
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
+<path d="M410 403 Q395 411 391 431" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="18"></path>
+<!-- forearm: rises from elbow toward left ear, not across the face -->
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="20"></path>
+<path d="M391 431 Q395 403 408 371" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
+<!-- cuff at wrist -->
+<path d="M404 380 L410 366" stroke="#e0f2e9" stroke-linecap="round" stroke-width="9"></path>
+<!-- single hand with thumb and curled fingers holding the handset -->
+<path d="M406 370 Q402 365 404 356 L407 344 Q409 340 413 343 L417 348 L416 363 Q415 370 410 373 Z" fill="#efb78f" stroke="#865d4a" stroke-width="1.6"></path>
+<!-- phone sits on the outside of the palm, at the ear -->
+<rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
+<path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
+</g></svg></div></main><div aria-label="拡大表示" aria-modal="true" class="overlay" id="overlay" role="dialog"><button aria-label="閉じる" class="close" id="close">×</button><div class="large" id="large"></div></div><script>
+function startMode(mode){
+  document.getElementById('startScreen').style.display='none';
+  document.getElementById('modebar').style.display='flex';
+  document.getElementById('modeText').innerHTML=mode==='A'?'Aさん｜给朋友打电话，问问朋友现在在哪里。<br>知道朋友在哪里后，点击下面对应的图片，去接朋友。':'Bさん｜请朋友到这里来接你。<br>通过电话回答朋友的问题。';
+  const scene=document.getElementById('bScene');
+  scene.classList.remove('active');scene.replaceChildren();
+  document.body.classList.toggle('mode-b',mode==='B');
+  bPicked=null; bAutoReady=false;
+  document.body.classList.remove('b-selected');
+  clearTimeout(bTimer);
+  if(bAnimation){bAnimation.cancel();bAnimation=null;}
+  if(mode==='B') bTimer=setTimeout(()=>{if(document.body.classList.contains('mode-b')) {bAutoReady=true;document.querySelector('#sceneGrid .frame')?.click();}},1000);
+  window.scrollTo(0,0);
+}
+function goHome(){
+  clearTimeout(bTimer);
+  if(bAnimation){bAnimation.cancel();bAnimation=null;}
+  close();document.body.classList.remove('mode-b','b-selected');
+  const scene=document.getElementById('bScene');scene.classList.remove('active');scene.replaceChildren();
+  document.getElementById('startScreen').style.display='flex';
+  document.getElementById('modebar').style.display='none';window.scrollTo(0,0)
+}
+const overlay=document.getElementById('overlay'), large=document.getElementById('large');
+let bPicked=null;
+let bAutoReady=false;
+let bTimer=null;
+let bAnimation=null;
+document.querySelectorAll('#sceneGrid .frame').forEach(frame=>{frame.tabIndex=0;frame.setAttribute('role','button');frame.setAttribute('aria-label',(frame.querySelector('svg')?.getAttribute('aria-label')||'絵')+'を拡大');function show(){const isB=document.body.classList.contains('mode-b');if(isB&&(document.body.classList.contains('b-selected')||!bAutoReady||bAnimation))return;const frames=[...document.querySelectorAll('#sceneGrid .frame')];const picked=isB?(bPicked||(bPicked=frames[Math.floor(Math.random()*frames.length)])):frame;const selectedSvg=picked.querySelector('svg').cloneNode(true);if(isB){
+    const ns='http://www.w3.org/2000/svg';
+    const badge=document.createElementNS(ns,'g');
+    badge.setAttribute('aria-label','你');
+    badge.setAttribute('pointer-events','none');
+    badge.innerHTML='<circle cx="211" cy="626" r="46" fill="#2679dd" stroke="#ffffff" stroke-width="6"/><text x="211" y="642" font-size="47" text-anchor="middle" fill="#ffffff" font-weight="800">你</text>';
+    selectedSvg.appendChild(badge);
+    const scene=document.getElementById('bScene');
+    const from=picked.getBoundingClientRect();
+    const grid=document.getElementById('sceneGrid');
+    scene.replaceChildren(selectedSvg);scene.classList.add('active');
+    // Measure the final layout without painting it yet.
+    document.body.classList.add('b-selected');
+    const to=selectedSvg.getBoundingClientRect();
+    document.body.classList.remove('b-selected');
+    scene.classList.remove('active');
+    const flying=picked.cloneNode(true);
+    flying.replaceChildren(selectedSvg);
+    Object.assign(flying.style,{position:'fixed',left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px',margin:'0',zIndex:'90',pointerEvents:'none',transformOrigin:'top left'});
+    document.body.appendChild(flying);
+    picked.style.visibility='hidden';
+    bAnimation=flying.animate([{left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px'},{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'}],{duration:1800,easing:'cubic-bezier(.35,0,.2,1)',fill:'forwards'});
+    grid.animate([{opacity:1},{opacity:0}],{duration:1300,delay:200,fill:'forwards'});
+    bAnimation.onfinish=()=>{scene.replaceChildren(selectedSvg);scene.classList.add('active');document.body.classList.add('b-selected');flying.remove();picked.style.visibility='';grid.getAnimations().forEach(a=>a.cancel());bAnimation=null;};
+    bAnimation.oncancel=()=>{flying.remove();picked.style.visibility='';grid.getAnimations().forEach(a=>a.cancel());};
+    return;
+}large.replaceChildren(selectedSvg);overlay.classList.add('open');document.getElementById('close').focus()}frame.addEventListener('click',show);frame.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})});
+function close(){overlay.classList.remove('open');large.replaceChildren()}document.getElementById('close').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script></body></html>
