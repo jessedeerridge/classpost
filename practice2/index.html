@@ -82,10 +82,12 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 .friend-lowered-arm,.searching .friend-raised-arm{opacity:0}
 .searching .friend-lowered-arm{opacity:1}
 @media(prefers-reduced-motion:no-preference){
-  .arriving-friend{animation:friend-arrives 4.2s linear both}
-  .waiting-student.joining{animation:student-joins 4.2s linear both,student-step .571s ease-in-out 3.058s 2}
+  .arriving-friend{animation:friend-arrives 3s linear both}
+  .waiting-student.joining{animation:student-joins 3s linear both,student-step .40785s ease-in-out 2.1843s 2}
   .friend-leg{transform-origin:0 0;animation:friend-step .6s ease-in-out 7}
   .friend-leg-back{animation-delay:-.3s}
+  .arriving-friend:not(.searching) .friend-leg{animation-duration:calc(3s / 7)}
+  .arriving-friend:not(.searching) .friend-leg-back{animation-delay:calc(-3s / 14)}
   .arriving-friend.searching{animation:friend-searches 4.2s linear both}
   .searching .friend-facing{animation:friend-turns 4.2s steps(1,end) both}
   .searching .friend-raised-arm{animation:friend-lowers-hand 4.2s steps(1,end) both}
