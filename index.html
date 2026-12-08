@@ -1172,7 +1172,9 @@ function preserveFeedPosition(feed){
  background:var(--panel);
 }
 #weekendQuiz::backdrop{background:rgba(24,42,21,.65)}
+#weekendQuiz .quiz-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;background:var(--panel);padding:4px 0}
 #weekendQuiz h1{font-size:1rem;margin:0}
+#weekendQuizTimer{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 #weekendQuiz h1:focus{outline:none}
 #weekendQuizQuestions{display:grid;gap:8px;margin:8px 0 8px 32px}
 #weekendQuiz .quiz-question{position:relative;margin:0;padding:4px 8px 6px;border:1px solid var(--line);border-radius:10px;min-width:0}
@@ -1283,7 +1285,10 @@ function preserveFeedPosition(feed){
 </head>
 <body>
 <dialog id="weekendQuiz" aria-labelledby="weekendQuizTitle">
- <h1 id="weekendQuizTitle" lang="zh" tabindex="-1" autofocus>词语排序题</h1>
+ <header class="quiz-header">
+  <h1 id="weekendQuizTitle" lang="zh" tabindex="-1" autofocus>词语排序题</h1>
+  <span id="weekendQuizTimer" role="timer" lang="zh-CN">剩余时间 2:00</span>
+ </header>
  <div id="weekendQuizQuestions"></div>
 </dialog>
 <template id="weekendQuizQuestion">
@@ -1294,7 +1299,7 @@ function preserveFeedPosition(feed){
  </section>
 </template>
 <script>
-(() => {
+const startWeekendQuiz = (() => {
  const questions = [
   { words: ["しゅうまつ", "どこか", "へ", "いきましたか"] },
   { words: ["はい", "万達", "へ", "えいがを", "み", "に", "いきました"], masuAfter: ["み"] },
@@ -1310,7 +1315,33 @@ function preserveFeedPosition(feed){
  const dialog = document.getElementById("weekendQuiz");
  const questionList = document.getElementById("weekendQuizQuestions");
  const template = document.getElementById("weekendQuizQuestion");
- let complete = false;
+ const timer = document.getElementById("weekendQuizTimer");
+ const timeLimit = 2 * 60 * 1000;
+ let deadline = 0;
+ let countdownId;
+ let finished = false;
+
+ function updateCountdown() {
+  const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  timer.textContent = `剩余时间 ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  if (seconds === 0) finishQuiz(false);
+ }
+
+ function finishQuiz(passed) {
+  if (finished) return;
+  finished = true;
+  clearInterval(countdownId);
+  const closeQuiz = () => {
+   dialog.close();
+   openWeekendActivity();
+  };
+  if (passed) {
+   localStorage.setItem(WEEKEND_QUIZ_PASS_PREFIX + userName, String(Date.now()));
+   setTimeout(closeQuiz, 600);
+  } else {
+   closeQuiz();
+  }
+ }
 
  const exercises = questions.map(({ words, masuAfter = [] }, index) => {
   const question = template.content.firstElementChild.cloneNode(true);
@@ -1353,13 +1384,18 @@ function preserveFeedPosition(feed){
     button.classList.toggle("quiz-single-character", [...word].length === 1);
     button.classList.toggle("quiz-yes-no", word === "はい" || word === "いいえ");
     button.addEventListener("click", () => {
-     if (complete || resetting) return;
+     if (finished || resetting) return;
+     if (Date.now() >= deadline) {
+      finishQuiz(false);
+      return;
+     }
      if (row === choices && word !== words[selected.length]) {
       resetting = true;
       selected.push(word);
       status.textContent = "×";
       render(word);
       setTimeout(() => {
+       if (finished) return;
        selected.length = 0;
        shuffled = shuffleWords(shuffled);
        resetting = false;
@@ -1413,15 +1449,18 @@ function preserveFeedPosition(feed){
 
  function advanceWhenComplete() {
   if (!exercises.every(isComplete => isComplete())) return;
-  complete = true;
-  localStorage.setItem(WEEKEND_QUIZ_PASS_PREFIX + userName, String(Date.now()));
-  setTimeout(() => {
-   dialog.close();
-   openWeekendActivity();
-  }, 600);
+  finishQuiz(true);
  }
 
  dialog.addEventListener("cancel", event => event.preventDefault());
+
+ return () => {
+  if (finished || dialog.open) return;
+  deadline = Date.now() + timeLimit;
+  dialog.showModal();
+  updateCountdown();
+  countdownId = setInterval(updateCountdown, 200);
+ };
 })();
 </script>
 <div id="nameModal" class="name-modal">
@@ -1555,7 +1594,7 @@ function saveName(){
    openWeekendActivity();
    return;
  }
- document.getElementById("weekendQuiz").showModal();
+ startWeekendQuiz();
 }
 function syncOutingButtonSizes(){
  const place=document.querySelector("#places .choice");
