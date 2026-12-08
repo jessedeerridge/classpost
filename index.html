@@ -1307,9 +1307,10 @@ const startWeekendQuiz = (() => {
   { words: ["はい", "万達", "へ", "服を", "かい", "に", "いきました"], masuAfter: ["かい"] },
   { words: ["いいえ", "どこへ", "も", "いきません", "でした"] },
   { words: ["にちようび", "万達", "へ", "ごはんを", "たべ", "に", "いき", "ませんか"], masuAfter: ["たべ", "いき"] },
-  { words: ["すみません", "にちようび", "は", "ちょっと...", "ようじ", "が", "あります"] }
+  { words: ["すみません", "にちようび", "は", "ちょっと...", "ようじ", "が", "あります"] },
+  { words: ["こんど", "わたしの", "うち", "で", "パーティーを", "し", "ませんか"], masuAfter: ["し"] }
  ];
- const translations = { "ようじ": "有事" };
+ const translations = { "ようじ": { text: "有事", lang: "zh-CN" }, "パーティーを": { text: "party", lang: "en" } };
  const dialog = document.getElementById("weekendQuiz");
  const questionList = document.getElementById("weekendQuizQuestions");
  const template = document.getElementById("weekendQuizQuestion");
@@ -1376,8 +1377,8 @@ const startWeekendQuiz = (() => {
     button.textContent = word;
     if (row === choices && translations[word]) {
      const translation = document.createElement("span");
-     translation.lang = "zh-CN";
-     translation.textContent = `（${translations[word]}）`;
+     translation.lang = translations[word].lang;
+     translation.textContent = `（${translations[word].text}）`;
      button.append(translation);
     }
     button.classList.toggle("quiz-single-character", [...word].length === 1);
