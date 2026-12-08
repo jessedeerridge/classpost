@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>词语排序题</title>
+<title>热身练习</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--panel:#fff;--ink:#292929;--line:#9fbe91;--btn:#edf7e8;--dark:#3f7e2e}
@@ -27,22 +27,27 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
 #reviewResult{margin:8px 0 0;font-weight:700;color:var(--dark);text-align:center}
 #reviewResult:empty{display:none}
 #weekendQuiz{
- width:min(92vw,740px);
+ width:min(98vw,740px);
+ max-height:90dvh;
  margin:16px auto;
- padding:clamp(12px,3vw,28px);
+ overflow:auto;
+ padding:clamp(6px,2vw,16px);
  border:2px solid var(--line);
  border-radius:22px;
  color:var(--ink);
  background:var(--panel);
 }
+#weekendQuiz .quiz-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;background:var(--panel);padding:4px 0}
 #weekendQuiz h1{font-size:1rem;margin:0}
+#weekendQuizTimer{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 #weekendQuiz h1:focus{outline:none}
-#weekendQuizQuestions{display:grid;gap:8px;margin:8px 0 8px 32px}
-#weekendQuiz .quiz-question{position:relative;margin:0;padding:4px 8px 6px;border:1px solid var(--line);border-radius:10px;min-width:0}
+#weekendQuizQuestions{display:grid;gap:8px;margin:8px 0}
+#weekendQuizQuestions[hidden]{display:none}
+#weekendQuiz .quiz-question{position:relative;margin:0;padding:4px 6px 6px 32px;min-width:0}
 #weekendQuiz .quiz-number{
  position:absolute;
  top:50%;
- right:calc(100% + 8px);
+ left:4px;
  transform:translateY(-50%);
  display:inline-grid;
  place-items:center;
@@ -79,7 +84,6 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
  transform:rotate(45deg);
 }
 #weekendQuiz .quiz-status[data-mark="×"]::after{transform:rotate(-45deg)}
-#weekendQuiz .quiz-marked-piece{display:inline-flex;align-items:center;gap:4px}
 #weekendQuiz .quiz-row{
  display:flex;
  flex-wrap:wrap;
@@ -87,7 +91,13 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
  gap:8px;
  min-height:36px;
 }
-#weekendQuiz .quiz-answer{border-bottom:1px solid var(--line);margin-bottom:4px}
+#weekendQuiz .quiz-answer{flex-wrap:nowrap;gap:5px;margin-bottom:4px}
+#weekendQuiz .quiz-answer-text:empty{display:none}
+#weekendQuiz .quiz-answer-text{flex:0 1 auto;width:max-content;min-width:0;min-height:32px;overflow-x:auto;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--btn);font-size:.95rem;line-height:1.35;white-space:nowrap}
+#weekendQuiz .quiz-hint{flex:none;max-width:55%;color:#267044;font-size:.875rem;font-weight:700;line-height:1.25}
+#weekendQuiz .quiz-hint:empty{display:none}
+#weekendQuiz .quiz-status:empty{display:none}
+#weekendQuiz .quiz-status{flex:none}
 #weekendQuiz button{
  --piece-padding:8px;
  min-height:36px;
@@ -133,12 +143,13 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
  border-inline-start:1px dotted #bdc5b9;
  pointer-events:none;
 }
-#weekendQuiz .quiz-unavailable:disabled{background:#f0f0f0;color:#666;opacity:1}
+#weekendQuiz .quiz-suffix{background:#f0f0f0;color:#666}
 #weekendQuiz button:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
 @media(max-width:400px){
- #weekendQuiz{max-width:none;padding:8px}
+ #weekendQuiz{max-width:none;max-height:96dvh;padding:5px}
  #weekendQuizQuestions{gap:5px}
- #weekendQuiz .quiz-question{padding:3px 4px}
+ #weekendQuiz .quiz-question{padding:3px 4px 3px 30px}
+ #weekendQuiz .quiz-answer-text{font-size:.8125rem}
  #weekendQuiz .quiz-row{gap:6px;min-height:32px}
  #weekendQuiz .quiz-row button{--piece-padding:4px;min-height:32px;font-size:.8125rem;white-space:nowrap}
 }
@@ -152,19 +163,22 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
  </form>
 </dialog>
 <main id="weekendQuiz" aria-labelledby="weekendQuizTitle">
- <h1 id="weekendQuizTitle" lang="zh" tabindex="-1">词语排序题</h1>
+ <header class="quiz-header">
+  <h1 id="weekendQuizTitle" lang="zh" tabindex="-1">热身练习</h1>
+  <span id="weekendQuizTimer" role="timer" lang="zh-CN" aria-label="倒计时">2:00</span>
+ </header>
  <div id="weekendQuizQuestions"></div>
  <p id="reviewResult" role="status" lang="zh-CN"></p>
 </main>
 <template id="weekendQuizQuestion">
  <section class="quiz-question">
   <span class="quiz-number"></span>
-  <div class="quiz-row quiz-answer" role="group" aria-label="選んだ ことば"><span class="quiz-status" role="status"></span></div>
+  <div class="quiz-row quiz-answer" role="group" aria-label="選んだ ことば"><span class="quiz-answer-text" tabindex="-1"></span><span class="quiz-hint" lang="zh-CN" role="status"></span><span class="quiz-status" role="status"></span></div>
   <div class="quiz-row quiz-choices" role="group" aria-label="ことばの 選択肢"></div>
  </section>
 </template>
 <script>
-(() => {
+const startWeekendQuiz = (() => {
  const questions = [
   { words: ["しゅうまつ", "どこか", "へ", "いきましたか"] },
   { words: ["はい", "万達", "へ", "えいがを", "み", "に", "いきました"], masuAfter: ["み"] },
@@ -174,20 +188,46 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
   { words: ["にちようび", "万達", "へ", "ごはんを", "たべ", "に", "いき", "ませんか"], masuAfter: ["たべ", "いき"] },
   { words: ["すみません", "にちようび", "は", "ちょっと...", "ようじ", "が", "あります"] }
  ];
- const translations = { "バドミントンを": "羽毛球", "ようじ": "有事" };
+ const translations = { "ようじ": { text: "有事", lang: "zh-CN" }, "バドミントンを": { text: "羽毛球", lang: "zh-CN" } };
+ const hints = {
+  "しゅうまつ": "什么时候？", "にちようび": "什么时候？", "どようび": "什么时候？",
+  "どこか": "哪里？", "どこへ": "哪里？", "万達": "哪里？", "そと": "哪里？",
+  "はい": "先回答是或不是。", "いいえ": "先回答是或不是。"
+ };
  const questionList = document.getElementById("weekendQuizQuestions");
  const template = document.getElementById("weekendQuizQuestion");
- let complete = false;
+ const timer = document.getElementById("weekendQuizTimer");
+ const timeLimit = 2 * 60 * 1000;
+ let deadline = 0;
+ let countdownId;
+ let finished = false;
+
+ function updateCountdown() {
+  const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  timer.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  if (seconds === 0) finishQuiz(false);
+ }
+
+ function finishQuiz(passed) {
+  if (finished) return;
+  finished = true;
+  clearInterval(countdownId);
+  timer.hidden = true;
+  questionList.hidden = true;
+  document.getElementById("reviewResult").textContent = passed ? "全部答对了！" : "时间到！";
+ }
 
  const exercises = questions.map(({ words, masuAfter = [] }, index) => {
   const question = template.content.firstElementChild.cloneNode(true);
   question.querySelector(".quiz-number").textContent = index + 1;
-  const answer = question.querySelector(".quiz-answer");
+  const answer = question.querySelector(".quiz-answer-text");
   const choices = question.querySelector(".quiz-choices");
   const status = question.querySelector(".quiz-status");
+  const hint = question.querySelector(".quiz-hint");
   const selected = [];
   let shuffled = shuffleWords();
-  let resetting = false;
+  let showingMistake = false;
+  let consecutiveMistakes = 0;
 
   function shuffleWords(previousOrder = words) {
    const order = [...words];
@@ -203,87 +243,101 @@ body{margin:0;background:#dcebd4;color:var(--ink);font-family:"Hiragino Maru Got
   }
 
   function render(focusWord) {
-   answer.replaceChildren();
+   answer.textContent = selected.join(" ");
+   answer.scrollLeft = answer.scrollWidth;
+   status.dataset.mark = status.textContent;
    choices.replaceChildren();
    let focusedButton;
 
-   function addWord(row, word, showMark = false) {
+   function addWord(word) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = word;
-    if (row === choices && translations[word]) {
+    if (translations[word]) {
      const translation = document.createElement("span");
-     translation.lang = "zh-CN";
-     translation.textContent = `（${translations[word]}）`;
+     translation.lang = translations[word].lang;
+     translation.textContent = `（${translations[word].text}）`;
      button.append(translation);
     }
     button.classList.toggle("quiz-single-character", [...word].length === 1);
     button.classList.toggle("quiz-yes-no", word === "はい" || word === "いいえ");
     button.addEventListener("click", () => {
-     if (complete || resetting) return;
-     if (row === choices && word !== words[selected.length]) {
-      resetting = true;
+     if (finished || showingMistake) return;
+     if (Date.now() >= deadline) {
+      finishQuiz(false);
+      return;
+     }
+     if (word !== words[selected.length]) {
+      showingMistake = true;
+      consecutiveMistakes++;
+      hint.textContent = hints[words[selected.length]] || "";
       selected.push(word);
       status.textContent = "×";
       render(word);
       setTimeout(() => {
-       selected.length = 0;
-       shuffled = shuffleWords(shuffled);
-       resetting = false;
+       if (finished) return;
+       if (consecutiveMistakes === 3) {
+        selected.length = 0;
+        shuffled = shuffleWords(shuffled);
+        consecutiveMistakes = 0;
+        hint.textContent = hints[words[0]] || "";
+       } else {
+        selected.pop();
+       }
+       showingMistake = false;
        status.textContent = "";
        render(question.contains(document.activeElement) ? word : undefined);
       }, 1000);
       return;
      }
-     if (row === answer) selected.splice(selected.indexOf(word));
-     else selected.push(word);
+     selected.push(word);
+     consecutiveMistakes = 0;
+     hint.textContent = "";
      status.textContent = selected.length === words.length ? "○" : "";
      render(word);
      advanceWhenComplete();
     });
-    if (showMark) {
-     const markedPiece = document.createElement("span");
-     markedPiece.className = "quiz-marked-piece";
-     status.dataset.mark = status.textContent;
-     markedPiece.append(button, status);
-     row.append(markedPiece);
-    } else {
-     row.append(button);
-    }
+    choices.append(button);
     if (word === focusWord) focusedButton = button;
     return button;
    }
 
-   selected.forEach((word, i) => addWord(answer, word, i === selected.length - 1 && status.textContent !== ""));
    const available = shuffled.filter(word => !selected.includes(word));
    for (const word of available) {
-    const button = addWord(choices, word);
+    const button = addWord(word);
     if (!masuAfter.includes(word)) continue;
     const pair = document.createElement("span");
     pair.className = "quiz-joined-pair";
     button.style.setProperty("--characters", String([...word].length));
     const suffix = document.createElement("button");
     suffix.type = "button";
-    suffix.className = "quiz-unavailable";
+    suffix.className = "quiz-suffix";
     suffix.textContent = "ます";
-    suffix.disabled = true;
+    suffix.setAttribute("aria-label", `ます（${word}を選ぶ）`);
+    suffix.tabIndex = -1;
+    suffix.addEventListener("click", () => button.click());
     button.before(pair);
     pair.append(button, suffix);
    }
-   focusedButton?.focus();
+   if (focusWord) (focusedButton || choices.querySelector("button") || answer).focus({preventScroll:true});
   }
 
   render();
   questionList.append(question);
-  return () => !resetting && selected.length === words.length;
+  return () => !showingMistake && selected.length === words.length;
  });
 
  function advanceWhenComplete() {
   if (!exercises.every(isComplete => isComplete())) return;
-  complete = true;
-  document.getElementById("reviewResult").textContent = "全部答对了！";
+  finishQuiz(true);
  }
 
+ return () => {
+  if (deadline) return;
+  deadline = Date.now() + timeLimit;
+  updateCountdown();
+  countdownId = setInterval(updateCountdown, 200);
+ };
 })();
 </script>
 <script>
@@ -304,6 +358,7 @@ nameDialog.querySelector("form").addEventListener("submit", event => {
  }
  localStorage.setItem(nameKey, name);
  nameDialog.close();
+ startWeekendQuiz();
  document.getElementById("weekendQuizTitle").focus();
 });
 </script>
