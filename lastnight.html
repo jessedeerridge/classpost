@@ -2350,7 +2350,7 @@ function renderPosts(){
  const feed=document.getElementById("feed");
  const restorePosition=preserveFeedPosition(feed);
  feed.innerHTML="";
- posts.filter(p=>p.mode==="lunch" || p.mode==="night").reverse().forEach(p=>{
+ posts.slice().reverse().forEach(p=>{
    const d=document.createElement("div");
    const isOwnPost=!!userName && (p.author||"").trim()===userName.trim();
    d.className="post "+(isOwnPost?"own-post":"other-post");
@@ -2383,7 +2383,7 @@ function renderPosts(){
        return verbCard+"<span>。</span>";
      };
      const name=`<span class="posted-name">${p.author?`（${p.author}）`:""}</span>`;
-     const modePrefix=`<span class="posted-mode-prefix">${p.mode==="lunch"?"おひる、":"きのう、よる、"}</span>`;
+     const modePrefix=`<span class="posted-mode-prefix">${p.mode==="lunch"?"おひる、":p.mode==="night"?"きのう、よる、":"しゅうまつ、"}</span>`;
 
      if(p.place==="やまに のぼりました"){
        const row1=`<div class="posted-row">${name}${modePrefix}${card("やま","山")}<span>に のぼりました。</span></div>`;
