@@ -1214,7 +1214,8 @@ function preserveFeedPosition(feed){
  min-height:36px;
 }
 #weekendQuiz .quiz-answer{flex-wrap:nowrap;gap:5px;margin-bottom:4px}
-#weekendQuiz .quiz-answer-text{flex:1;min-width:0;min-height:32px;overflow-x:auto;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--btn);font-size:.95rem;line-height:1.35;white-space:nowrap}
+#weekendQuiz .quiz-answer-text:empty{display:none}
+#weekendQuiz .quiz-answer-text{flex:0 1 auto;width:max-content;min-width:0;min-height:32px;overflow-x:auto;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--btn);font-size:.95rem;line-height:1.35;white-space:nowrap}
 #weekendQuiz .quiz-status:empty{display:none}
 #weekendQuiz .quiz-status{flex:none}
 #weekendQuiz button{
