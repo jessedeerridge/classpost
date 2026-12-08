@@ -528,7 +528,7 @@ introSaved={text:title.innerHTML,nodes:[...unknown,...floors].map(el=>[el,el.sty
 unknown.forEach(el=>el.style.opacity='0.12');floors.forEach(el=>el.style.opacity='0');
 const popup=document.createElement('div');
 popup.id='bIntroPopup';
-popup.style.cssText='position:fixed;bottom:calc(64px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:9999;width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;background:#fff;border:2px solid #f2b7c7;border-radius:18px;padding:16px 24px;text-align:center;box-shadow:0 6px 24px #0003;color:#34445a;font-size:16px;line-height:1.6';
+popup.style.cssText='position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:9999;width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;background:#fff;border:2px solid #f2b7c7;border-radius:18px;padding:16px 24px;text-align:center;box-shadow:0 6px 24px #0003;color:#34445a;font-size:16px;line-height:1.6';
 popup.innerHTML='<div style="font-weight:700;font-family:Microsoft YaHei, Noto Sans SC, sans-serif;">对方只能看到箭头标出的四栋建筑物。<br>请以这些建筑物为参照，回答对方关于其他建筑物位置的提问。</div><button type="button" style="margin-top:10px;background:#e8799a;color:white;border:0;border-radius:12px;padding:7px 32px;font-size:16px;font-weight:bold;cursor:pointer">OK</button>';
 popup.querySelector('button').addEventListener('click',clearBIntro);
 document.body.appendChild(popup);
