@@ -1163,9 +1163,9 @@ function preserveFeedPosition(feed){
 .taste-result{min-height:1.5em;font-weight:600;color:#000}
 .taste-status{width:24px;font-size:24px;line-height:1;font-weight:700;color:#dc2626}
 #weekendQuiz{
- width:min(92vw,740px);
+ width:min(98vw,740px);
  max-height:90dvh;
- padding:clamp(12px,3vw,28px);
+ padding:clamp(6px,2vw,16px);
  border:2px solid var(--line);
  border-radius:22px;
  color:var(--ink);
@@ -1176,12 +1176,12 @@ function preserveFeedPosition(feed){
 #weekendQuiz h1{font-size:1rem;margin:0}
 #weekendQuizTimer{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 #weekendQuiz h1:focus{outline:none}
-#weekendQuizQuestions{display:grid;gap:8px;margin:8px 0 8px 32px}
-#weekendQuiz .quiz-question{position:relative;margin:0;padding:4px 8px 6px;border:1px solid var(--line);border-radius:10px;min-width:0}
+#weekendQuizQuestions{display:grid;gap:8px;margin:8px 0}
+#weekendQuiz .quiz-question{position:relative;margin:0;padding:4px 6px 6px 32px;border:1px solid var(--line);border-radius:10px;min-width:0}
 #weekendQuiz .quiz-number{
  position:absolute;
  top:50%;
- right:calc(100% + 8px);
+ left:4px;
  transform:translateY(-50%);
  display:inline-grid;
  place-items:center;
@@ -1218,7 +1218,6 @@ function preserveFeedPosition(feed){
  transform:rotate(45deg);
 }
 #weekendQuiz .quiz-status[data-mark="×"]::after{transform:rotate(-45deg)}
-#weekendQuiz .quiz-marked-piece{display:inline-flex;align-items:center;gap:4px}
 #weekendQuiz .quiz-row{
  display:flex;
  flex-wrap:wrap;
@@ -1226,7 +1225,10 @@ function preserveFeedPosition(feed){
  gap:8px;
  min-height:36px;
 }
-#weekendQuiz .quiz-answer{border-bottom:1px solid var(--line);margin-bottom:4px}
+#weekendQuiz .quiz-answer{flex-wrap:nowrap;gap:5px;margin-bottom:4px}
+#weekendQuiz .quiz-answer-text{flex:1;min-width:0;min-height:32px;overflow-x:auto;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.95rem;line-height:1.35;white-space:nowrap}
+#weekendQuiz .quiz-status:empty{display:none}
+#weekendQuiz .quiz-status{flex:none}
 #weekendQuiz button{
  --piece-padding:8px;
  min-height:36px;
@@ -1242,7 +1244,6 @@ function preserveFeedPosition(feed){
 #weekendQuiz .quiz-single-character{min-width:calc(1.5em + 3 * var(--piece-padding) + 3px)}
 #weekendQuiz .quiz-yes-no{background:#e9f5fa}
 #weekendQuiz button:disabled{opacity:.5;cursor:default}
-#weekendQuiz .quiz-answer button[aria-disabled="true"]{cursor:default}
 #weekendQuiz .quiz-joined-pair{--divider-padding:2px;display:inline-flex;gap:0}
 #weekendQuiz .quiz-joined-pair button{
  min-width:0;
@@ -1276,9 +1277,10 @@ function preserveFeedPosition(feed){
 #weekendQuiz .quiz-suffix{background:#f0f0f0;color:#666}
 #weekendQuiz button:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
 @media(max-width:400px){
- #weekendQuiz{max-width:none;max-height:96dvh;padding:8px}
+ #weekendQuiz{max-width:none;max-height:96dvh;padding:5px}
  #weekendQuizQuestions{gap:5px}
- #weekendQuiz .quiz-question{padding:3px 4px}
+ #weekendQuiz .quiz-question{padding:3px 4px 3px 30px}
+ #weekendQuiz .quiz-answer-text{font-size:.8125rem}
  #weekendQuiz .quiz-row{gap:6px;min-height:32px}
  #weekendQuiz .quiz-row button{--piece-padding:4px;min-height:32px;font-size:.8125rem;white-space:nowrap}
 }
@@ -1295,7 +1297,7 @@ function preserveFeedPosition(feed){
 <template id="weekendQuizQuestion">
  <section class="quiz-question">
   <span class="quiz-number"></span>
-  <div class="quiz-row quiz-answer" role="group" aria-label="選んだ ことば"><span class="quiz-status" role="status"></span></div>
+  <div class="quiz-row quiz-answer" role="group" aria-label="選んだ ことば"><span class="quiz-answer-text" tabindex="-1"></span><span class="quiz-status" role="status"></span></div>
   <div class="quiz-row quiz-choices" role="group" aria-label="ことばの 選択肢"></div>
  </section>
 </template>
@@ -1345,7 +1347,7 @@ const startWeekendQuiz = (() => {
  const exercises = questions.map(({ words, masuAfter = [] }, index) => {
   const question = template.content.firstElementChild.cloneNode(true);
   question.querySelector(".quiz-number").textContent = index + 1;
-  const answer = question.querySelector(".quiz-answer");
+  const answer = question.querySelector(".quiz-answer-text");
   const choices = question.querySelector(".quiz-choices");
   const status = question.querySelector(".quiz-status");
   const selected = [];
@@ -1367,15 +1369,17 @@ const startWeekendQuiz = (() => {
   }
 
   function render(focusWord) {
-   answer.replaceChildren();
+   answer.textContent = selected.join(" ");
+   answer.scrollLeft = answer.scrollWidth;
+   status.dataset.mark = status.textContent;
    choices.replaceChildren();
    let focusedButton;
 
-   function addWord(row, word, showMark = false) {
+   function addWord(word) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = word;
-    if (row === choices && translations[word]) {
+    if (translations[word]) {
      const translation = document.createElement("span");
      translation.lang = translations[word].lang;
      translation.textContent = `（${translations[word].text}）`;
@@ -1383,12 +1387,8 @@ const startWeekendQuiz = (() => {
     }
     button.classList.toggle("quiz-single-character", [...word].length === 1);
     button.classList.toggle("quiz-yes-no", word === "はい" || word === "いいえ");
-    if (row === answer) {
-     button.setAttribute("aria-disabled", "true");
-     button.tabIndex = -1;
-    }
     button.addEventListener("click", () => {
-     if (row === answer || finished || showingMistake) return;
+     if (finished || showingMistake) return;
      if (Date.now() >= deadline) {
       finishQuiz(false);
       return;
@@ -1420,23 +1420,14 @@ const startWeekendQuiz = (() => {
      render(word);
      advanceWhenComplete();
     });
-    if (showMark) {
-     const markedPiece = document.createElement("span");
-     markedPiece.className = "quiz-marked-piece";
-     status.dataset.mark = status.textContent;
-     markedPiece.append(button, status);
-     row.append(markedPiece);
-    } else {
-     row.append(button);
-    }
+    choices.append(button);
     if (word === focusWord) focusedButton = button;
     return button;
    }
 
-   selected.forEach((word, i) => addWord(answer, word, i === selected.length - 1 && status.textContent !== ""));
    const available = shuffled.filter(word => !selected.includes(word));
    for (const word of available) {
-    const button = addWord(choices, word);
+    const button = addWord(word);
     if (!masuAfter.includes(word)) continue;
     const pair = document.createElement("span");
     pair.className = "quiz-joined-pair";
@@ -1451,7 +1442,7 @@ const startWeekendQuiz = (() => {
     button.before(pair);
     pair.append(button, suffix);
    }
-   focusedButton?.focus();
+   if (focusWord) (focusedButton || choices.querySelector("button") || answer).focus({preventScroll:true});
   }
 
   render();
