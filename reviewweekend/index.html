@@ -287,7 +287,7 @@ const startWeekendQuiz = (() => {
        showingMistake = false;
        status.textContent = "";
        render(question.contains(document.activeElement) ? word : undefined);
-      }, 1000);
+      }, 350);
       return;
      }
      selected.push(word);
