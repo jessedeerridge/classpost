@@ -1394,7 +1394,6 @@ const startWeekendQuiz = (() => {
       showingMistake = true;
       consecutiveMistakes++;
       hint.textContent = hints[words[selected.length]] || "";
-      selected.push(word);
       status.textContent = "×";
       render(word);
       setTimeout(() => {
@@ -1404,8 +1403,6 @@ const startWeekendQuiz = (() => {
         shuffled = shuffleWords(shuffled);
         consecutiveMistakes = 0;
         hint.textContent = hints[words[0]] || "";
-       } else {
-        selected.pop();
        }
        showingMistake = false;
        status.textContent = "";
