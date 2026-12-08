@@ -72,16 +72,15 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 #overlay{flex-direction:column;gap:12px;overflow-y:auto}
 #overlay .large{width:min(100%,1400px,calc((100dvh - 156px) * 1.76));flex:none}
 .match-question{margin:0;color:white;font-size:clamp(16px,2.5vw,18px);font-weight:700;text-align:center}
-.match-question p{margin:0 0 8px}
 .match-question button{min-width:88px;min-height:44px;margin:0 4px;padding:6px 14px;border:0;border-radius:12px;background:white;color:#244b68;font:inherit;cursor:pointer}
 .match-question button:first-of-type{background:#287047;color:white}
-.arriving-friend{transform:translate(542px,428px)}
+.arriving-friend{transform:translate(466px,428px)}
 @media(prefers-reduced-motion:no-preference){
   .arriving-friend{animation:friend-arrives 2.4s linear both}
   .friend-leg{transform-origin:0 0;animation:friend-step .6s ease-in-out 4}
   .friend-leg-back{animation-delay:-.3s}
 }
-@keyframes friend-arrives{from{transform:translate(1220px,428px)}to{transform:translate(542px,428px)}}
+@keyframes friend-arrives{from{transform:translate(1220px,428px)}to{transform:translate(466px,428px)}}
 @keyframes friend-step{0%,100%{transform:rotate(-17deg)}50%{transform:rotate(17deg)}}
 
 </style></head><body><section class="start-screen" id="startScreen"><div class="start-card"><p>请选择 Aさん 或 Bさん，开始练习二。</p><div class="choices"><button class="choice" onclick="startMode('A')"><b>Aさん</b><span class="role-desc">给朋友打电话，<br>问问朋友现在在哪里。</span></button><button class="choice b" onclick="startMode('B')"><b>Bさん</b><span class="role-desc">你迷路了。<br>请在电话里告诉朋友你现在在哪儿。</span><span class="b-warning" lang="zh-CN">不要让Aさん看到你的画面！</span></button></div></div></section><div class="modebar" id="modebar"><button aria-label="返回" onclick="goHome()" title="戻る"><svg aria-hidden="true" class="cute-back-icon" height="32" viewbox="0 0 48 48" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M22 13 L11 24 L22 35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><path d="M12 24 H38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path></svg></button><span id="modeText"></span></div><section aria-label="ランダムな場所" class="b-scene" id="bScene"></section><main class="grid" id="sceneGrid"><div class="frame"><svg aria-label="ぎんこうとスーパー" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
@@ -1279,18 +1278,17 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
 </g>
-</g></svg></div></main><div aria-label="拡大表示" aria-modal="true" class="overlay" id="overlay" role="dialog" lang="ja">
-  <button aria-label="閉じる" class="close" id="close">×</button>
+</g></svg></div></main><div aria-label="图片确认" aria-modal="true" class="overlay" id="overlay" role="dialog" lang="zh-CN">
+  <button aria-label="关闭" class="close" id="close" hidden>×</button>
   <div class="large" id="large"></div>
   <div class="match-question" id="matchQuestion" hidden>
-    <p>絵が一致してる？</p>
-    <button id="matchYes" type="button">はい</button>
-    <button id="matchNo" type="button">いいえ</button>
+    <button id="matchYes" type="button">一致</button>
+    <button id="matchNo" type="button">不一致</button>
   </div>
 </div>
 <template id="arrivingFriend">
   <svg xmlns="http://www.w3.org/2000/svg">
-    <g class="arriving-friend" role="img" aria-label="手を上げて近づく友だち">
+    <g class="arriving-friend" role="img" aria-label="举手走过来的朋友">
       <ellipse cx="57" cy="190" rx="44" ry="6" fill="#304352" opacity=".2"/>
       <g transform="translate(46 116)"><g class="friend-leg friend-leg-back">
         <path d="M0 0L4 40 0 66" fill="none" stroke="#41536e" stroke-width="15" stroke-linecap="round"/>
@@ -1383,6 +1381,7 @@ document.querySelectorAll('#sceneGrid .frame').forEach(frame=>{frame.tabIndex=0;
 }
     selectedFrame=frame;
     large.replaceChildren(selectedSvg);
+    closeButton.hidden=true;
     matchQuestion.hidden=false;
     overlay.classList.add('open');
     matchYes.focus();
@@ -1391,6 +1390,7 @@ matchYes.addEventListener('click',()=>{
   const friend=document.getElementById('arrivingFriend').content.querySelector('g').cloneNode(true);
   large.querySelector('svg').appendChild(friend);
   matchQuestion.hidden=true;
+  closeButton.hidden=false;
   closeButton.focus();
 });
 document.getElementById('matchNo').addEventListener('click',close);
