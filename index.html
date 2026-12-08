@@ -1286,8 +1286,8 @@ function preserveFeedPosition(feed){
 <body>
 <dialog id="weekendQuiz" aria-labelledby="weekendQuizTitle">
  <header class="quiz-header">
-  <h1 id="weekendQuizTitle" lang="zh" tabindex="-1" autofocus>词语排序题</h1>
-  <span id="weekendQuizTimer" role="timer" lang="zh-CN">剩余时间 2:00</span>
+  <h1 id="weekendQuizTitle" lang="zh" tabindex="-1" autofocus>热身练习</h1>
+  <span id="weekendQuizTimer" role="timer" lang="zh-CN" aria-label="倒计时">2:00</span>
  </header>
  <div id="weekendQuizQuestions"></div>
 </dialog>
@@ -1310,8 +1310,6 @@ const startWeekendQuiz = (() => {
   { words: ["すみません", "にちようび", "は", "ちょっと...", "ようじ", "が", "あります"] }
  ];
  const translations = { "バドミントンを": "羽毛球", "ようじ": "有事" };
- const title = document.getElementById("weekendQuizTitle");
- title.textContent = `${title.textContent}（共 ${questions.length} 题）`;
  const dialog = document.getElementById("weekendQuiz");
  const questionList = document.getElementById("weekendQuizQuestions");
  const template = document.getElementById("weekendQuizQuestion");
@@ -1323,7 +1321,7 @@ const startWeekendQuiz = (() => {
 
  function updateCountdown() {
   const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-  timer.textContent = `剩余时间 ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  timer.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
   if (seconds === 0) finishQuiz(false);
  }
 
