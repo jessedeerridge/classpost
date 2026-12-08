@@ -1230,6 +1230,7 @@ function preserveFeedPosition(feed){
 #weekendQuiz .quiz-single-character{min-width:calc(1.5em + 3 * var(--piece-padding) + 3px)}
 #weekendQuiz .quiz-yes-no{background:#e9f5fa}
 #weekendQuiz button:disabled{opacity:.5;cursor:default}
+#weekendQuiz .quiz-answer button[aria-disabled="true"]{cursor:default}
 #weekendQuiz .quiz-joined-pair{--divider-padding:2px;display:inline-flex;gap:0}
 #weekendQuiz .quiz-joined-pair button{
  min-width:0;
@@ -1370,13 +1371,17 @@ const startWeekendQuiz = (() => {
     }
     button.classList.toggle("quiz-single-character", [...word].length === 1);
     button.classList.toggle("quiz-yes-no", word === "はい" || word === "いいえ");
+    if (row === answer) {
+     button.setAttribute("aria-disabled", "true");
+     button.tabIndex = -1;
+    }
     button.addEventListener("click", () => {
-     if (finished || showingMistake) return;
+     if (row === answer || finished || showingMistake) return;
      if (Date.now() >= deadline) {
       finishQuiz(false);
       return;
      }
-     if (row === choices && word !== words[selected.length]) {
+     if (word !== words[selected.length]) {
       showingMistake = true;
       consecutiveMistakes++;
       selected.push(word);
@@ -1397,11 +1402,8 @@ const startWeekendQuiz = (() => {
       }, 1000);
       return;
      }
-     if (row === answer) selected.splice(selected.indexOf(word));
-     else {
-      selected.push(word);
-      consecutiveMistakes = 0;
-     }
+     selected.push(word);
+     consecutiveMistakes = 0;
      status.textContent = selected.length === words.length ? "○" : "";
      render(word);
      advanceWhenComplete();
