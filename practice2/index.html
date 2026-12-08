@@ -77,10 +77,12 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 .arriving-friend{transform:translate(466px,428px)}
 .arriving-friend.searching{transform:translate(155px,383px)}
 .friend-facing{transform-origin:54px 0}
+.waiting-student.joining{transform:translate(15px,43px)}
 .friend-lowered-arm,.searching .friend-raised-arm{opacity:0}
 .searching .friend-lowered-arm{opacity:1}
 @media(prefers-reduced-motion:no-preference){
   .arriving-friend{animation:friend-arrives 2.4s linear both}
+  .waiting-student.joining{animation:student-joins 2.4s linear both}
   .friend-leg{transform-origin:0 0;animation:friend-step .6s ease-in-out 4}
   .friend-leg-back{animation-delay:-.3s}
   .arriving-friend.searching{animation:friend-searches 4.2s linear both}
@@ -90,6 +92,17 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
   .searching .friend-lowered-arm{animation:friend-shows-lowered-hand 4.2s steps(1,end) both}
 }
 @keyframes friend-arrives{from{transform:translate(1220px,428px)}to{transform:translate(466px,428px)}}
+@keyframes student-joins{
+  0%{transform:translate(-220px,0)}
+  12.5%{transform:translate(-191px,1px)}
+  25%{transform:translate(-161px,11px)}
+  37.5%{transform:translate(-132px,12px)}
+  50%{transform:translate(-102px,22px)}
+  62.5%{transform:translate(-73px,23px)}
+  75%{transform:translate(-44px,32px)}
+  87.5%{transform:translate(-14px,34px)}
+  100%{transform:translate(15px,43px)}
+}
 @keyframes friend-searches{
   0%{transform:translate(1220px,383px)}
   61%{transform:translate(155px,383px)}
@@ -153,6 +166,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -167,6 +181,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
 <!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="ぎんこうとえき" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
@@ -235,6 +250,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -249,6 +265,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
 <!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="ぎんこうとコンビニ" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
@@ -306,6 +323,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -320,6 +338,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
 <!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="スーパーとえき" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
@@ -384,6 +403,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -398,6 +418,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
 <!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="スーパーとこうえん" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
@@ -447,6 +468,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -461,6 +483,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
 <!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="スーパーとぎんこう" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
@@ -510,6 +533,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -524,6 +548,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
 <!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="コンビニとぎんこう" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
@@ -581,6 +606,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -595,6 +621,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
 <!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="コンビニとこうえん" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
@@ -652,6 +679,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -666,6 +694,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
 <!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="コンビニとスーパー" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
@@ -719,6 +748,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -733,6 +763,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
 <!-- sidewalk tile lines --> <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg></div><div class="frame"><svg aria-label="えきとこうえん" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><svg height="680" preserveaspectratio="none" viewbox="600 0 600 680" width="600" x="0" y="0"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
@@ -801,6 +832,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -815,6 +847,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
  sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><svg height="680" preserveaspectratio="none" viewbox="600 0 600 680" width="600" x="600" y="0"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
@@ -864,6 +897,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -878,6 +912,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
  sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
@@ -906,6 +941,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -920,6 +956,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g></svg></div><div class="frame"><svg aria-label="えきとコンビニ" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><svg height="680" preserveaspectratio="none" viewbox="600 0 600 680" width="600" x="0" y="0"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
  bank building  <rect fill="#f5e9d7" height="390" rx="8" stroke="#596675" stroke-width="5" width="525" x="65" y="125"></rect><rect fill="#2365a8" height="96" rx="7" width="495" x="80" y="144"></rect> bank icon: geometric, optically centered and symmetric
@@ -987,6 +1024,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -1001,6 +1039,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
  sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><svg height="680" preserveaspectratio="none" viewbox="600 0 600 680" width="600" x="600" y="0"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
@@ -1058,6 +1097,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -1072,6 +1112,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
  sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
@@ -1100,6 +1141,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -1114,6 +1156,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g></svg></div><div class="frame"><svg aria-label="えきとスーパー" role="img" viewbox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg"><svg height="680" preserveaspectratio="none" viewbox="600 0 600 680" width="600" x="0" y="0"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
  bank building  <rect fill="#f5e9d7" height="390" rx="8" stroke="#596675" stroke-width="5" width="525" x="65" y="125"></rect><rect fill="#2365a8" height="96" rx="7" width="495" x="80" y="144"></rect> bank icon: geometric, optically centered and symmetric
@@ -1181,6 +1224,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -1195,6 +1239,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
  sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><svg height="680" preserveaspectratio="none" viewbox="600 0 600 680" width="600" x="600" y="0"><rect fill="#d8f1ff" height="680" width="1200"></rect><rect fill="#e5e5df" height="170" width="1200" y="510"></rect><rect fill="#a4b1b9" height="74" width="1200" y="606"></rect><path d="M0 606H1200" stroke="#fff" stroke-width="6"></path><path d="M0 651H1200" stroke="#fff" stroke-dasharray="75 48" stroke-width="5"></path>
@@ -1244,6 +1289,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -1258,6 +1304,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g>
  sidewalk tile lines  <path d="M0 570H1200M0 600H1200" stroke="#c1c6c5" stroke-width="2"></path><path d="M80 570V600M230 570V600M380 570V600M530 570V600M680 570V600M830 570V600M980 570V600M1130 570V600" stroke="#c1c6c5" stroke-width="2"></path></svg><g class="waiting-student" transform="translate(-220 0)"><g transform="translate(104.484 153.082) scale(0.754)">
@@ -1286,6 +1333,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="19"></path>
 <path d="M455 404 Q462 429 467 453" fill="none" stroke="#79b6a2" stroke-linecap="round" stroke-width="15"></path>
 <ellipse cx="468" cy="462" fill="#efb78f" rx="7" ry="10"></ellipse>
+<g class="student-phone-arm">
 <!-- phone arm redrawn as a coherent silhouette: shoulder -> elbow -> wrist -->
 <!-- back upper arm: angled down and outward from shoulder -->
 <path d="M410 403 Q395 411 391 431" fill="none" stroke="#365f59" stroke-linecap="round" stroke-width="23"></path>
@@ -1300,6 +1348,7 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 <!-- phone sits on the outside of the palm, at the ear -->
 <rect fill="#29384e" height="29" rx="2.5" stroke="#172334" stroke-width="1.3" width="9" x="405" y="331"></rect>
 <path d="M414 351 Q419 350 418 357" fill="none" stroke="#865d4a" stroke-linecap="round" stroke-width="1.5"></path>
+</g>
 </g>
 </g></svg></div></main><div aria-label="图片确认" aria-modal="true" class="overlay" id="overlay" role="dialog" lang="zh-CN">
   <button aria-label="关闭" class="close" id="close" hidden>×</button>
@@ -1343,6 +1392,12 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
         <circle cx="53" cy="35" r="2.2" fill="#372924"/>
         <path d="M42 43Q48 49 55 42" fill="none" stroke="#8d4b39" stroke-width="2" stroke-linecap="round"/>
       </g>
+    </g>
+    <g class="student-raised-arm">
+      <path d="M411 403Q390 388 383 368L379 343" fill="none" stroke="#365f59" stroke-width="22" stroke-linecap="round"/>
+      <path d="M411 403Q390 388 383 368L379 343" fill="none" stroke="#79b6a2" stroke-width="17" stroke-linecap="round"/>
+      <path d="M380 344L375 332M379 337L381 324" fill="none" stroke="#efb78f" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="379" cy="339" rx="7" ry="9" fill="#efb78f"/>
     </g>
   </svg>
 </template><script>
@@ -1420,8 +1475,13 @@ document.querySelectorAll('#sceneGrid .frame').forEach(frame=>{frame.tabIndex=0;
   }frame.addEventListener('click',show);frame.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})});
 function showArrival(matched){
   const scene=large.querySelector('svg');
-  const friend=document.getElementById('arrivingFriend').content.querySelector('g').cloneNode(true);
-  if(!matched){
+  const artwork=document.getElementById('arrivingFriend').content;
+  const friend=artwork.querySelector('.arriving-friend').cloneNode(true);
+  if(matched){
+    const student=scene.querySelector(':scope > .waiting-student');
+    student.querySelector('.student-phone-arm').replaceWith(artwork.querySelector('.student-raised-arm').cloneNode(true));
+    student.classList.add('joining');
+  }else{
     scene.querySelectorAll('.waiting-student').forEach(student=>student.remove());
     friend.classList.add('searching');
     friend.setAttribute('aria-label','来回寻找的朋友');
