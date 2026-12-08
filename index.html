@@ -1272,7 +1272,7 @@ function preserveFeedPosition(feed){
  border-inline-start:1px dotted #bdc5b9;
  pointer-events:none;
 }
-#weekendQuiz .quiz-unavailable:disabled{background:#f0f0f0;color:#666;opacity:1}
+#weekendQuiz .quiz-suffix{background:#f0f0f0;color:#666}
 #weekendQuiz button:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
 @media(max-width:400px){
  #weekendQuiz{max-width:none;max-height:96dvh;padding:8px}
@@ -1433,9 +1433,11 @@ const startWeekendQuiz = (() => {
     button.style.setProperty("--characters", String([...word].length));
     const suffix = document.createElement("button");
     suffix.type = "button";
-    suffix.className = "quiz-unavailable";
+    suffix.className = "quiz-suffix";
     suffix.textContent = "ます";
-    suffix.disabled = true;
+    suffix.setAttribute("aria-label", `ます（${word}を選ぶ）`);
+    suffix.tabIndex = -1;
+    suffix.addEventListener("click", () => button.click());
     button.before(pair);
     pair.append(button, suffix);
    }
