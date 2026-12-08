@@ -77,32 +77,30 @@ svg text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif!important;fo
 .arriving-friend{transform:translate(466px,428px)}
 .arriving-friend.searching{transform:translate(155px,383px)}
 .friend-facing{transform-origin:54px 0}
-.waiting-student.joining{transform:translate(15px,43px)}
+.waiting-student.joining{transform:translate(-15px,43px)}
 .friend-lowered-arm,.searching .friend-raised-arm{opacity:0}
 .searching .friend-lowered-arm{opacity:1}
 @media(prefers-reduced-motion:no-preference){
-  .arriving-friend{animation:friend-arrives 2.4s linear both}
-  .waiting-student.joining{animation:student-joins 2.4s linear both}
-  .friend-leg{transform-origin:0 0;animation:friend-step .6s ease-in-out 4}
+  .arriving-friend{animation:friend-arrives 4.2s linear both}
+  .waiting-student.joining{animation:student-joins 4.2s linear both,student-step .5775s ease-in-out 1.89s 4}
+  .friend-leg{transform-origin:0 0;animation:friend-step .6s ease-in-out 7}
   .friend-leg-back{animation-delay:-.3s}
   .arriving-friend.searching{animation:friend-searches 4.2s linear both}
-  .searching .friend-leg{animation-iteration-count:7}
   .searching .friend-facing{animation:friend-turns 4.2s steps(1,end) both}
   .searching .friend-raised-arm{animation:friend-lowers-hand 4.2s steps(1,end) both}
   .searching .friend-lowered-arm{animation:friend-shows-lowered-hand 4.2s steps(1,end) both}
 }
-@keyframes friend-arrives{from{transform:translate(1220px,428px)}to{transform:translate(466px,428px)}}
-@keyframes student-joins{
-  0%{transform:translate(-220px,0)}
-  12.5%{transform:translate(-191px,1px)}
-  25%{transform:translate(-161px,11px)}
-  37.5%{transform:translate(-132px,12px)}
-  50%{transform:translate(-102px,22px)}
-  62.5%{transform:translate(-73px,23px)}
-  75%{transform:translate(-44px,32px)}
-  87.5%{transform:translate(-14px,34px)}
-  100%{transform:translate(15px,43px)}
+/* At 45% both walkers are 205 units from their stopping points. */
+@keyframes friend-arrives{
+  0%{transform:translate(1220px,428px)}
+  45%{transform:translate(671px,428px)}
+  100%{transform:translate(466px,428px)}
 }
+@keyframes student-joins{
+  0%,45%{transform:translate(-220px,0)}
+  100%{transform:translate(-15px,43px)}
+}
+@keyframes student-step{50%{translate:0 -4px}}
 @keyframes friend-searches{
   0%{transform:translate(1220px,383px)}
   61%{transform:translate(155px,383px)}
@@ -1480,6 +1478,8 @@ function showArrival(matched){
   if(matched){
     const student=scene.querySelector(':scope > .waiting-student');
     student.querySelector('.student-phone-arm').replaceWith(artwork.querySelector('.student-raised-arm').cloneNode(true));
+    const figure=student.firstElementChild;
+    figure.setAttribute('transform',figure.getAttribute('transform')+' translate(866 0) scale(-1 1)');
     student.classList.add('joining');
   }else{
     scene.querySelectorAll('.waiting-student').forEach(student=>student.remove());
