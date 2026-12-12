@@ -37,6 +37,7 @@ section>span:has(>.placing-hand){padding-top:clamp(0px,5vw - 20px,.7em);line-hei
 
  .results{gap:5px}
 }
+.results label:has(:disabled),.results input:disabled{cursor:default}
 </style><main class="lv1"><div class="instructions" lang="zh-CN"><span class="role">A（朗读方）：</span><span>请读出下面的句子，向B提出请求。</span><span class="role">B（听力方）：</span><span>请关闭手机屏幕，听A的请求。即使只听懂了一部分，也试着根据听懂的内容推测意思，用动作表达出来吧！日语比较好的同学先担任B吧。</span><span style="grid-column:1 / -1;justify-self:stretch;text-align:center">（练到会为止吧！重要的不是成功，而是反复练习！）</span></div><div class="topbar"><div class="heart-wrap"><div class="hearts" aria-label="ライフ"><button type="button" aria-label="ハート 1" aria-pressed="true" onclick="toggleHeart(0)"><span class="heart-icon">❤️</span></button><button type="button" aria-label="ハート 2" aria-pressed="true" onclick="toggleHeart(1)"><span class="heart-icon">❤️</span></button><button type="button" aria-label="ハート 3" aria-pressed="true" onclick="toggleHeart(2)"><span class="heart-icon">❤️</span></button></div></div><nav class="levels" aria-label="レベル"><button type="button" aria-pressed="true" onclick="setLevel(1)">Lv1</button><button type="button" aria-pressed="false" onclick="setLevel(2)">Lv2</button></nav></div><section><div class="results" lang="zh-CN"><div class="request-title">请求</div><label><input class="task-check" type="checkbox">成功</label><label><input class="task-check" type="checkbox">失败</label></div><span>🥬🚿</span><span class="sentence">やさいを  <b class="verb" data-base="あらう">あらって</b> ください！</span></section><section><div class="results" lang="zh-CN"><div class="request-title">请求</div><label><input class="task-check" type="checkbox">成功</label><label><input class="task-check" type="checkbox">失败</label></div><span style="white-space:nowrap"><span class="chop">🥬<span>🔪</span></span><span class="salad-arrow">➜</span>🥗</span><span class="sentence"><span class="kana" data-reading="さらだ">サラダ</span>を  <b class="verb" data-base="つくる">つくって</b> ください！</span></section><section><div class="results" lang="zh-CN"><div class="request-title">请求</div><label><input class="task-check" type="checkbox">成功</label><label><input class="task-check" type="checkbox">失败</label></div><span class="help-icon"><small lang="en">help</small><svg role="img" aria-label="二人で重い箱を持つ" color="#3986ce" width="2.45em" height="1.55em" viewBox="0 0 98 62">
 <ellipse cx="49" cy="58" rx="45" ry="3" fill="#e1e5e9"/>
 <g id="carrier" stroke-linecap="round" stroke-linejoin="round">
@@ -77,6 +78,16 @@ section>span:has(>.placing-hand){padding-top:clamp(0px,5vw - 20px,.7em);line-hei
  }
  setTimeout(()=>layer.remove(),3000);
 }
+const resultTimers=new Map();
+function scheduleLock(group){
+ clearTimeout(resultTimers.get(group));
+ resultTimers.delete(group);
+ if(!group.querySelector(':checked'))return;
+ resultTimers.set(group,setTimeout(()=>{
+  group.querySelectorAll('input').forEach(input=>input.disabled=true);
+  resultTimers.delete(group);
+ },1000));
+}
 document.addEventListener("change",e=>{
  if(!e.target.matches(".task-check"))return;
  const group=e.target.closest('.results');
@@ -86,6 +97,7 @@ document.addEventListener("change",e=>{
  if(!lives && failure===e.target && failure.checked){failure.checked=false;return;}
  const wasFailed=failure===e.target ? !failure.checked : failure.checked;
  other.checked=false;
+ scheduleLock(group);
  if(failure.checked!==wasFailed)changeLives(failure.checked ? -1 : 1);
  if(!lives)return;
  if(newlyAnswered && [...document.querySelectorAll('.results')].every(g=>g.querySelector(':checked')))celebrate();
@@ -108,7 +120,10 @@ function changeLives(delta){
  }
  renderHearts();
 }
-function shuffleTasks(){const main=document.querySelector("main");const rows=[...main.querySelectorAll("section")];const original=rows.slice();for(let i=rows.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rows[i],rows[j]]=[rows[j],rows[i]]}const help=rows.find(r=>r.querySelector('[data-base="てつだう"]'));rows.splice(rows.indexOf(help),1);rows.splice(3+Math.floor(Math.random()*(rows.length-2)),0,help);if(rows.every((r,i)=>r===original[i]))[rows[0],rows[1]]=[rows[1],rows[0]];for(const row of rows){row.querySelectorAll("input").forEach(c=>c.checked=false);main.appendChild(row)}lives=currentLevel===2?2:3;renderHearts()}function setLevel(n){if(n===currentLevel)return;if(n===2){document.getElementById("confirmLv").showModal();return}applyLevel(n)}function applyLevel(n){clearTimeout(shuffleTimer);shuffleTimer=null;currentLevel=n;lives=n===2?2:3;renderHearts();shuffleTasks();document.querySelector("main").classList.toggle("lv1",n===1);document.querySelectorAll(".levels button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i+1===n)));fitSentences()}
+function shuffleTasks(){
+ resultTimers.forEach(timer=>clearTimeout(timer));
+ resultTimers.clear();
+ const main=document.querySelector("main");const rows=[...main.querySelectorAll("section")];const original=rows.slice();for(let i=rows.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rows[i],rows[j]]=[rows[j],rows[i]]}const help=rows.find(r=>r.querySelector('[data-base="てつだう"]'));rows.splice(rows.indexOf(help),1);rows.splice(3+Math.floor(Math.random()*(rows.length-2)),0,help);if(rows.every((r,i)=>r===original[i]))[rows[0],rows[1]]=[rows[1],rows[0]];for(const row of rows){row.querySelectorAll("input").forEach(c=>{c.checked=false;c.disabled=false});main.appendChild(row)}lives=currentLevel===2?2:3;renderHearts()}function setLevel(n){if(n===currentLevel)return;if(n===2){document.getElementById("confirmLv").showModal();return}applyLevel(n)}function applyLevel(n){clearTimeout(shuffleTimer);shuffleTimer=null;currentLevel=n;lives=n===2?2:3;renderHearts();shuffleTasks();document.querySelector("main").classList.toggle("lv1",n===1);document.querySelectorAll(".levels button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i+1===n)));fitSentences()}
 function fitSentences(){
  const main=document.querySelector('main');
  const sentences=main.querySelectorAll('.sentence');
