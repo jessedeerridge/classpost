@@ -27,10 +27,16 @@
   color: #a72955;
   font-weight: 700;
 }
-.role-choice:hover { background: #e7f6ff; }
+
 .role-choice-b { background: #fff4fa; border-color: #f3c7dd; }
-.role-choice-b:hover { background: #eee6ff; }
-.role-option { min-width: 0; }
+@media (hover: hover) {
+  .role-choice:hover { background: #e7f6ff; }
+  .role-choice-b:hover { background: #eee6ff; }
+}
+.role-option { position: relative; min-width: 0; isolation: isolate; }
+.role-choice { touch-action: manipulation; }
+/* Extend the native button over its preview and the space between them. */
+.role-choice::after { content: ""; position: absolute; inset: 0; z-index: 2; }
 .role-preview { margin: 12px auto 0; }
 #shelfPreview { position: relative; width: 46%; }
 #tablePreview { position: relative; width: 80%; }
