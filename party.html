@@ -138,7 +138,10 @@ function shuffleTasks(){
  const main=document.querySelector("main");const rows=[...main.querySelectorAll("section")];const original=rows.slice();for(let i=rows.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rows[i],rows[j]]=[rows[j],rows[i]]}const help=rows.find(r=>r.querySelector('[data-base="てつだう"]'));rows.splice(rows.indexOf(help),1);rows.splice(3+Math.floor(Math.random()*(rows.length-2)),0,help);if(rows.every((r,i)=>r===original[i]))[rows[0],rows[1]]=[rows[1],rows[0]];for(const row of rows){row.querySelectorAll("input").forEach(c=>{c.checked=false;c.disabled=false});row.parentElement.appendChild(row)}lives=currentLevel===2?2:3;renderHearts()}function setLevel(n){if(n===currentLevel)return;if(n===2){document.getElementById("confirmLv").showModal();return}applyLevel(n)}function applyLevel(n){clearTimeout(shuffleTimer);shuffleTimer=null;currentLevel=n;lives=n===2?2:3;renderHearts();shuffleTasks();document.querySelector("main").classList.toggle("lv1",n===1);document.querySelectorAll(".levels button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i+1===n)));fitSentences()}
 function fitSentences(){
  const main=document.querySelector('main');
- const sentences=main.querySelectorAll('.sentence');
+ const sentences=[...main.querySelectorAll('.sentence')];
+ const levelTwo=!main.classList.contains('lv1');
+ main.classList.add('lv1');
+ for(const sentence of sentences)sentence.style.removeProperty('--sentence-size');
  const limit=Math.min(30,Math.max(18,innerWidth*.04));
  main.style.setProperty('--sentence-size',limit+'px');
  let size=limit;
@@ -148,7 +151,18 @@ function fitSentences(){
   const width=range.getBoundingClientRect().width;
   if(width)size=Math.min(size,limit*(sentence.clientWidth-2)/width);
  }
- main.style.setProperty('--sentence-size',Math.floor(size*10)/10+'px');
+ const base=Math.floor(size*10)/10;
+ main.style.setProperty('--sentence-size',base+'px');
+ if(!levelTwo)return;
+ main.classList.remove('lv1');
+ const sizes=sentences.map(sentence=>{
+  range.selectNodeContents(sentence);
+  const width=range.getBoundingClientRect().width;
+  return width<=sentence.clientWidth ? base : Math.floor(base*10*(sentence.clientWidth-1)/width)/10;
+ });
+ sentences.forEach((sentence,i)=>{
+  if(sizes[i]<base)sentence.style.setProperty('--sentence-size',sizes[i]+'px');
+ });
 }
 renderHearts();shuffleTasks();fitSentences();
 window.addEventListener('resize',fitSentences);
