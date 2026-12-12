@@ -23,6 +23,8 @@ section>span:has(>.placing-hand){padding-top:clamp(0px,5vw - 20px,.7em);line-hei
 .results{position:relative;display:grid;grid-auto-flow:column;flex:none;gap:10px;font:600 clamp(12px,1.5vw,16px)/1.2 sans-serif}
 .results label{display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;align-items:start;gap:3px;text-align:center;cursor:pointer}
 .request-title{position:absolute;inset:0 0 auto;text-align:center}
+section:not(:first-of-type) .request-title{display:none}
+section:not(:first-of-type) .results label{font-size:0;gap:0}
 .results label::before{content:"";grid-row:1}
 .results label:last-child input{color:#ce2929}
 .results .task-check{grid-row:2;font-size:clamp(28px,3.8vw,38px);width:1em;height:1em;border-color:currentColor;color:#16803c}
