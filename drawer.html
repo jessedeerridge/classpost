@@ -194,8 +194,9 @@
 #changeRole:hover { background: #f46b9e; }
 #changeRole:focus-visible { outline: 3px solid #a72966; outline-offset: 3px; }
 @media (max-width: 560px) {
-  #rolePicker { width: min(450px, 94%); grid-template-columns: 1fr; gap: 12px; }
-  .role-choice { min-height: 140px; }
+  #rolePicker { gap: 10px; }
+  .role-choice { min-height: 155px; padding: 8px 4px; }
+  .role-description { font-size: clamp(13px, 3.6vw, 16px); min-height: 4.5em; text-wrap: balance; }
 }
 header.final-header .role-controls{display:none!important}
 
