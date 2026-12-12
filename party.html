@@ -27,6 +27,7 @@ section:not(:first-of-type) .request-title{display:none}
 section:not(:first-of-type) .results label{font-size:0;gap:0}
 .results label::before{content:"";grid-row:1}
 .results label:last-child input{color:#ce2929}
+.results label input.task-check:disabled:not(:checked){background:white;border-color:white;opacity:1}
 .results .task-check{grid-row:2;font-size:clamp(28px,3.8vw,38px);width:1em;height:1em;border-color:currentColor;color:#16803c}
 .results label:last-child input:checked{background:#ce2929}
 .results label:last-child input:checked::after{
