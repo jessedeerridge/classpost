@@ -15,6 +15,15 @@
   color: #244b68;
   font-size: clamp(28px, 6vw, 42px);
   font-weight: 700;
+  touch-action: manipulation;
+}
+.role-choice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 .role-description {
   display: block;
@@ -27,16 +36,10 @@
   color: #a72955;
   font-weight: 700;
 }
-
+.role-choice:hover { background: #e7f6ff; }
 .role-choice-b { background: #fff4fa; border-color: #f3c7dd; }
-@media (hover: hover) {
-  .role-choice:hover { background: #e7f6ff; }
-  .role-choice-b:hover { background: #eee6ff; }
-}
-.role-option { position: relative; min-width: 0; isolation: isolate; }
-.role-choice { touch-action: manipulation; }
-/* Extend the native button over its preview and the space between them. */
-.role-choice::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.role-choice-b:hover { background: #eee6ff; }
+.role-option { position: relative; min-width: 0; }
 .role-preview { margin: 12px auto 0; }
 #shelfPreview { position: relative; width: 46%; }
 #tablePreview { position: relative; width: 80%; }
@@ -162,6 +165,55 @@
 .pointing-shoe + .pointing-shoe { left: 32%; }
 .role-preview .cabinet { width: 620px; }
 .role-preview .roundtable svg { display: block; width: 100%; height: auto; }
+.answer-cloud {
+  grid-column: 1 / -1;
+  position: relative;
+  isolation: isolate;
+  padding: 5% 7% clamp(64px, 15%, 106px);
+}
+.answer-cloud-outline {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  height: 100%;
+}
+.answer-cloud-outline,
+.answer-cloud > .roundtable {
+  transform: translateY(-8px);
+}
+.answer-cloud-person {
+  position: absolute;
+  right: 2%;
+  bottom: 0;
+  width: clamp(64px, 17%, 112px);
+}
+.answer-cloud-person::before {
+  content: "";
+  position: absolute;
+  top: 71%;
+  right: 22%;
+  width: 15%;
+  height: 18%;
+  border-radius: 0 0 35% 35%;
+  background: #f0bb94;
+}
+.answer-cloud-person .pointing-shirt {
+  position: absolute;
+  top: 84%;
+  left: auto;
+  right: 3%;
+  width: 55%;
+  height: 20%;
+}
+.answer-cloud-person .pointing-head {
+  position: absolute;
+  top: 34%;
+  left: auto;
+  right: 10%;
+  width: 44%;
+  height: 43%;
+  transform: scaleX(-1);
+}
 .request-list {
   margin: 0 0 0 auto;
   padding: 6px 12px;
@@ -200,14 +252,34 @@
 #changeRole:hover { background: #f46b9e; }
 #changeRole:focus-visible { outline: 3px solid #a72966; outline-offset: 3px; }
 @media (max-width: 560px) {
-  #rolePicker { gap: 10px; }
-  .role-choice { min-height: 155px; padding: 8px 4px; }
-  .role-description { font-size: clamp(13px, 3.6vw, 16px); min-height: 4.5em; text-wrap: balance; }
+  #rolePicker { width: min(450px, 94%); gap: 10px; }
+  .role-choice { min-height: 140px; padding: 8px 5px; }
+  .role-description { font-size: clamp(12px, 3.4vw, 16px); }
 }
 header.final-header .role-controls{display:none!important}
 
 .failure-scene{position:relative}.failure-scene .pointing-person{right:0;bottom:23%;width:17%;height:48%;transform:scaleX(-1);animation:person-enter .45s ease-out both}.failure-scene .pointing-head{animation:head-no .48s ease-in-out .45s 4;transform-origin:50% 90%}.failure-scene .pointing-arm{transform:rotate(75deg);width:43%}.failure-scene .pointing-hand{display:none}@keyframes person-enter{from{opacity:0;translate:35px 0}to{opacity:1;translate:0 0}}@keyframes head-no{0%,100%{transform:translateX(0) scaleX(1)}25%{transform:translateX(-14%) scaleX(.83)}75%{transform:translateX(14%) scaleX(.83)}}
 .failure-scene{padding-right:18%;box-sizing:border-box}.failure-scene .failure-person{position:absolute;right:0;bottom:15%;width:21%;height:auto;overflow:visible;animation:person-enter .4s ease-out both}.no-head{transform-box:fill-box;transform-origin:center;animation:no-turn .65s ease-in-out .45s 4}.no-face{animation:no-face-turn .65s ease-in-out .45s 4}@keyframes no-turn{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.87)}}@keyframes no-face-turn{0%,50%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+
+#returnDialog {
+  max-width: 90vw;
+  border: 2px solid #f3a0bf;
+  border-radius: 18px;
+  padding: 24px;
+  background: white;
+  color: #333;
+  box-shadow: 0 8px 32px #0003;
+  text-align: center;
+  font: 700 18px sans-serif;
+}
+#returnDialog button {
+  margin: 20px 8px 0;
+  padding: 9px 28px;
+  border-radius: 12px;
+  background: #f3e7ed;
+  font: 700 17px sans-serif;
+}
+#returnDialog button[value="yes"] { background: #ed6499; color: white; }
 </style>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
   <defs>
@@ -248,7 +320,15 @@ header.final-header .role-controls{display:none!important}
     <li><span class="request-plate" aria-hidden="true"></span> おさら</li>
     <li><span id="requestFork" aria-hidden="true"></span> フォーク (fork)</li>
   </ul>
-</header><div id="cabinet" class="cabinet"><div id="upper" class="cabinet-tier"></div><div class="choices" id="choices"></div><div id="lower" class="cabinet-tier"></div></div></main><script>
+</header><div id="cabinet" class="cabinet"><div id="upper" class="cabinet-tier"></div><div class="choices" id="choices"></div><div id="lower" class="cabinet-tier"></div></div></main>
+<dialog id="returnDialog" lang="zh-CN" aria-labelledby="returnWarning">
+  <div id="returnWarning">返回后将从头开始练习，确定要返回吗？</div>
+  <div>
+    <button type="button" value="yes">是</button>
+    <button type="button" value="no" autofocus>否</button>
+  </div>
+</dialog>
+<script>
 const colors=['#e6a5a1','#a7c8dc','#b6cda0'];const names=['Cup','Plate','Fork'];let step=0,selected=[],history=[],drawerOpen=false,toyOpen=[false,false];const $=id=>document.getElementById(id);
 function plate3D(i,x,y,angle,scale=1,tilt=.58){
  const rad=angle*Math.PI/180, n=128;
@@ -294,6 +374,8 @@ function resetActivity() {
 
 $('requestFork').innerHTML = drawing(2, 0);
 
+const pointingHead = '<span class="pointing-head"></span>';
+const pointingShirt = '<span class="pointing-shirt"></span>';
 const roleButtons = [...document.querySelectorAll('#rolePicker button')];
 let activeRoleButton;
 roleButtons.forEach(button => {
@@ -310,6 +392,24 @@ roleButtons.forEach(button => {
       partyFood = pattern[3];
       step = 3;
       render();
+      const table = $('choices').firstElementChild;
+      const cloud = document.createElement('div');
+      cloud.className = 'answer-cloud';
+      cloud.innerHTML = `
+        <svg class="answer-cloud-outline" viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M90 328 C45 335 20 312 27 281 C-4 264 1 224 24 207 C-2 174 12 136 37 123 C26 90 64 56 103 64 C115 30 165 18 206 38 C231 8 289 3 323 30 C361 4 418 15 437 42 C479 21 525 44 532 70 C568 62 598 96 582 126 C607 144 600 181 581 200 C606 229 593 264 570 276 C581 312 549 337 510 328 C491 356 440 365 408 346 C373 376 319 373 290 353 C253 378 197 367 177 346 C142 364 101 355 90 328 Z"
+            fill="#fff4fa" stroke="#cb95b1" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="answer-cloud-person" aria-hidden="true">
+          <svg viewBox="0 0 108 112" fill="#fff4fa" stroke="#cb95b1" stroke-width="2">
+            <circle cx="14" cy="24" r="8"/>
+            <circle cx="31" cy="35" r="4"/>
+          </svg>
+          ${pointingShirt}
+          ${pointingHead}
+        </div>`;
+      table.replaceWith(cloud);
+      cloud.append(table);
     }
     $('changeRole').focus();
   });
@@ -322,10 +422,21 @@ function returnToRoles() {
   activeRoleButton.focus();
 }
 
-$('changeRole').onclick = returnToRoles;
+
+const returnDialog = $('returnDialog');
+function askReturnToRoles() {
+  returnDialog.showModal();
+}
+returnDialog.querySelector('[value="yes"]').onclick = () => {
+  returnDialog.close();
+  returnToRoles();
+};
+returnDialog.querySelector('[value="no"]').onclick = () => returnDialog.close();
+$('changeRole').onclick = askReturnToRoles;
+
 $('restart').onclick = () => {
   if (step === 3) {
-    returnToRoles();
+    askReturnToRoles();
   } else {
     resetActivity();
   }
@@ -341,8 +452,8 @@ const pointingPerson = `
     <span class="pointing-legs"></span>
     <span class="pointing-shoe"></span>
     <span class="pointing-shoe"></span>
-    <span class="pointing-head"></span>
-    <span class="pointing-shirt"></span>
+    ${pointingHead}
+    ${pointingShirt}
     <span class="pointing-arm"><span class="pointing-hand"></span></span>
   </div>`;
 $('shelfPreview').insertAdjacentHTML('beforeend', pointingPerson);
