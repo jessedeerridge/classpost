@@ -8,7 +8,7 @@
 }
 section{padding-block:11px}.verb{position:relative;font-weight:inherit;border-bottom:1.5px solid #c9d4d1;padding-bottom:.05em}
 
-.verb::after,.results{color:#c9d4d1}
+.verb::after,.results{--label-color:#c9d4d1;color:var(--label-color)}
 .verb::after{content:attr(data-base)}
 .verb::after{position:absolute;top:calc(100% + .28em);left:50%;transform:translateX(-50%);font-size:.53em;line-height:1.2;white-space:nowrap}.levels{display:flex;justify-content:flex-end;gap:8px}.levels button{font:600 16px inherit;font-family:inherit;font-size:16px;font-weight:600;color:#444}.levels button[aria-pressed="true"]{background:#16803c;color:white;border-color:#16803c}.lv1 .level-prefix{display:none}@media print{.levels{display:none}}dialog{border:1px solid #ddd;border-radius:16px;padding:26px;max-width:85vw;color:#292929;font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:20px}dialog::backdrop{background:transparent}.confirm-actions{display:flex;justify-content:center;gap:16px}.confirm-actions button{font:inherit}.confirm-actions button:first-child{background:#16803c;color:white;border-color:#16803c}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}.hearts{display:flex;gap:6px;border:1px solid #d9c6c6;border-radius:10px;background:white;padding:3px 6px}.hearts .heart{width:clamp(32px,5vw,46px);height:clamp(32px,5vw,46px);padding:0;display:grid;place-items:center;border:0;border-radius:0;background:transparent;font-size:clamp(20px,3vw,28px);line-height:1}.hearts .heart[hidden]{display:none}.hearts .heart.empty{color:transparent}@media print{.topbar{display:none}}dialog{background:#fff;color:#292929;color-scheme:light;border:1px solid #c9d5ce;box-shadow:0 8px 32px #273e3026;text-align:center}dialog p{color:#292929;margin:0 0 22px}.confirm-actions button{background:#f2f4f3;color:#303b35;border:1px solid #b9c6bf;min-width:100px}.confirm-actions button:first-child{background:#16803c;color:#fff;border-color:#16803c}.hearts .heart .heart-icon{display:block;min-width:0;font-size:inherit;line-height:1;transform-origin:center}.hearts .heart.active-heart .heart-icon{animation:heartPulse 1s ease-in-out infinite}@keyframes heartPulse{0%,100%{transform:scale(.85)}50%{transform:scale(1.28)}}.hearts .heart.empty .heart-icon{visibility:hidden}.instructions{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-size:clamp(13px,1.65vw,19px);line-height:1.65;color:#555;font-weight:700;margin:0 0 14px;text-align:center}section{position:relative}.task-check{position:relative}.heart-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}.topbar .instructions{flex:1;min-width:0;margin:0;font-size:clamp(10px,1.4vw,17px);line-height:1.5}.topbar .heart-wrap,.topbar .levels{flex-shrink:0}.instructions{font-size:clamp(12px,1.8vw,22px);font-weight:700}
 .instructions{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:0;row-gap:2px;text-align:left;align-items:start}.instructions .role{white-space:nowrap}.instructions > span{font-size:inherit;min-width:0;text-align:left;justify-self:start}.instructions{justify-content:start;justify-items:start;width:100%;box-sizing:border-box} .instructions{font-size:clamp(17px,2.4vw,28px);line-height:1.55}
@@ -42,9 +42,9 @@ section:not(:first-of-type) .results label{font-size:0;gap:0}
 
 .tasks{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:12px;margin-block:12px}
 .tasks section{margin:0;min-width:0}
-.results input:not(:checked){border-style:dotted;opacity:.5}
+.results input:not(:checked){border-style:dotted;border-color:var(--label-color);opacity:1}
 .results input:not(:checked)::after{
- content:"";width:.86em;height:.86em;background:currentColor;
+ content:"";opacity:.5;width:.86em;height:.86em;background:currentColor;
  mask:var(--mark) center/contain no-repeat;
 }
 .results label:first-of-type{--mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 13 L5 10 L10 15 L19 3 L22 5.25 L10.4 21 Z' stroke='black' fill='none' stroke-width='.72' stroke-linecap='round' stroke-dasharray='.35 1.55'/%3E%3C/svg%3E")}
