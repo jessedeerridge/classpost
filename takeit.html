@@ -150,6 +150,11 @@ body:has(.a-mode:not([hidden])){place-items:start center}.a-mode:not([hidden]){m
 }
 
 .party-confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1000}.party-confetti i{position:absolute;top:50%;left:50%;width:var(--w);height:calc(var(--w)*.65);background:var(--c);border-radius:2px;animation:party-fall var(--d) var(--delay) linear both}@keyframes party-fall{0%{transform:translate(0,0) rotate(0deg) scale(.4);opacity:1}25%{transform:translate(var(--dx),var(--dy)) rotate(calc(var(--spin)*.25)) scale(1);opacity:1}75%{opacity:1}100%{transform:translate(calc(var(--dx)*1.4),calc(var(--dy) + 65vh)) rotate(var(--spin));opacity:0}}
+#drawerActivity:not(.a-mode) .season-row {
+  grid-template-columns: minmax(0,1fr);
+  justify-items: center;
+}
+#drawerActivity:not(.a-mode) .season-row svg { display:block; height:clamp(72px,10vh,110px); }
 </style>
 <section id="rolePicker" aria-label="役割を選ぶ">
   <div class="role-option">
@@ -190,11 +195,23 @@ body:has(.a-mode:not([hidden])){place-items:start center}.a-mode:not([hidden]){m
 </dialog>
 <div id="answerMark" hidden></div><div id="retryPopup" hidden><div><strong>好像哪里弄错了。我们从头再来吧！</strong><br><button id="retryConfirm">OK</button></div></div><script>
 const $=id=>document.getElementById(id);
-const names=[['しょうゆ','ソース','す','ポンず','めんつゆ'],['塩','さとう','こしょう','しちみ','ごま'],['コップ','コップ','コップ','コップ','コップ'],['スマホ','スマホ','スマホ','スマホ','スマホ']];
-const caps=['#ad4240','#d9a43e','#252c32','#b34d31','#426b58'];
-const labels=['#e9c48a','#e8d9a6','#d9b6a4','#e5b67b','#b5d2a9'];
+const targetNames=['しょうゆ','しお','Aさんのコップ','Aさんのスマホ','你的手机','你的杯子'];
+const personalItems=[
+  [
+    // Slim phone, folding phone, and rugged phone
+    '<rect x="30" y="37" width="40" height="95" rx="10" fill="#87bfb4" stroke="#497e79"/><rect x="34" y="42" width="13" height="28" rx="6" fill="#436466"/><circle cx="40.5" cy="49" r="4" fill="#202e40"/><circle cx="40.5" cy="62" r="4" fill="#202e40"/><path d="M65 52v62" stroke="#c8ebe0" stroke-width="3"/>',
+    '<rect x="18" y="63" width="64" height="69" rx="12" fill="#b5a2db" stroke="#786798"/><rect x="21" y="66" width="58" height="30" rx="9" fill="#39354c"/><circle cx="31" cy="76" r="5" fill="#181931" stroke="#a797c9"/><circle cx="45" cy="76" r="5" fill="#181931" stroke="#a797c9"/><path d="M19 101h62" stroke="#786798" stroke-width="4"/>',
+    '<path d="M28 44h44l8 9v70l-8 9H28l-8-9V53Z" fill="#42495a"/><rect x="26" y="49" width="48" height="78" rx="7" fill="#edaa51"/><circle cx="50" cy="68" r="15" fill="#313947"/><g fill="#16293a" stroke="#829bb0"><circle cx="44" cy="65" r="5"/><circle cx="56" cy="65" r="5"/><circle cx="50" cy="76" r="4"/></g><path d="M32 107l18 10 18-10" fill="none" stroke="#cc7838" stroke-width="4"/>'
+  ],
+  [
+    // Stemmed glass, two-handled cup, and lidded tumbler
+    '<ellipse cx="50" cy="127" rx="24" ry="5" fill="#77afbc"/><path d="M50 91v35" stroke="#77afbc" stroke-width="8"/><path d="M20 47h60Q82 99 50 99T20 47" fill="#acdce4" stroke="#77afbc"/><ellipse cx="50" cy="47" rx="30" ry="7" fill="#649baa"/><path d="M29 58q1 19 10 25" fill="none" stroke="white" stroke-width="4"/>',
+    '<path d="M25 83C0 75 2 111 29 109M75 83C100 75 98 111 71 109" fill="none" stroke="#ce7778" stroke-width="8"/><path d="M20 73h60q0 59-30 59T20 73" fill="#f19e98"/><ellipse cx="50" cy="73" rx="30" ry="8" fill="#bc6067"/><path d="M25 94h50" stroke="#fff0cd" stroke-width="8"/>',
+    '<path d="M22 55h56l-8 76H30Z" fill="#efc765" stroke="#c5974b"/><path d="M25 78h50l-3 30H28Z" fill="#fcf2dc"/><path d="M48 51V27l18-9" fill="none" stroke="#55948a" stroke-width="6"/><rect x="18" y="46" width="64" height="13" rx="6" fill="#41786e"/><circle cx="50" cy="93" r="10" fill="#66ab97"/>'
+  ]
+];
 function bottle(t,i){
-const outline='#77716b';
+
 const shapes=[
 `<path d="M39 58 H61 V65 Q61 70 67 74 Q73 78 73 85 V124 Q73 132 65 132 H35 Q27 132 27 124 V85 Q27 78 33 74 Q39 70 39 65Z" fill="#49332c" stroke="#6b5145"/><rect x="36" y="47" width="28" height="15" rx="3" fill="#8299a2"/><path d="M40 51 H60" stroke="#aabdc3" stroke-width="2" stroke-linecap="round"/><path d="M34 83 V119" stroke="#fff" opacity=".2" stroke-width="4" stroke-linecap="round"/>`,
 `<path d="M38 43 H62 V61 L68 73 V125 Q68 132 61 132 H39 Q32 132 32 125 V73 L38 61Z" fill="#50372d" stroke="#725447"/><rect x="36" y="34" width="28" height="14" rx="3" fill="#d2ae68"/><rect x="37" y="82" width="26" height="29" rx="3" fill="#e8d6ad"/><path d="M41 89 H59 M41 94 H56" stroke="#b6a17e"/>`,
@@ -211,16 +228,30 @@ const shapes=[
 `<path d="M20 83 L25 119 Q27 130 38 130 H62 Q73 130 75 119 L80 83Z" fill="#a9c99a"/><path d="M25 87 L30 118 Q32 125 39 126 H44 L38 87Z" fill="#d1e4c5"/><ellipse cx="50" cy="83" rx="30" ry="8" fill="#89aa7c"/><ellipse cx="50" cy="83" rx="26" ry="5" fill="#e2efda"/>`,
 '', '',
 ...[[43,82,7,'#91b3cc','#6d94b0'],[48,76,8,'#dca8b3','#bd8593'],[53,88,7,'#45494e','#292d32'],[46,87,9,'#a5bd96','#809b70'],[50,80,6,'#e5d3aa','#c6b38b']].map(([w,h,r,c,d],j)=>{let x=50-w/2,y=132-h;let lenses=[[[0,0]],[[0,0],[10,0]],[[0,0],[0,10]],[[0,0],[0,10],[0,20]],[[0,0],[10,0],[0,10]]][j];return `<rect x="${x+2}" y="${y+2}" width="${w}" height="${h}" rx="${r}" fill="${d}" stroke="none"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="none"/><rect x="${x+4}" y="${y+4}" width="${j===1||j===4?25:15}" height="${j===2?26:j===3?36:15}" rx="5" fill="${d}" opacity=".65" stroke="none"/>${lenses.map(([dx,dy])=>`<circle cx="${x+11+dx}" cy="${y+11+dy}" r="4" fill="#303840" stroke="none"/><circle cx="${x+10+dx}" cy="${y+10+dy}" r="1.2" fill="#91a7b9" stroke="none"/>`).join('')}<rect x="${x+w}" y="${y+25}" width="2" height="10" rx="1" fill="${d}" stroke="none"/></svg>`.replace('</svg>','')})];
-return `<svg viewBox="0 0 100 145" aria-hidden="true" stroke-width="1.3" stroke-linejoin="round">${shapes[t*5+i]}</svg>`;}
+return `<svg viewBox="0 0 100 145" aria-hidden="true" stroke-width="1.3" stroke-linejoin="round">${t<4 ? shapes[t*5+i] : personalItems[t-4][i]}</svg>`;}
 function confetti(){document.querySelectorAll('.party-confetti').forEach(e=>e.remove());const box=document.createElement('div');box.className='party-confetti';box.setAttribute('aria-hidden','true');for(let i=0;i<100;i++){const el=document.createElement('i');el.style.cssText=`--x:${Math.random()*100}%;--w:${6+Math.random()*8}px;--c:${['#ef9ca9','#f3cf76','#8fc6dc','#a6c78e','#c4a8df'][i%5]};--d:${2.2+Math.random()*1.5}s;--delay:${Math.random()*.25}s;--dx:${Math.cos(i*2.39996)*(15+Math.random()*43)}vw;--dy:${Math.sin(i*2.39996)*(12+Math.random()*35)}vh;--spin:${Math.random()*1440-720}deg`;box.appendChild(el)}document.body.appendChild(box);setTimeout(()=>box.remove(),4200)}
-const patterns=[[0,1,2,0],[0,2,1,1],[1,0,2,1],[1,2,0,2],[2,0,1,2],[2,1,0,0]];let role='',chosen=[],targets=[],category=0,held=null,score=0,candidates=[],locked=false,roundToken=0;function resetA(){roundToken++;score=0;category=0;held=null;candidates=patterns.slice();locked=false;$('answerMark').hidden=true;$('retryPopup').hidden=true;render()}function judge(i){if(locked)return;locked=true;held=i;const next=candidates.filter(p=>p[category]===i);const ok=next.length>0;if(ok){candidates=next;score++}render();$('answerMark').textContent='×';$('answerMark').hidden=ok;const token=roundToken;setTimeout(()=>{if(token!==roundToken||role!=='A')return;$('answerMark').hidden=true;if(!ok){$('retryPopup').hidden=false;return}if(score===4){confetti();return}category++;held=null;locked=false;render()},850)}const targetNames=['しょうゆ','しお','Aさんのコップ','Aさんのスマホ'];function rows(){return names.map((group,t)=>role==='A'&&t!==category?'':`<div class="season-row">${group.slice(0,3).map((name,i)=>`<button type="button"${role==='B'?' disabled':''} data-t="${t}" data-i="${i}" class="${role==='A'&&held===i?'taken':''}" aria-label="${role==='B'&&targets[t]===i?targetNames[t]:`アイテム ${t+1}-${i+1}`}">${bottle(t,i)}<span class="item-label">${role==='B'&&targets[t]===i?targetNames[t]:""}</span></button>`).join('')}</div>`).join('')}
+const patterns=[
+  [0,1,2,0,2,1], [0,2,1,1,0,2], [1,0,2,1,2,0],
+  [1,2,0,2,1,0], [2,0,1,2,0,1], [2,1,0,0,1,2]
+];
+let role='',chosen=[],targets=[],category=0,held=null,score=0,candidates=[],locked=false,roundToken=0;function resetA(){roundToken++;score=0;category=0;held=null;candidates=patterns.slice();locked=false;$('answerMark').hidden=true;$('retryPopup').hidden=true;render()}function judge(i){if(locked)return;locked=true;held=i;const next=candidates.filter(p=>p[category]===i);const ok=next.length>0;if(ok){candidates=next;score++}render();$('answerMark').textContent='×';$('answerMark').hidden=ok;const token=roundToken;setTimeout(()=>{if(token!==roundToken||role!=='A')return;$('answerMark').hidden=true;if(!ok){$('retryPopup').hidden=false;return}if(score===targetNames.length){confetti();return}category++;held=null;locked=false;render()},850)}
+function rows(){
+  if(role==='B'){
+    return targetNames.map((name,t)=>`<div class="season-row">
+      <div>${bottle(t,targets[t])}<span class="item-label" lang="${t>=4?'zh-CN':'ja'}">${name}</span></div>
+    </div>`).join('');
+  }
+  return '<div class="season-row">'+[0,1,2].map(i=>
+    `<button type="button" data-i="${i}" class="${held===i?'taken':''}" aria-label="アイテム ${category+1}-${i+1}">${bottle(category,i)}</button>`
+  ).join('')+'</div>';
+}
 function render(){
   const description = $('gameDesc');
   $('requestPhrase').hidden = role !== 'B';
   description.textContent = role === 'A'
     ? 'Bさん请你帮忙时，边给对方看屏幕，边提问。把对方要的东西拖到手上吧！'
     : '请Aさん帮你拿下面的东西吧！';
-  $('steps').textContent=role==='A'?score+'/4':''; $('drawerActivity').classList.toggle('a-mode',role==='A');$('handZone').hidden=role!=='A';$('seasonings').innerHTML=rows();if(role==='A')$('seasonings').querySelectorAll('svg').forEach(svg=>{const r=svg.getBBox();if(r.height)svg.setAttribute('viewBox',`0 ${r.y+r.height/2-72.5} 100 145`)});$('heldItem').innerHTML=held===null?'':bottle(category,held);if(role==='A')$('seasonings').querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',e=>{if(e.button!==0||locked)return;e.preventDefault();const i=+b.dataset.i;const ghost=document.createElement('div');ghost.className='drag-ghost';ghost.innerHTML=bottle(category,i);document.body.append(ghost);b.setPointerCapture(e.pointerId);b.style.opacity='.25';const zone=$('handZone');function move(ev){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';const r=zone.getBoundingClientRect();zone.classList.toggle('over',ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)}function end(ev){const ok=ev.type==='pointerup'&&zone.classList.contains('over');ghost.remove();zone.classList.remove('over');b.style.opacity='';b.removeEventListener('pointermove',move);b.removeEventListener('pointerup',end);b.removeEventListener('pointercancel',end);if(ok)judge(i)}b.addEventListener('pointermove',move);b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);move(e)}));}
+  $('steps').textContent=role==='A'?score+'/'+targetNames.length:''; $('drawerActivity').classList.toggle('a-mode',role==='A');$('handZone').hidden=role!=='A';$('seasonings').innerHTML=rows();if(role==='A')$('seasonings').querySelectorAll('svg').forEach(svg=>{const r=svg.getBBox();if(r.height)svg.setAttribute('viewBox',`0 ${r.y+r.height/2-72.5} 100 145`)});$('heldItem').innerHTML=held===null?'':bottle(category,held);if(role==='A')$('seasonings').querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',e=>{if(e.button!==0||locked)return;e.preventDefault();const i=+b.dataset.i;const ghost=document.createElement('div');ghost.className='drag-ghost';ghost.innerHTML=bottle(category,i);document.body.append(ghost);b.setPointerCapture(e.pointerId);b.style.opacity='.25';const zone=$('handZone');function move(ev){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';const r=zone.getBoundingClientRect();zone.classList.toggle('over',ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)}function end(ev){const ok=ev.type==='pointerup'&&zone.classList.contains('over');ghost.remove();zone.classList.remove('over');b.style.opacity='';b.removeEventListener('pointermove',move);b.removeEventListener('pointerup',end);b.removeEventListener('pointercancel',end);if(ok)judge(i)}b.addEventListener('pointermove',move);b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);move(e)}));}
 const buttons=[...document.querySelectorAll('#rolePicker button')];buttons.forEach((b,i)=>b.onclick=()=>{role=i?'B':'A';chosen=[];held=null;category=0;if(role==='B'){targets=patterns[Math.floor(Math.random()*patterns.length)];}$('rolePicker').hidden=true;$('drawerActivity').hidden=false;$('restart').parentElement.hidden=true;if(role==='A')resetA();else render()});$('retryConfirm').onclick=resetA;
 function returnToRoles() {
   roundToken++;
@@ -246,6 +277,6 @@ returnDialog.querySelector('[value="yes"]').onclick = () => {
 };
 returnDialog.querySelector('[value="no"]').onclick = () => returnDialog.close();
 $('changeRole').onclick = askReturnToRoles;
-$('restart').onclick=()=>{chosen=[];held=null;category=Math.floor(Math.random()*4);render()};
+$('restart').onclick=()=>{chosen=[];held=null;category=Math.floor(Math.random()*targetNames.length);render()};
 $('previewItems').innerHTML = [0, 1, 2].map(index => bottle(0, index)).join('');
 </script></html>
