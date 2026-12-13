@@ -56,6 +56,13 @@ section:not(:first-of-type) .results label{font-size:0;gap:0}
 .lv3 .results{justify-self:start}
 .lv3 section>span:not(.sentence){grid-column:2;text-align:center;margin:0}
 @media(max-width:480px){.levels button{padding-inline:9px}.topbar{flex-wrap:wrap}}
+#levelNotice{
+ position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10000;
+ width:max-content;max-width:88vw;box-sizing:border-box;padding:1em 1.4em;
+ background:#fff;color:#23533a;border:2px solid #37b797;border-radius:18px;
+ box-shadow:0 8px 32px #1233;text-align:center;font:bold clamp(18px,4vw,26px)/1.6 system-ui;
+ pointer-events:none;
+}
 </style><main class="lv1"><div class="instructions" lang="zh-CN"><span class="role">A（朗读方）：</span><span>请读出下面的句子，向B提出请求。</span><span class="role">B（听力方）：</span><span>请关闭手机屏幕，听A的请求。即使只听懂了一部分，也试着根据听懂的内容推测意思，用动作表达出来吧！日语比较好的同学先担任B吧。</span><span style="grid-column:1 / -1;justify-self:stretch;text-align:center">（练到会为止吧！重要的不是成功，而是反复练习！）</span></div><div class="topbar"><div class="heart-wrap"><div class="hearts" role="img" aria-label="残り3個"><div class="heart"><span class="heart-icon">❤️</span></div><div class="heart"><span class="heart-icon">❤️</span></div><div class="heart"><span class="heart-icon">❤️</span></div></div></div><nav class="levels" aria-label="レベル"><button type="button" aria-pressed="true" onclick="setLevel(1)">Lv1</button><button type="button" aria-pressed="false" onclick="setLevel(2)">Lv2</button><button type="button" aria-pressed="false" onclick="setLevel(3)">Lv3</button></nav></div><div class="tasks"><section><div class="results" lang="zh-CN"><label><input class="task-check" type="checkbox">请求成功</label><label><input class="task-check" type="checkbox">失败</label></div><span>🥬🚿</span><span class="sentence">やさいを  <b class="verb" data-base="あらう">あらって</b> ください！</span></section><section><div class="results" lang="zh-CN"><label><input class="task-check" type="checkbox">请求成功</label><label><input class="task-check" type="checkbox">失败</label></div><span style="white-space:nowrap"><span class="chop">🥬<span>🔪</span></span><span class="salad-arrow">➜</span>🥗</span><span class="sentence">サラダを  <b class="verb" data-base="つくる">つくって</b> ください！</span></section><section><div class="results" lang="zh-CN"><label><input class="task-check" type="checkbox">请求成功</label><label><input class="task-check" type="checkbox">失败</label></div><span class="help-icon"><small lang="en">help</small><svg role="img" aria-label="二人で重い箱を持つ" color="#3986ce" width="2.45em" height="1.55em" viewBox="0 0 98 62">
 <ellipse cx="49" cy="58" rx="45" ry="3" fill="#e1e5e9"/>
 <g id="carrier" stroke-linecap="round" stroke-linejoin="round">
@@ -78,12 +85,33 @@ section:not(:first-of-type) .results label{font-size:0;gap:0}
 <ellipse cx="29" cy="20" rx="27" ry="15" fill="#fff" stroke="#96abba" stroke-width="1.5"/>
 <ellipse cx="29" cy="20" rx="19" ry="10" fill="#e1ebf2" stroke="#bccdd9"/>
 <ellipse cx="29" cy="21.5" rx="17" ry="8" fill="#fafcff"/>
-</svg></span><span class="sentence">おさらを  <b class="verb" data-base="とる">とって</b> ください！</span></section><section><div class="results" lang="zh-CN"><label><input class="task-check" type="checkbox">请求成功</label><label><input class="task-check" type="checkbox">失败</label></div><span style="white-space:nowrap">🫴<svg viewBox="0 0 84 66" width="1.65em" height="1.3em" style="vertical-align:-0.23em" role="img" aria-label="開いた冷蔵庫の中にジュース"><rect x="3" y="3" width="43" height="59" rx="5" fill="#c9dce8" stroke="#607d94" stroke-width="2"/><rect x="8" y="8" width="33" height="48" rx="2" fill="#f3fbff" stroke="#92adbf"/><path d="M9 23h31M9 43h31" stroke="#92adbf" stroke-width="2"/><rect x="12" y="12" width="25" height="7" rx="2" fill="#dbeaf2"/><text x="24" y="41" font-size="18" text-anchor="middle">🧃</text><path d="M46 8L77 3Q80 3 80 7V58Q80 62 77 62L46 57Z" fill="#dce9f2" stroke="#607d94" stroke-width="2" stroke-linejoin="round"/><path d="M51 13L74 9V55L51 52Z" fill="#f3fbff" stroke="#92adbf"/><path d="M52 30L73 28V36L52 38ZM52 45L73 45V53L52 52Z" fill="#b8d0df" stroke="#92adbf"/><path d="M44 13h4m-4 39h4M10 62v2m28-2v2" stroke="#607d94" stroke-width="3"/></svg></span><span class="sentence"><small class="level-prefix" style="font:inherit">れいぞうこから  </small>ジュースを  <b class="verb" data-base="とる">とって</b> ください！</span></section></div></main><dialog id="confirmLv" lang="zh-CN"><p>你已经掌握 Lv1 的内容了吗？</p><div class="confirm-actions"><button onclick="const dialog=this.closest('dialog');dialog.close();applyLevel(Number(dialog.dataset.level))">是的</button><button onclick="this.closest('dialog').close()">还没有</button></div></dialog><script>let currentLevel=1;let lives=3;let shuffleTimer=null;function celebrate(){
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+</svg></span><span class="sentence">おさらを  <b class="verb" data-base="とる">とって</b> ください！</span></section><section><div class="results" lang="zh-CN"><label><input class="task-check" type="checkbox">请求成功</label><label><input class="task-check" type="checkbox">失败</label></div><span style="white-space:nowrap">🫴<svg viewBox="0 0 84 66" width="1.65em" height="1.3em" style="vertical-align:-0.23em" role="img" aria-label="開いた冷蔵庫の中にジュース"><rect x="3" y="3" width="43" height="59" rx="5" fill="#c9dce8" stroke="#607d94" stroke-width="2"/><rect x="8" y="8" width="33" height="48" rx="2" fill="#f3fbff" stroke="#92adbf"/><path d="M9 23h31M9 43h31" stroke="#92adbf" stroke-width="2"/><rect x="12" y="12" width="25" height="7" rx="2" fill="#dbeaf2"/><text x="24" y="41" font-size="18" text-anchor="middle">🧃</text><path d="M46 8L77 3Q80 3 80 7V58Q80 62 77 62L46 57Z" fill="#dce9f2" stroke="#607d94" stroke-width="2" stroke-linejoin="round"/><path d="M51 13L74 9V55L51 52Z" fill="#f3fbff" stroke="#92adbf"/><path d="M52 30L73 28V36L52 38ZM52 45L73 45V53L52 52Z" fill="#b8d0df" stroke="#92adbf"/><path d="M44 13h4m-4 39h4M10 62v2m28-2v2" stroke="#607d94" stroke-width="3"/></svg></span><span class="sentence"><small class="level-prefix" style="font:inherit">れいぞうこから  </small>ジュースを  <b class="verb" data-base="とる">とって</b> ください！</span></section></div></main><dialog id="confirmLv" lang="zh-CN"><p>你已经掌握 Lv1 的内容了吗？</p><div class="confirm-actions"><button onclick="const dialog=this.closest('dialog');dialog.close();applyLevel(Number(dialog.dataset.level))">是的</button><button onclick="this.closest('dialog').close()">还没有</button></div></dialog>
+<div id="levelNotice" role="status" lang="zh-CN" hidden></div>
+<script>let currentLevel=1;let lives=3;let shuffleTimer=null;
+const notice=document.getElementById('levelNotice');
+const completed=new Set();
+let noticeTimer,confetti;
+function isComplete(level){
+ if(completed.has(level))return true;
+ try{return localStorage.getItem('party.completed.'+level)==='1'}
+ catch{return false}
+}
+function clearCelebration(){
+ clearTimeout(noticeTimer);
+ notice.hidden=true;
+ confetti?.remove();
+ confetti=null;
+}
+function celebrate(){
+ clearCelebration();
+ completed.add(currentLevel);
+ try{localStorage.setItem('party.completed.'+currentLevel,'1')}catch{/* Keep session progress. */}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return showNotice();
  const colors=['#ef5467','#ffbf32','#37b797','#579cff','#ac73ea'];
  const layer=document.createElement('div');
  layer.setAttribute('aria-hidden','true');
  layer.style.cssText='position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999';
+ confetti=layer;
  document.body.append(layer);
  for(let i=0;i<100;i++){
   const piece=document.createElement('div');
@@ -94,7 +122,13 @@ section:not(:first-of-type) .results label{font-size:0;gap:0}
    {transform:`translate(${Math.random()*30-15}vw,110vh) rotate(${360+Math.random()*720}deg) rotateX(720deg)`}
   ],{duration:1500+Math.random()*900,delay:Math.random()*500,easing:'ease-in'});
  }
- setTimeout(()=>layer.remove(),3000);
+ noticeTimer=setTimeout(showNotice,3000);
+}
+function showNotice(){
+ clearCelebration();
+ notice.textContent=currentLevel===3?'恭喜你完成了最后一关！':'如果你们两个人都完成了，就一起进入下一关吧！';
+ notice.hidden=false;
+ noticeTimer=setTimeout(clearCelebration,2000);
 }
 const resultTimers=new Map();
 function scheduleLock(group){
@@ -145,11 +179,12 @@ function changeLives(delta){
  renderHearts();
 }
 function shuffleTasks(){
+ clearCelebration();
  resultTimers.forEach(timer=>clearTimeout(timer));
  resultTimers.clear();
  const main=document.querySelector("main");const rows=[...main.querySelectorAll("section")];const original=rows.slice();for(let i=rows.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rows[i],rows[j]]=[rows[j],rows[i]]}const help=rows.find(r=>r.querySelector('[data-base="てつだう"]'));rows.splice(rows.indexOf(help),1);rows.splice(3+Math.floor(Math.random()*(rows.length-2)),0,help);if(rows.every((r,i)=>r===original[i]))[rows[0],rows[1]]=[rows[1],rows[0]];for(const row of rows){row.querySelectorAll("input").forEach(c=>{c.checked=false;c.disabled=false});row.parentElement.appendChild(row)}lives=currentLevel===2?2:3;renderHearts()}function setLevel(n){
  if(n===currentLevel)return;
- if(n<currentLevel)return applyLevel(n);
+ if(n<currentLevel || isComplete(n-1))return applyLevel(n);
  const dialog=document.getElementById('confirmLv');
  dialog.dataset.level=n;
  dialog.querySelector('p').textContent=n===3?'你已经完成 Lv2 的练习了吗？':'你已经掌握 Lv1 的内容了吗？';
