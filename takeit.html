@@ -41,7 +41,8 @@
 .choice-preview {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: 84px 36px;
+  grid-template-rows: 68px 72px;
+  height: 140px;
   align-items: end;
 }
 .preview-items { display: contents; }
@@ -52,13 +53,29 @@
   text-align: center;
   animation: point-at-options 4.8s ease-in-out infinite;
 }
-.preview-pointer svg {
-  width: 34px;
-  margin: auto;
-  transform-origin: 50% 90%;
+.preview-hand {
+  position: relative;
+  left: 50%;
+  width: 40px;
+  height: 72px;
+  transform: translateX(-50%);
+}
+.preview-hand svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.preview-palm { clip-path: inset(34% 0 0); }
+/* Both layers use the same outline. Anchor the skew at the finger base. */
+.preview-finger {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 66%);
+  transform-origin: 50% 34%;
   animation: wiggle-finger .8s ease-in-out infinite;
 }
 .receive-preview {
+  width: min(110px, 84%);
   transform-origin: 82% 66%;
   animation: offer-palm 2.4s ease-in-out infinite;
 }
@@ -72,11 +89,11 @@
   50%, 68% { transform: translateX(200%); }
 }
 @keyframes wiggle-finger {
-  0%, 100% { transform: rotate(-12deg); }
-  50% { transform: rotate(12deg); }
+  0%, 100% { transform: skewX(-11deg); }
+  50% { transform: skewX(11deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .preview-pointer, .preview-pointer svg, .receive-preview { animation: none; }
+  .preview-pointer, .preview-finger, .receive-preview { animation: none; }
 }
 .role-controls { display: flex; align-items: center; gap: 12px; margin-right: auto; }
 #changeRole {
@@ -121,7 +138,6 @@ body:has(.a-mode:not([hidden])){place-items:start center}.a-mode:not([hidden]){m
 }
 #gameDesc {
   margin: 0;
-  white-space: pre-line;
   text-align: center;
   font-size: clamp(14px, 3.5vw, 16px);
   font-weight: 500;
@@ -155,6 +171,8 @@ body:has(.a-mode:not([hidden])){place-items:start center}.a-mode:not([hidden]){m
   pointer-events: none;
   -webkit-tap-highlight-color: transparent;
 }
+
+.party-confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1000}.party-confetti i{position:absolute;top:50%;left:50%;width:var(--w);height:calc(var(--w)*.65);background:var(--c);border-radius:2px;animation:party-fall var(--d) var(--delay) linear both}@keyframes party-fall{0%{transform:translate(0,0) rotate(0deg) scale(.4);opacity:1}25%{transform:translate(var(--dx),var(--dy)) rotate(calc(var(--spin)*.25)) scale(1);opacity:1}75%{opacity:1}100%{transform:translate(calc(var(--dx)*1.4),calc(var(--dy) + 65vh)) rotate(var(--spin));opacity:0}}
 </style>
 <section id="rolePicker" aria-label="役割を選ぶ">
   <div class="role-option">
@@ -165,10 +183,19 @@ body:has(.a-mode:not([hidden])){place-items:start center}.a-mode:not([hidden]){m
     <div class="role-preview choice-preview" aria-hidden="true">
       <div id="previewItems" class="preview-items"></div>
       <div class="preview-pointer">
-        <svg viewBox="0 0 40 42" fill="#ffdbbb" stroke="#a66b54" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 37v-4c-3-1-5-3-6-6l-2-4c-2-4 3-6 5-3l3 4V8a4 4 0 0 1 8 0v10c2-3 6-2 7 1 3-1 6 1 6 4v4c0 4-2 6-5 8v2Z"/>
-          <path d="M15 37h16v3H15z" fill="#a0d8bc"/>
-        </svg>
+        <div class="preview-hand">
+          <svg class="preview-palm" viewBox="0 0 120 215">
+            <defs>
+              <g id="pointing-hand-art" stroke="#a2674f" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M37 211c1-11 0-22-3-29C19 171 8 151 10 133c0-9 4-16 11-20 1-10 5-15 13-16 2-13 13-18 25-11l-7-61C50 13 54 7 61 7c7 0 10 6 12 15l11 79c15 7 23 19 24 33 1 17-11 36-21 49-4 9-3 19-1 27-16 4-33 4-49 1Z" fill="#ffc59f" stroke-width="2.1"/>
+              </g>
+            </defs>
+            <use href="#pointing-hand-art"/>
+          </svg>
+          <svg class="preview-finger" viewBox="0 0 120 215">
+            <use href="#pointing-hand-art"/>
+          </svg>
+        </div>
       </div>
     </div>
   </div>
@@ -177,10 +204,8 @@ body:has(.a-mode:not([hidden])){place-items:start center}.a-mode:not([hidden]){m
       <span id="role-b-label">Bさん</span>
       <span id="role-b-description" class="role-description" lang="zh-CN">请Aさん帮你拿东西。<br><span class="role-warning">不要让Aさん看到你的画面！</span></span>
     </button>
-    <svg class="role-preview receive-preview" viewBox="0 0 200 120" aria-hidden="true" stroke="#a66b54" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M148 66c-16-1-24-6-34-13-6-4-12-7-17-8-7-2-11 4-7 9l9 8c-13 2-25 0-37-6l-19-10c-7-3-13 3-9 9l12 11-13-6c-7-3-12 4-7 9 17 17 39 25 64 25 25 0 37-9 58-9Z" fill="#ffdbbb"/>
-      <path d="M99 62c-9 2-16 7-19 13M46 66c8 6 16 9 23 11" fill="none" stroke="#dc9d7c"/>
-      <path d="M148 64h25q4 0 4 4v19q0 4-4 4h-25q-4 0-4-4V68q0-4 4-4Z" fill="#e8b2d2"/>
+    <svg class="role-preview receive-preview" viewBox="0 0 246 116" aria-hidden="true" stroke="#a2674f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M239 47c-14-1-27-3-39-8-12-10-25-24-42-27-15-3-31 4-50 1-12-2-22-5-26 1-8 11 5 19 20 22-13 3-27 4-39 1L36 24c-9-5-17-5-22 0-8-1-12 5-9 12 9 22 35 46 63 58 33 14 67 15 91 5 11-4 22-7 35-4 13 2 25 6 38 9 6-16 9-37 7-57Z" fill="#ffc59f" stroke-width="2"/>
     </svg>
   </div>
 </section>
@@ -190,7 +215,7 @@ body:has(.a-mode:not([hidden])){place-items:start center}.a-mode:not([hidden]){m
       <path d="M22 13L11 24l11 11M12 24h26"/>
     </svg>
   </button>
-  </div><div><p id="gameDesc" lang="zh-CN"></p><p id="requestPhrase" lang="ja" hidden>…を とって ください！</p></div><div id="steps"></div><div class="restart-wrap"><button id="restart" aria-label="重选">↻</button><span class="restart-note">重选</span></div></header><div id="seasonings"></div><div id="dragArrow" aria-hidden="true"><svg viewBox="0 0 48 72"><path d="M24 8V60M9 45L24 60 39 45" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="handZone" hidden><div id="heldItem"></div><svg class="hand-art" viewBox="0 0 320 230" aria-hidden="true"><path d="M116 230 L116 188 C100 178 88 164 78 149 L43 109 C34 98 39 88 49 87 C55 86 61 90 67 96 L91 120 L85 59 C84 48 91 41 100 42 C108 43 112 49 113 58 L120 99 L121 31 C121 20 128 14 137 15 C146 15 151 22 151 32 L152 94 L162 39 C164 29 171 24 180 26 C189 28 193 35 191 45 L183 103 L197 67 C201 57 209 54 217 58 C225 62 227 70 223 80 L208 133 C203 157 192 177 179 188 L179 230 Z" fill="#f5c9a6" stroke="#b98565" stroke-width="2.5" stroke-linejoin="round"/><path d="M103 132 Q124 115 143 140 M146 143 Q169 128 187 134" fill="none" stroke="#dba584" stroke-width="2" stroke-linecap="round"/></svg></div></main>
+  </div><div><p id="gameDesc" lang="zh-CN"></p><p id="requestPhrase" lang="ja" hidden>「…を とって ください！」</p></div><div id="steps"></div><div class="restart-wrap"><button id="restart" aria-label="重选">↻</button><span class="restart-note">重选</span></div></header><div id="seasonings"></div><div id="dragArrow" aria-hidden="true"><svg viewBox="0 0 48 72"><path d="M24 8V60M9 45L24 60 39 45" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="handZone" hidden><div id="heldItem"></div><svg class="hand-art" viewBox="0 0 320 230" aria-hidden="true"><path d="M116 230 L116 188 C100 178 88 164 78 149 L43 109 C34 98 39 88 49 87 C55 86 61 90 67 96 L91 120 L85 59 C84 48 91 41 100 42 C108 43 112 49 113 58 L120 99 L121 31 C121 20 128 14 137 15 C146 15 151 22 151 32 L152 94 L162 39 C164 29 171 24 180 26 C189 28 193 35 191 45 L183 103 L197 67 C201 57 209 54 217 58 C225 62 227 70 223 80 L208 133 C203 157 192 177 179 188 L179 230 Z" fill="#f5c9a6" stroke="#b98565" stroke-width="2.5" stroke-linejoin="round"/><path d="M103 132 Q124 115 143 140 M146 143 Q169 128 187 134" fill="none" stroke="#dba584" stroke-width="2" stroke-linecap="round"/></svg></div></main>
 <dialog id="returnDialog" lang="zh-CN" aria-labelledby="returnWarning">
   <div id="returnWarning">返回后将从头开始练习，确定要返回吗？</div>
   <div>
@@ -198,7 +223,7 @@ body:has(.a-mode:not([hidden])){place-items:start center}.a-mode:not([hidden]){m
     <button type="button" value="no" autofocus>否</button>
   </div>
 </dialog>
-<div id="answerMark" hidden></div><div id="retryPopup" hidden><div><strong id="retryText">好像哪里弄错了。我们从头再来吧！</strong><br><button id="retryConfirm">OK</button></div></div><script>
+<div id="answerMark" hidden></div><div id="retryPopup" hidden><div><strong>好像哪里弄错了。我们从头再来吧！</strong><br><button id="retryConfirm">OK</button></div></div><script>
 const $=id=>document.getElementById(id);
 const names=[['しょうゆ','ソース','す','ポンず','めんつゆ'],['塩','さとう','こしょう','しちみ','ごま'],['コップ','コップ','コップ','コップ','コップ'],['スマホ','スマホ','スマホ','スマホ','スマホ']];
 const caps=['#ad4240','#d9a43e','#252c32','#b34d31','#426b58'];
@@ -222,17 +247,19 @@ const shapes=[
 '', '',
 ...[[43,82,7,'#91b3cc','#6d94b0'],[48,76,8,'#dca8b3','#bd8593'],[53,88,7,'#45494e','#292d32'],[46,87,9,'#a5bd96','#809b70'],[50,80,6,'#e5d3aa','#c6b38b']].map(([w,h,r,c,d],j)=>{let x=50-w/2,y=132-h;let lenses=[[[0,0]],[[0,0],[10,0]],[[0,0],[0,10]],[[0,0],[0,10],[0,20]],[[0,0],[10,0],[0,10]]][j];return `<rect x="${x+2}" y="${y+2}" width="${w}" height="${h}" rx="${r}" fill="${d}" stroke="none"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="none"/><rect x="${x+4}" y="${y+4}" width="${j===1||j===4?25:15}" height="${j===2?26:j===3?36:15}" rx="5" fill="${d}" opacity=".65" stroke="none"/>${lenses.map(([dx,dy])=>`<circle cx="${x+11+dx}" cy="${y+11+dy}" r="4" fill="#303840" stroke="none"/><circle cx="${x+10+dx}" cy="${y+10+dy}" r="1.2" fill="#91a7b9" stroke="none"/>`).join('')}<rect x="${x+w}" y="${y+25}" width="2" height="10" rx="1" fill="${d}" stroke="none"/></svg>`.replace('</svg>','')})];
 return `<svg viewBox="0 0 100 145" aria-hidden="true" stroke-width="1.3" stroke-linejoin="round">${shapes[t*5+i]}</svg>`;}
-const patterns=[[0,1,2,0],[0,2,1,1],[1,0,2,1],[1,2,0,2],[2,0,1,2],[2,1,0,0]];let role='',chosen=[],targets=[],category=0,held=null,score=0,candidates=[],locked=false,roundToken=0;function resetA(){roundToken++;score=0;category=0;held=null;candidates=patterns.slice();locked=false;$('answerMark').hidden=true;$('retryPopup').hidden=true;render()}function judge(i){if(locked)return;locked=true;held=i;const next=candidates.filter(p=>p[category]===i);const ok=next.length>0;if(ok){candidates=next;score++}render();$('answerMark').textContent='×';$('answerMark').hidden=ok;const token=roundToken;setTimeout(()=>{if(token!==roundToken||role!=='A')return;$('answerMark').hidden=true;if(!ok||score===4){$('retryText').textContent=ok?'4/4 全部正确！':'好像哪里弄错了。我们从头再来吧！';$('retryPopup').hidden=false;return}category++;held=null;locked=false;render()},850)}const targetNames=['しょうゆ','しお','Aさんのコップ','Aさんのスマホ'];function rows(){return names.map((group,t)=>role==='A'&&t!==category?'':`<div class="season-row">${group.slice(0,3).map((name,i)=>`<button type="button"${role==='B'?' disabled':''} data-t="${t}" data-i="${i}" class="${role==='A'&&held===i?'taken':''}" aria-label="${role==='B'&&targets[t]===i?targetNames[t]:`アイテム ${t+1}-${i+1}`}">${bottle(t,i)}<span class="item-label">${role==='B'&&targets[t]===i?targetNames[t]:""}</span></button>`).join('')}</div>`).join('')}
+function confetti(){document.querySelectorAll('.party-confetti').forEach(e=>e.remove());const box=document.createElement('div');box.className='party-confetti';box.setAttribute('aria-hidden','true');for(let i=0;i<100;i++){const el=document.createElement('i');el.style.cssText=`--x:${Math.random()*100}%;--w:${6+Math.random()*8}px;--c:${['#ef9ca9','#f3cf76','#8fc6dc','#a6c78e','#c4a8df'][i%5]};--d:${2.2+Math.random()*1.5}s;--delay:${Math.random()*.25}s;--dx:${Math.cos(i*2.39996)*(15+Math.random()*43)}vw;--dy:${Math.sin(i*2.39996)*(12+Math.random()*35)}vh;--spin:${Math.random()*1440-720}deg`;box.appendChild(el)}document.body.appendChild(box);setTimeout(()=>box.remove(),4200)}
+const patterns=[[0,1,2,0],[0,2,1,1],[1,0,2,1],[1,2,0,2],[2,0,1,2],[2,1,0,0]];let role='',chosen=[],targets=[],category=0,held=null,score=0,candidates=[],locked=false,roundToken=0;function resetA(){roundToken++;score=0;category=0;held=null;candidates=patterns.slice();locked=false;$('answerMark').hidden=true;$('retryPopup').hidden=true;render()}function judge(i){if(locked)return;locked=true;held=i;const next=candidates.filter(p=>p[category]===i);const ok=next.length>0;if(ok){candidates=next;score++}render();$('answerMark').textContent='×';$('answerMark').hidden=ok;const token=roundToken;setTimeout(()=>{if(token!==roundToken||role!=='A')return;$('answerMark').hidden=true;if(!ok){$('retryPopup').hidden=false;return}if(score===4){confetti();return}category++;held=null;locked=false;render()},850)}const targetNames=['しょうゆ','しお','Aさんのコップ','Aさんのスマホ'];function rows(){return names.map((group,t)=>role==='A'&&t!==category?'':`<div class="season-row">${group.slice(0,3).map((name,i)=>`<button type="button"${role==='B'?' disabled':''} data-t="${t}" data-i="${i}" class="${role==='A'&&held===i?'taken':''}" aria-label="${role==='B'&&targets[t]===i?targetNames[t]:`アイテム ${t+1}-${i+1}`}">${bottle(t,i)}<span class="item-label">${role==='B'&&targets[t]===i?targetNames[t]:""}</span></button>`).join('')}</div>`).join('')}
 function render(){
   const description = $('gameDesc');
   $('requestPhrase').hidden = role !== 'B';
   description.textContent = role === 'A'
-    ? 'Bさん请你帮忙时，边给对方看屏幕，边提问。\n把对方要的东西拖到手上吧！'
+    ? 'Bさん请你帮忙时，边给对方看屏幕，边提问。把对方要的东西拖到手上吧！'
     : '请Aさん帮你拿下面的东西吧！';
   $('steps').textContent=role==='A'?score+'/4':''; $('drawerActivity').classList.toggle('a-mode',role==='A');$('handZone').hidden=role!=='A';$('seasonings').innerHTML=rows();if(role==='A')$('seasonings').querySelectorAll('svg').forEach(svg=>{const r=svg.getBBox();if(r.height)svg.setAttribute('viewBox',`0 ${r.y+r.height/2-72.5} 100 145`)});$('heldItem').innerHTML=held===null?'':bottle(category,held);if(role==='A')$('seasonings').querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',e=>{if(e.button!==0||locked)return;e.preventDefault();const i=+b.dataset.i;const ghost=document.createElement('div');ghost.className='drag-ghost';ghost.innerHTML=bottle(category,i);document.body.append(ghost);b.setPointerCapture(e.pointerId);b.style.opacity='.25';const zone=$('handZone');function move(ev){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';const r=zone.getBoundingClientRect();zone.classList.toggle('over',ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)}function end(ev){const ok=ev.type==='pointerup'&&zone.classList.contains('over');ghost.remove();zone.classList.remove('over');b.style.opacity='';b.removeEventListener('pointermove',move);b.removeEventListener('pointerup',end);b.removeEventListener('pointercancel',end);if(ok)judge(i)}b.addEventListener('pointermove',move);b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);move(e)}));}
 const buttons=[...document.querySelectorAll('#rolePicker button')];buttons.forEach((b,i)=>b.onclick=()=>{role=i?'B':'A';chosen=[];held=null;category=0;if(role==='B'){targets=patterns[Math.floor(Math.random()*patterns.length)];}$('rolePicker').hidden=true;$('drawerActivity').hidden=false;$('restart').parentElement.hidden=true;if(role==='A')resetA();else render()});$('retryConfirm').onclick=resetA;
 function returnToRoles() {
   roundToken++;
+  document.querySelector('.party-confetti')?.remove();
   $('answerMark').hidden = true;
   $('retryPopup').hidden = true;
   $('drawerActivity').hidden = true;
