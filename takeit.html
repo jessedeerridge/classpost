@@ -143,6 +143,13 @@ body:has(.a-mode:not([hidden])){place-items:start center}.a-mode:not([hidden]){m
   font: 700 17px sans-serif;
 }
 #returnDialog button[value="yes"] { background: #ed6499; color: white; }
+
+#seasonings .season-row button:disabled {
+  color: inherit;
+  opacity: 1;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
 </style>
 <section id="rolePicker" aria-label="役割を選ぶ">
   <div class="role-option">
@@ -163,7 +170,7 @@ body:has(.a-mode:not([hidden])){place-items:start center}.a-mode:not([hidden]){m
   <div class="role-option">
     <button class="role-choice role-choice-b" type="button" aria-labelledby="role-b-label" aria-describedby="role-b-description">
       <span id="role-b-label">Bさん</span>
-      <span id="role-b-description" class="role-description" lang="zh-CN">请Aさん帮你拿东西。<br><span class="role-warning">不要让Aさん看到你的屏幕哦！</span></span>
+      <span id="role-b-description" class="role-description" lang="zh-CN">请Aさん帮你拿东西。<br><span class="role-warning">不要让Aさん看到你的画面！</span></span>
     </button>
     <svg class="role-preview receive-preview" viewBox="0 0 200 120" aria-hidden="true" stroke="#a66b54" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M148 66c-16-1-24-6-34-13-6-4-12-7-17-8-7-2-11 4-7 9l9 8c-13 2-25 0-37-6l-19-10c-7-3-13 3-9 9l12 11-13-6c-7-3-12 4-7 9 17 17 39 25 64 25 25 0 37-9 58-9Z" fill="#ffdbbb"/>
@@ -210,7 +217,7 @@ const shapes=[
 '', '',
 ...[[43,82,7,'#91b3cc','#6d94b0'],[48,76,8,'#dca8b3','#bd8593'],[53,88,7,'#45494e','#292d32'],[46,87,9,'#a5bd96','#809b70'],[50,80,6,'#e5d3aa','#c6b38b']].map(([w,h,r,c,d],j)=>{let x=50-w/2,y=132-h;let lenses=[[[0,0]],[[0,0],[10,0]],[[0,0],[0,10]],[[0,0],[0,10],[0,20]],[[0,0],[10,0],[0,10]]][j];return `<rect x="${x+2}" y="${y+2}" width="${w}" height="${h}" rx="${r}" fill="${d}" stroke="none"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="none"/><rect x="${x+4}" y="${y+4}" width="${j===1||j===4?25:15}" height="${j===2?26:j===3?36:15}" rx="5" fill="${d}" opacity=".65" stroke="none"/>${lenses.map(([dx,dy])=>`<circle cx="${x+11+dx}" cy="${y+11+dy}" r="4" fill="#303840" stroke="none"/><circle cx="${x+10+dx}" cy="${y+10+dy}" r="1.2" fill="#91a7b9" stroke="none"/>`).join('')}<rect x="${x+w}" y="${y+25}" width="2" height="10" rx="1" fill="${d}" stroke="none"/></svg>`.replace('</svg>','')})];
 return `<svg viewBox="0 0 100 145" aria-hidden="true" stroke-width="1.3" stroke-linejoin="round">${shapes[t*5+i]}</svg>`;}
-const patterns=[[0,1,2,0],[0,2,1,1],[1,0,2,1],[1,2,0,2],[2,0,1,2],[2,1,0,0]];let role='',chosen=[],targets=[],category=0,held=null,score=0,candidates=[],locked=false,roundToken=0;function resetA(){roundToken++;score=0;category=0;held=null;candidates=patterns.slice();locked=false;$('answerMark').hidden=true;$('retryPopup').hidden=true;render()}function judge(i){if(locked)return;locked=true;held=i;const next=candidates.filter(p=>p[category]===i);const ok=next.length>0;if(ok){candidates=next;score++}render();$('answerMark').textContent='×';$('answerMark').hidden=ok;const token=roundToken;setTimeout(()=>{if(token!==roundToken||role!=='A')return;$('answerMark').hidden=true;if(!ok||score===4){$('retryText').textContent=ok?'4/4 全部正确！':'好像哪里弄错了。我们从头再来吧！';$('retryPopup').hidden=false;return}category++;held=null;locked=false;render()},850)}const targetNames=['しょうゆ','しお','Aさんのコップ','Aさんのスマホ'];function rows(){return names.map((group,t)=>role==='A'&&t!==category?'':`<div class="season-row">${group.slice(0,3).map((name,i)=>`<button type="button" data-t="${t}" data-i="${i}" class="${role==='A'&&held===i?'taken':''}" aria-label="${role==='B'&&targets[t]===i?targetNames[t]:`アイテム ${t+1}-${i+1}`}">${bottle(t,i)}<span class="item-label">${role==='B'&&targets[t]===i?targetNames[t]:""}</span></button>`).join('')}</div>`).join('')}
+const patterns=[[0,1,2,0],[0,2,1,1],[1,0,2,1],[1,2,0,2],[2,0,1,2],[2,1,0,0]];let role='',chosen=[],targets=[],category=0,held=null,score=0,candidates=[],locked=false,roundToken=0;function resetA(){roundToken++;score=0;category=0;held=null;candidates=patterns.slice();locked=false;$('answerMark').hidden=true;$('retryPopup').hidden=true;render()}function judge(i){if(locked)return;locked=true;held=i;const next=candidates.filter(p=>p[category]===i);const ok=next.length>0;if(ok){candidates=next;score++}render();$('answerMark').textContent='×';$('answerMark').hidden=ok;const token=roundToken;setTimeout(()=>{if(token!==roundToken||role!=='A')return;$('answerMark').hidden=true;if(!ok||score===4){$('retryText').textContent=ok?'4/4 全部正确！':'好像哪里弄错了。我们从头再来吧！';$('retryPopup').hidden=false;return}category++;held=null;locked=false;render()},850)}const targetNames=['しょうゆ','しお','Aさんのコップ','Aさんのスマホ'];function rows(){return names.map((group,t)=>role==='A'&&t!==category?'':`<div class="season-row">${group.slice(0,3).map((name,i)=>`<button type="button"${role==='B'?' disabled':''} data-t="${t}" data-i="${i}" class="${role==='A'&&held===i?'taken':''}" aria-label="${role==='B'&&targets[t]===i?targetNames[t]:`アイテム ${t+1}-${i+1}`}">${bottle(t,i)}<span class="item-label">${role==='B'&&targets[t]===i?targetNames[t]:""}</span></button>`).join('')}</div>`).join('')}
 function render(){
   const description = $('gameDesc');
   description.textContent = role === 'A'
@@ -229,6 +236,10 @@ function returnToRoles() {
 
 const returnDialog = $('returnDialog');
 function askReturnToRoles() {
+  if (role === 'A') {
+    returnToRoles();
+    return;
+  }
   returnDialog.showModal();
 }
 returnDialog.querySelector('[value="yes"]').onclick = () => {
