@@ -106,7 +106,8 @@ function celebrate(){
  clearCelebration();
  completed.add(currentLevel);
  try{localStorage.setItem('party.completed.'+currentLevel,'1')}catch{/* Keep session progress. */}
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return showNotice();
+ showNotice();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const colors=['#ef5467','#ffbf32','#37b797','#579cff','#ac73ea'];
  const layer=document.createElement('div');
  layer.setAttribute('aria-hidden','true');
@@ -122,13 +123,11 @@ function celebrate(){
    {transform:`translate(${Math.random()*30-15}vw,110vh) rotate(${360+Math.random()*720}deg) rotateX(720deg)`}
   ],{duration:1500+Math.random()*900,delay:Math.random()*500,easing:'ease-in'});
  }
- noticeTimer=setTimeout(showNotice,3000);
 }
 function showNotice(){
- clearCelebration();
  notice.textContent=currentLevel===3?'恭喜你完成了最后一关！':'如果你们两个人都完成了，就一起进入下一关吧！';
  notice.hidden=false;
- noticeTimer=setTimeout(clearCelebration,2000);
+ noticeTimer=setTimeout(clearCelebration,5000);
 }
 const resultTimers=new Map();
 function scheduleLock(group){
