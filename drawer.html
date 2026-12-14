@@ -264,8 +264,8 @@
   .role-choice { min-height: 140px; padding: 8px 5px; }
   .role-description { font-size: clamp(12px, 3.4vw, 16px); }
 }
-#roleHint { margin: 12px auto; font-size: clamp(16px, 3vw, 20px); line-height: 1.6; }
-header.final-header + #roleHint { display: none; }
+#roleHint { flex: 1; min-width: 0; margin: 0 8px; font-size: clamp(14px, 3vw, 18px); line-height: 1.5; text-wrap: balance; }
+header.final-header #roleHint { display: none; }
 header.final-header .role-controls{display:none!important}
 
 .failure-scene{position:relative}.failure-scene .pointing-person{right:0;bottom:23%;width:17%;height:48%;transform:scaleX(-1);animation:person-enter .45s ease-out both}.failure-scene .pointing-head{animation:head-no .48s ease-in-out .45s 4;transform-origin:50% 90%}.failure-scene .pointing-arm{transform:rotate(75deg);width:43%}.failure-scene .pointing-hand{display:none}@keyframes person-enter{from{opacity:0;translate:35px 0}to{opacity:1;translate:0 0}}@keyframes head-no{0%,100%{transform:translateX(0) scaleX(1)}25%{transform:translateX(-14%) scaleX(.83)}75%{transform:translateX(14%) scaleX(.83)}}
@@ -324,14 +324,15 @@ header.final-header .role-controls{display:none!important}
       <path d="M22 13L11 24l11 11M12 24h26"/>
     </svg>
   </button>
-  <div id="steps"></div></div><div class="restart-wrap"><button id="restart" aria-label="重选">↻</button><span class="restart-note">重选</span></div>
+  <div id="steps"></div></div>
+  <p id="roleHint" lang="zh-CN">Bさん请你帮忙时，边给对方看屏幕，边提问，然后选择餐具吧！</p>
+  <div class="restart-wrap"><button id="restart" aria-label="重选">↻</button><span class="restart-note">重选</span></div>
   <ul id="requestList" class="request-list" aria-label="食器" hidden>
     <li><span aria-hidden="true">🥛</span> コップ</li>
     <li><span class="request-plate" aria-hidden="true"></span> おさら</li>
     <li><span id="requestFork" aria-hidden="true"></span> フォーク (fork)</li>
   </ul>
 </header>
-<p id="roleHint" lang="zh-CN">Bさん请你帮忙时，边给对方看屏幕，边提问，然后选择餐具吧！</p>
 <div id="cabinet" class="cabinet"><div id="upper" class="cabinet-tier"></div><div class="choices" id="choices"></div><div id="lower" class="cabinet-tier"></div></div></main>
 <dialog id="returnDialog" lang="zh-CN" aria-labelledby="returnWarning">
   <div id="returnWarning">返回后将从头开始练习，确定要返回吗？</div>
