@@ -222,6 +222,7 @@
   height: 43%;
   transform: scaleX(-1);
 }
+#requestPhrase { margin: 12px 0 0; font-size: clamp(13px, 4vw, 20px); font-weight: 700; word-break: keep-all; }
 .request-list {
   margin: 0 0 0 auto;
   padding: 6px 12px;
@@ -333,6 +334,7 @@ header.final-header .role-controls{display:none!important}
     <li><span id="requestFork" aria-hidden="true"></span> フォーク (fork)</li>
   </ul>
 </header>
+<p id="requestPhrase" lang="ja" hidden>「…を テーブルに おいて ください！」</p>
 <div id="cabinet" class="cabinet"><div id="upper" class="cabinet-tier"></div><div class="choices" id="choices"></div><div id="lower" class="cabinet-tier"></div></div></main>
 <dialog id="returnDialog" lang="zh-CN" aria-labelledby="returnWarning">
   <div id="returnWarning">返回后将从头开始练习，确定要返回吗？</div>
@@ -399,6 +401,7 @@ roleButtons.forEach(button => {
     resetActivity();
     const isRoleB = button.classList.contains('role-choice-b');
     $('requestList').hidden = !isRoleB;
+    document.getElementById("requestPhrase").hidden = !isRoleB;
     if (isRoleB) {
       const pattern = correctPatterns[Math.floor(Math.random()*correctPatterns.length)];
       selected = pattern.slice(0,3);
