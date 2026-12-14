@@ -222,7 +222,6 @@
   height: 43%;
   transform: scaleX(-1);
 }
-#requestPhrase { margin: 0 0 12px; font-size: clamp(13px, 4vw, 20px); font-weight: 700; word-break: keep-all; }
 .request-list {
   margin: 0 0 0 auto;
   padding: 6px 12px;
@@ -320,7 +319,6 @@ header.final-header .role-controls{display:none!important}
   </div>
 </section>
 <main id="drawerActivity" hidden>
-<p id="requestPhrase" lang="ja" hidden>「テーブルに …を おいて ください！」</p>
 <header><div class="role-controls">
   <button id="changeRole" type="button" aria-label="役割選択に戻る" title="役割選択に戻る">
     <svg aria-hidden="true" width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
@@ -402,7 +400,6 @@ roleButtons.forEach(button => {
     resetActivity();
     const isRoleB = button.classList.contains('role-choice-b');
     $('requestList').hidden = !isRoleB;
-    document.getElementById("requestPhrase").hidden = !isRoleB;
     if (isRoleB) {
       const pattern = correctPatterns[Math.floor(Math.random()*correctPatterns.length)];
       selected = pattern.slice(0,3);
