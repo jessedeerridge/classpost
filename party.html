@@ -25,7 +25,6 @@ section>span:has(>.placing-hand){padding-top:clamp(0px,5vw - 20px,.7em);line-hei
 section:not(:first-of-type) .results label{font-size:0;gap:0}
 .results label::before{content:"";grid-row:1}
 .results label:last-child input{color:#ce2929}
-.results input:disabled{opacity:1}
 .results .task-check{grid-row:2;font-size:clamp(28px,3.8vw,38px);width:1em;height:1em;border-color:currentColor;color:#16803c}
 .results label:last-child input:checked{background:#ce2929}
 .results label:last-child input:checked::after{
@@ -38,7 +37,6 @@ section:not(:first-of-type) .results label{font-size:0;gap:0}
 
  .results{gap:5px}
 }
-.results label:has(:disabled),.results input:disabled{cursor:default}
 
 .tasks{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:12px;margin-block:12px}
 .tasks section{margin:0;min-width:0}
@@ -127,16 +125,6 @@ function showNotice(){
  notice.hidden=false;
  noticeTimer=setTimeout(clearCelebration,5000);
 }
-const resultTimers=new Map();
-function scheduleLock(group){
- clearTimeout(resultTimers.get(group));
- resultTimers.delete(group);
- if(!group.querySelector(':checked'))return;
- resultTimers.set(group,setTimeout(()=>{
-  group.querySelectorAll('input').forEach(input=>input.disabled=true);
-  resultTimers.delete(group);
- },1000));
-}
 document.addEventListener("change",e=>{
  if(!e.target.matches(".task-check"))return;
  const group=e.target.closest('.results');
@@ -146,9 +134,8 @@ document.addEventListener("change",e=>{
  if(!lives && failure===e.target && failure.checked){failure.checked=false;return;}
  const wasFailed=failure===e.target ? !failure.checked : failure.checked;
  other.checked=false;
- scheduleLock(group);
  if(failure.checked!==wasFailed)changeLives(failure.checked ? -1 : 1);
- if(!lives)return;
+ if(!lives || !e.target.checked){clearCelebration();return;}
  if(newlyAnswered && [...document.querySelectorAll('.results')].every(g=>g.querySelector(':checked')))celebrate();
 });
 function renderHearts(){
@@ -177,9 +164,7 @@ function changeLives(delta){
 }
 function shuffleTasks(){
  clearCelebration();
- resultTimers.forEach(timer=>clearTimeout(timer));
- resultTimers.clear();
- const main=document.querySelector("main");const rows=[...main.querySelectorAll("section")];const original=rows.slice();for(let i=rows.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rows[i],rows[j]]=[rows[j],rows[i]]}const help=rows.find(r=>r.querySelector('[data-base="てつだう"]'));rows.splice(rows.indexOf(help),1);rows.splice(3+Math.floor(Math.random()*(rows.length-2)),0,help);if(rows.every((r,i)=>r===original[i]))[rows[0],rows[1]]=[rows[1],rows[0]];for(const row of rows){row.querySelectorAll("input").forEach(c=>{c.checked=false;c.disabled=false});row.parentElement.appendChild(row)}lives=currentLevel===2?2:3;renderHearts()}function setLevel(n){
+ const main=document.querySelector("main");const rows=[...main.querySelectorAll("section")];const original=rows.slice();for(let i=rows.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rows[i],rows[j]]=[rows[j],rows[i]]}const help=rows.find(r=>r.querySelector('[data-base="てつだう"]'));rows.splice(rows.indexOf(help),1);rows.splice(3+Math.floor(Math.random()*(rows.length-2)),0,help);if(rows.every((r,i)=>r===original[i]))[rows[0],rows[1]]=[rows[1],rows[0]];for(const row of rows){row.querySelectorAll("input").forEach(c=>{c.checked=false});row.parentElement.appendChild(row)}lives=currentLevel===2?2:3;renderHearts()}function setLevel(n){
  if(n===currentLevel)return;
  if(n<currentLevel || isComplete(n-1))return applyLevel(n);
  const dialog=document.getElementById('confirmLv');
