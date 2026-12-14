@@ -222,7 +222,7 @@
   height: 43%;
   transform: scaleX(-1);
 }
-#requestPhrase { margin: 12px 0 0; font-size: clamp(13px, 4vw, 20px); font-weight: 700; word-break: keep-all; }
+#requestPhrase { margin: 0 0 12px; font-size: clamp(13px, 4vw, 20px); font-weight: 700; word-break: keep-all; }
 .request-list {
   margin: 0 0 0 auto;
   padding: 6px 12px;
@@ -319,7 +319,9 @@ header.final-header .role-controls{display:none!important}
     <div id="tablePreview" class="role-preview" aria-hidden="true" inert></div>
   </div>
 </section>
-<main id="drawerActivity" hidden><header><div class="role-controls">
+<main id="drawerActivity" hidden>
+<p id="requestPhrase" lang="ja" hidden>「テーブルに …を おいて ください！」</p>
+<header><div class="role-controls">
   <button id="changeRole" type="button" aria-label="役割選択に戻る" title="役割選択に戻る">
     <svg aria-hidden="true" width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
       <path d="M22 13L11 24l11 11M12 24h26"/>
@@ -334,7 +336,6 @@ header.final-header .role-controls{display:none!important}
     <li><span id="requestFork" aria-hidden="true"></span> フォーク (fork)</li>
   </ul>
 </header>
-<p id="requestPhrase" lang="ja" hidden>「テーブルに …を おいて ください！」</p>
 <div id="cabinet" class="cabinet"><div id="upper" class="cabinet-tier"></div><div class="choices" id="choices"></div><div id="lower" class="cabinet-tier"></div></div></main>
 <dialog id="returnDialog" lang="zh-CN" aria-labelledby="returnWarning">
   <div id="returnWarning">返回后将从头开始练习，确定要返回吗？</div>
