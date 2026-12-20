@@ -1,0 +1,465 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>みんな、何をしていますか？</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;font-family:'Noto Sans JP','Yu Gothic',sans-serif;color:#27334a}.app{max-width:1500px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}h1{font-size:clamp(19px,2.5vw,29px);margin:0;font-weight:800}.controls{display:flex;gap:9px}.btn{border:0;border-radius:12px;padding:11px 15px;background:#fff;color:#34435c;box-shadow:0 2px 8px #14274314;cursor:pointer;font-weight:700}.btn:hover{background:#edf3ff}.stage{position:relative;height:min(940px,88vh);min-height:740px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 36px #17243b14;border:1px solid #e9edf5}.person{position:absolute;width:300px;height:365px;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;transition:left .3s,top .3s;outline-offset:2px}.person.interactive:hover .figure{transform:translateY(-4px)}.person:focus-visible{outline:3px solid #558be4;border-radius:16px}.sleep-bubble{transform-box:fill-box;transform-origin:center;animation:sleepPuff 1.8s ease-in-out infinite alternate}@keyframes sleepPuff{from{transform:scale(.75)}to{transform:scale(1.2)}}.figure{display:block;width:100%;height:365px;transition:transform .2s}.tag{display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:5px 13px;background:white;border:1px solid #dce3ef;border-radius:999px;font-size:15px;font-weight:800;box-shadow:0 3px 8px #0000000c}.action{position:absolute;bottom:0;left:50%;transform:translate(-50%,100%);font-size:12px;color:#67738a;white-space:nowrap}.legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.chip{background:#fff;border:1px solid #e1e6ef;border-radius:9px;padding:7px 10px;font-size:12px;color:#607088}.chip:first-child{font-weight:bold;color:#27334a}@media(max-width:720px){.app{padding:12px}.stage{min-height:540px;height:72vh}.person{width:185px;height:240px}.figure{height:240px}.tag{font-size:12px;padding:4px 10px}.btn{padding:9px 10px;font-size:12px}.action{font-size:10px}}
+[hidden]{display:none!important}#partyA{position:absolute;inset:0;width:100%;height:100%;border:0;background:white;z-index:10}#roundBar{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px}#nextPattern{padding:10px 16px;border:0;border-radius:12px;background:#dfeafb;cursor:pointer;font-weight:700}#confettiLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:100}.confettiPiece{position:absolute;top:-25px;width:11px;height:17px;animation:fall 2.6s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:0}}.person:has(.verb-tag){display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}.person:has(.verb-tag) .figure{min-height:0}.verb-ending{color:#a6afbd}
+.verb-tag[aria-hidden]{visibility:hidden}.verb-tag{flex:none;z-index:8;background:#f4f5f7;border:0;border-radius:7px;padding:4px 10px;font-size:17px;font-weight:500;white-space:nowrap;color:#7a8493;box-shadow:none;pointer-events:none}@media(max-width:720px){.verb-tag{font-size:14px;padding:3px 7px}}
+/* Party venue without a false wall/floor horizon. Each figure's own contact shadow anchors its feet. */
+.stage{background:linear-gradient(180deg,#fff8ed 0%,#fffaf2 55%,#f9f1e6 100%);isolation:isolate}
+.stage::before{content:none}
+.party-decor{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.party-decor svg{width:100%;height:100%;display:block}
+.stage .person{z-index:2;max-width:32%;max-height:48%}.stage .figure{max-height:100%}
+@media(max-width:720px){.party-decor svg{min-width:700px;position:absolute;left:50%;transform:translateX(-50%)}}
+#choiceMenu {
+  width: min(668px, 94%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items:start;
+  gap: 18px;
+}
+#choiceMenu[hidden] { display: none; }
+.role-choice {
+  min-height: 225px;
+  width: 100%;
+  border: 3px solid #c9e2ef;
+  border-radius: 20px;
+  background: #f5fbff;
+  color: #244b68;
+  font-size: clamp(28px, 6vw, 42px);
+  font-weight: 700;
+  touch-action: manipulation;
+}
+.role-option:first-child .role-choice{position:relative}
+.role-choice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.role-description {
+  display: block;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.role-warning {
+  color: #a72955;
+  font-weight: 700;
+}
+.role-choice:hover { background: #e7f6ff; }
+.role-choice-b { background: #fff4fa; border-color: #f3c7dd; }
+.role-choice-b:hover { background: #eee6ff; }
+.role-option { position: relative; min-width: 0; }
+
+#backButton {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 8px;
+  border-radius: 50%;
+  background: #ff86b4;
+  color: #fff;
+  box-shadow: 0 3px 9px #b94e7b45;
+}
+#backButton:hover { background: #f46b9e; }
+#backButton:focus-visible { outline: 3px solid #a72966; outline-offset: 3px; }
+@media (max-width: 560px) {
+  #choiceMenu { width: min(450px, 94%); gap: 10px; }
+  .role-choice { min-height: 140px; padding: 8px 5px; }
+  .role-description { font-size: clamp(12px, 3.4vw, 16px); }
+}
+.a-instruction { flex: 1; min-width: 0; margin: 0 8px; font-size: clamp(14px, 3vw, 18px); line-height: 1.5; text-wrap: balance; }
+#returnDialog {
+  max-width: 90vw;
+  border: 2px solid #f3a0bf;
+  border-radius: 18px;
+  padding: 24px;
+  background: white;
+  color: #333;
+  box-shadow: 0 8px 32px #0003;
+  text-align: center;
+  font: 700 18px sans-serif;
+}
+#returnDialog button {
+  margin: 20px 8px 0;
+  padding: 9px 28px;
+  border-radius: 12px;
+  background: #f3e7ed;
+  font: 700 17px sans-serif;
+}
+#returnDialog button[value="yes"] { background: #ed6499; color: white; }
+
+body:has(#choiceMenu:not([hidden])){background:#f2edf5}
+.app:has(#choiceMenu:not([hidden])){display:grid;place-items:center;min-height:100dvh;padding:0}
+#choiceMenu,.outside-nav{font-family:system-ui,sans-serif;color:#51483e}
+#choiceMenu button,#returnDialog button,#backButton{font-family:inherit;cursor:pointer}
+#returnDialog button,#backButton{border:0;color:inherit}
+#backButton{flex:none;color:white}
+.role-choice{align-self:stretch}
+.role-option{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:12px;align-self:stretch}
+#previewB{position:relative}
+#previewB .diner{display:block;width:66.6667%}
+#previewB .pointer{position:absolute;width:46%;right:2%;bottom:5%}
+.outside-nav{font-family:system-ui,sans-serif;color:#51483e}
+#choiceMenu button,#returnDialog button,#backButton{font-family:inherit;cursor:pointer}
+#returnDialog button,#backButton{border:0;color:inherit}
+#backButton{flex:none;color:white}
+.role-choice{align-self:stretch}
+.role-option{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:12px;align-self:stretch}
+.role-preview{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-radius:12px;background:#fff8ed;overflow:hidden}
+#previewB{grid-template-columns: 66.6667%;justify-content:center}
+.role-preview svg{display:block;width:100%}
+.outside-nav{display:flex;align-items:center;text-align:center;margin-bottom:12px}
+.jp-phrase{color:#2466bd;font-weight:800}
+.jp-phrase rt{font-size:.48em;font-weight:400}
+</style></head><body><div class="app">
+<section id="choiceMenu" aria-label="役割を選ぶ">
+  <div class="role-option">
+    <button id="chooseA" class="role-choice" type="button" aria-labelledby="role-a-label" aria-describedby="role-a-description">
+      <span id="role-a-label">Aさん</span>
+      <span id="role-a-description" class="role-description" lang="zh-CN">问问B，派对上的人都在做什么。</span>
+    </button>
+
+  </div>
+  <div class="role-option">
+    <button id="chooseB" class="role-choice role-choice-b" type="button" aria-labelledby="role-b-label" aria-describedby="role-b-description">
+      <span id="role-b-label">Bさん</span>
+      <span id="role-b-description" class="role-description" lang="zh-CN">告诉A，派对上的人都在做什么。<br><span class="role-warning" lang="zh-CN">记得别让A看到屏幕哦，一起用日语完成任务吧！</span></span>
+    </button>
+    <div id="previewB" aria-hidden="true" inert>
+      <svg class="diner" viewBox="0 0 320 370"></svg>
+      <svg class="pointer" viewBox="-32 0 190 210"></svg>
+    </div>
+  </div>
+</section>
+<dialog id="returnDialog" lang="zh-CN" aria-labelledby="returnWarning">
+  <div id="returnWarning">返回后将从头开始练习，确定要返回吗？</div>
+  <div>
+    <button type="button" value="yes">是</button>
+    <button type="button" value="no" autofocus>否</button>
+  </div>
+</dialog>
+<div class="outside-nav" id="outsideNav" hidden>
+  <button id="backButton" type="button" aria-label="役割選択に戻る" title="役割選択に戻る">
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+      <path d="M22 13L11 24l11 11M12 24h26"/>
+    </svg>
+  </button>
+<p id="aInstruction" class="a-instruction" lang="zh-CN" hidden><span class="jp-phrase" lang="ja">「～さん は <ruby>今<rt>いま</rt></ruby> なにを していますか。」</span><br>先用这句话向B提问，再根据B的回答点击人物，切换动作。</p><p id="bInstruction" class="a-instruction" lang="zh-CN" hidden>听到A的提问后，回想一下我们学过的那首歌，用&nbsp;&nbsp;<span class="jp-phrase" lang="ja">「～さん は <ruby>今<rt>いま</rt></ruby>（～を）…」</span>&nbsp;&nbsp;的句式回答吧！</p></div><main class="stage" id="stage" hidden aria-label="人物をクリックすると動作が変わります"><div class="party-decor" aria-hidden="true"><svg viewBox="0 0 1400 940" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 106 Q700 174 1400 106" fill="none" stroke="#bfa98e" stroke-width="3"/>
+<g opacity=".88"><path d="M65 118l33 54 33-54Z" fill="#edb1a9"/><path d="M150 132l33 54 33-54Z" fill="#f2d48b"/><path d="M235 144l33 54 33-54Z" fill="#a8cfc4"/><path d="M320 153l33 54 33-54Z" fill="#b6b2d8"/><path d="M405 159l33 54 33-54Z" fill="#edb1a9"/><path d="M490 163l33 54 33-54Z" fill="#f2d48b"/><path d="M575 166l33 54 33-54Z" fill="#a8cfc4"/><path d="M660 167l33 54 33-54Z" fill="#b6b2d8"/><path d="M745 166l33 54 33-54Z" fill="#edb1a9"/><path d="M830 163l33 54 33-54Z" fill="#f2d48b"/><path d="M915 159l33 54 33-54Z" fill="#a8cfc4"/><path d="M1000 153l33 54 33-54Z" fill="#b6b2d8"/><path d="M1085 144l33 54 33-54Z" fill="#edb1a9"/><path d="M1170 132l33 54 33-54Z" fill="#f2d48b"/><path d="M1255 118l33 54 33-54Z" fill="#a8cfc4"/></g>
+<g fill="none" stroke="#b9a18b" stroke-width="2"><path d="M60 200Q48 260 70 322"/><path d="M127 218Q150 277 130 340"/><path d="M1330 200Q1350 270 1330 328"/><path d="M1262 218Q1240 278 1260 340"/></g>
+<g opacity=".78"><ellipse cx="58" cy="166" rx="29" ry="42" fill="#e9a9b4"/><ellipse cx="119" cy="185" rx="27" ry="39" fill="#a8d5c8"/><ellipse cx="1339" cy="166" rx="29" ry="42" fill="#f0ce86"/><ellipse cx="1276" cy="185" rx="27" ry="39" fill="#b4b5e5"/></g>
+
+
+<g opacity=".55"><path d="M0 50Q700 120 1400 50" fill="none" stroke="#cfb999" stroke-width="2"/><g fill="#f8d78b"><circle cx="110" cy="65" r="9"/><circle cx="275" cy="82" r="9"/><circle cx="445" cy="94" r="9"/><circle cx="620" cy="100" r="9"/><circle cx="795" cy="100" r="9"/><circle cx="970" cy="93" r="9"/><circle cx="1140" cy="80" r="9"/><circle cx="1300" cy="63" r="9"/></g></g>
+</svg></div></main></div>
+<script>
+const dictionaryVerbs=['たつ','ねる','たべる','あらう','すう','はなす','のむ','みる','よむ'];
+const states=['直立','寝る','ご飯を食べる','皿を洗う','タバコを吸う','話す','ビールを飲む','スマホを見る','イスに座って本を読む'];
+const people=[{name:'A',shirt:'#e9a46d',hair:'#43342e',style:0},{name:'B',shirt:'#83a8ca',hair:'#473832',style:1},{name:'C',shirt:'#a1b795',hair:'#292a2c',style:2},{name:'D',shirt:'#cb929c',hair:'#65473b',style:3},{name:'E',shirt:'#9d9ac2',hair:'#44362e',style:4},{name:'F',shirt:'#7bb3ae',hair:'#49362e',style:5}].map(p=>({...p,state:0}));
+const skin='#f7d9c3';const stage=document.querySelector('#stage');
+// All people share the same anatomical dimensions. Only hairstyle and shirt differ.
+const originalHeads=["<path d=\"M-12 29v23q12 11 24 0V29Z\" fill=\"#f7d9c3\" stroke=\"none\"></path>\n<ellipse cx=\"-34\" cy=\"5\" fill=\"#f7d9c3\" rx=\"6\" ry=\"9\" stroke=\"none\"></ellipse><ellipse cx=\"34\" cy=\"5\" fill=\"#f7d9c3\" rx=\"6\" ry=\"9\" stroke=\"none\"></ellipse>\n<path d=\"M-34-11Q-34-42 0-43Q34-42 34-11L30 18Q18 39 0 39Q-19 39-30 18Z\" fill=\"#f7d9c3\" stroke=\"none\"></path>\n<path d=\"M-37 -3 Q-43 -23 -31 -42 Q-20 -57 0 -57 Q20 -57 31 -42 Q43 -23 37 -3 Q34 -1 30 -4 L29 -12 Q23 -14 18 -18 Q13 -13 8 -16 Q3 -12 0 -15 Q-3 -12 -8 -16 Q-13 -13 -18 -18 Q-23 -14 -29 -12 L-30 -4 Q-34 -1 -37 -3 Z\" fill=\"#49372c\" stroke=\"none\"></path><circle cx=\"-15\" cy=\"6\" fill=\"#332d2b\" r=\"2.7\"></circle><circle cx=\"15\" cy=\"6\" fill=\"#332d2b\" r=\"2.7\"></circle>\n<path d=\"M-6 23Q0 28 6 23\" fill=\"none\" stroke=\"#ae746c\" stroke-linecap=\"round\" stroke-width=\"2.1\"></path>\n", "<path d=\"M-12 29v23q12 11 24 0V29Z\" fill=\"#f7d9c3\" stroke=\"none\"></path>\n<ellipse cx=\"-34\" cy=\"5\" fill=\"#f7d9c3\" rx=\"6\" ry=\"9\" stroke=\"none\"></ellipse><ellipse cx=\"34\" cy=\"5\" fill=\"#f7d9c3\" rx=\"6\" ry=\"9\" stroke=\"none\"></ellipse>\n<path d=\"M-34-11Q-34-42 0-43Q34-42 34-11L30 18Q18 39 0 39Q-19 39-30 18Z\" fill=\"#f7d9c3\" stroke=\"none\"></path>\n<path d=\"M-38 13 Q-43 -9 -36 -25 Q-27 -47 0 -49 Q27 -47 36 -25 Q43 -11 38 13 Q36 20 31 15 L29 1 Q28 -10 24 -16 Q18 -13 13 -17 Q7 -13 0 -16 Q-7 -13 -13 -17 Q-18 -13 -24 -16 Q-28 -10 -29 1 L-31 15 Q-36 20 -38 13 Z\" fill=\"#543a32\" stroke=\"none\"></path><circle cx=\"-15\" cy=\"6\" fill=\"#332d2b\" r=\"2.7\"></circle><circle cx=\"15\" cy=\"6\" fill=\"#332d2b\" r=\"2.7\"></circle>\n<path d=\"M-6 23Q0 28 6 23\" fill=\"none\" stroke=\"#ae746c\" stroke-linecap=\"round\" stroke-width=\"2.1\"></path>\n", "<path d=\"M-12 29v23q12 11 24 0V29Z\" fill=\"#f7d9c3\" stroke=\"none\"></path>\n<ellipse cx=\"-34\" cy=\"5\" fill=\"#f7d9c3\" rx=\"6\" ry=\"9\" stroke=\"none\"></ellipse><ellipse cx=\"34\" cy=\"5\" fill=\"#f7d9c3\" rx=\"6\" ry=\"9\" stroke=\"none\"></ellipse>\n<path d=\"M-34-11Q-34-42 0-43Q34-42 34-11L30 18Q18 39 0 39Q-19 39-30 18Z\" fill=\"#f7d9c3\" stroke=\"none\"></path>\n<path d=\"M-36 -4 Q-42 -23 -29 -40 Q-17 -54 0 -54 Q17 -54 29 -40 Q42 -23 36 -4 Q33 -2 29 -5 L28 -12 Q21 -15 16 -18 Q11 -14 6 -17 Q0 -13 -6 -17 Q-11 -14 -16 -18 Q-21 -15 -28 -12 L-29 -5 Q-33 -2 -36 -4 Z\" fill=\"#29282a\" stroke=\"none\"></path><circle cx=\"-15\" cy=\"6\" fill=\"#332d2b\" r=\"2.7\"></circle><circle cx=\"15\" cy=\"6\" fill=\"#332d2b\" r=\"2.7\"></circle>\n<path d=\"M-6 23Q0 28 6 23\" fill=\"none\" stroke=\"#ae746c\" stroke-linecap=\"round\" stroke-width=\"2.1\"></path>\n", "<path d=\"M-12 29v23q12 11 24 0V29Z\" fill=\"#f7d9c3\" stroke=\"none\"></path>\n<ellipse cx=\"-34\" cy=\"5\" fill=\"#f7d9c3\" rx=\"6\" ry=\"9\" stroke=\"none\"></ellipse><ellipse cx=\"34\" cy=\"5\" fill=\"#f7d9c3\" rx=\"6\" ry=\"9\" stroke=\"none\"></ellipse>\n<path d=\"M-34-11Q-34-42 0-43Q34-42 34-11L30 18Q18 39 0 39Q-19 39-30 18Z\" fill=\"#f7d9c3\" stroke=\"none\"></path>\n<path d=\"M-39 21 Q-43 -9 -36 -26 Q-27 -49 0 -51 Q27 -49 36 -26 Q43 -9 39 21 Q37 30 31 24 L29 2 Q28 -10 24 -16 Q18 -13 13 -17 Q7 -13 0 -16 Q-7 -13 -13 -17 Q-18 -13 -24 -16 Q-28 -10 -29 2 L-31 24 Q-37 30 -39 21 Z\" fill=\"#614438\" stroke=\"none\"></path><circle cx=\"-15\" cy=\"6\" fill=\"#332d2b\" r=\"2.7\"></circle><circle cx=\"15\" cy=\"6\" fill=\"#332d2b\" r=\"2.7\"></circle>\n<path d=\"M-6 23Q0 28 6 23\" fill=\"none\" stroke=\"#ae746c\" stroke-linecap=\"round\" stroke-width=\"2.1\"></path>\n", "<path d=\"M-12 29v23q12 11 24 0V29Z\" fill=\"#f7d9c3\" stroke=\"none\"></path>\n<ellipse cx=\"-34\" cy=\"5\" fill=\"#f7d9c3\" rx=\"6\" ry=\"9\" stroke=\"none\"></ellipse><ellipse cx=\"34\" cy=\"5\" fill=\"#f7d9c3\" rx=\"6\" ry=\"9\" stroke=\"none\"></ellipse>\n<path d=\"M-34-11Q-34-42 0-43Q34-42 34-11L30 18Q18 39 0 39Q-19 39-30 18Z\" fill=\"#f7d9c3\" stroke=\"none\"></path>\n<path d=\"M-37 -3 Q-43 -23 -31 -42 Q-20 -56 0 -56 Q20 -56 31 -42 Q43 -23 37 -3 Q34 -1 30 -4 L29 -12 L23 -15 L17 -13 L11 -16 L5 -13 L0 -16 L-5 -13 L-11 -16 L-17 -13 L-23 -15 L-29 -12 L-30 -4 Q-34 -1 -37 -3 Z\" fill=\"#493c35\" stroke=\"none\"></path><circle cx=\"-15\" cy=\"6\" fill=\"#332d2b\" r=\"2.7\"></circle><circle cx=\"15\" cy=\"6\" fill=\"#332d2b\" r=\"2.7\"></circle>\n<path d=\"M-6 23Q0 28 6 23\" fill=\"none\" stroke=\"#ae746c\" stroke-linecap=\"round\" stroke-width=\"2.1\"></path>\n<rect fill=\"none\" height=\"17\" rx=\"6\" stroke=\"#514a46\" stroke-width=\"2\" width=\"23\" x=\"-27\" y=\"-1\"></rect><rect fill=\"none\" height=\"17\" rx=\"6\" stroke=\"#514a46\" stroke-width=\"2\" width=\"23\" x=\"4\" y=\"-1\"></rect><path d=\"M-4 6H4\" stroke=\"#514a46\" stroke-width=\"2\"></path>", "<path d=\"M-12 29v23q12 11 24 0V29Z\" fill=\"#f7d9c3\" stroke=\"none\"></path>\n<ellipse cx=\"-34\" cy=\"5\" fill=\"#f7d9c3\" rx=\"6\" ry=\"9\" stroke=\"none\"></ellipse><ellipse cx=\"34\" cy=\"5\" fill=\"#f7d9c3\" rx=\"6\" ry=\"9\" stroke=\"none\"></ellipse>\n<path d=\"M-34-11Q-34-42 0-43Q34-42 34-11L30 18Q18 39 0 39Q-19 39-30 18Z\" fill=\"#f7d9c3\" stroke=\"none\"></path>\n<path d=\"M-39 19 Q-43 -9 -36 -25 Q-27 -48 0 -50 Q27 -48 36 -25 Q43 -10 39 19 Q37 28 31 22 L29 2 Q28 -10 24 -16 Q18 -13 13 -17 Q7 -13 0 -16 Q-7 -13 -13 -17 Q-18 -13 -24 -16 Q-28 -10 -29 2 L-31 22 Q-37 28 -39 19 Z\" fill=\"#47352e\" stroke=\"none\"></path><circle cx=\"-15\" cy=\"6\" fill=\"#332d2b\" r=\"2.7\"></circle><circle cx=\"15\" cy=\"6\" fill=\"#332d2b\" r=\"2.7\"></circle>\n<path d=\"M-6 23Q0 28 6 23\" fill=\"none\" stroke=\"#ae746c\" stroke-linecap=\"round\" stroke-width=\"2.1\"></path>\n"];
+function face(p){return `<g transform="translate(100 68) scale(.84)">${originalHeads[p.style]}</g>`}
+function standing(p){return `<ellipse cx="100" cy="192" rx="47" ry="5" fill="#dce3ec" opacity=".7"/><path d="M83 160L79 187Q79 194 90 194L97 162M103 162L110 194Q121 195 121 187L117 160" fill="#53647b"/><path d="M79 111Q68 112 65 126L64 155Q65 164 74 164L126 164Q135 164 136 155L135 126Q132 112 121 111Z" fill="${p.shirt}"/><path d="M68 120Q58 132 58 153L57 172" fill="none" stroke="${p.shirt}" stroke-width="14" stroke-linecap="round"/><path d="M132 120Q142 132 142 153L143 172" fill="none" stroke="${p.shirt}" stroke-width="14" stroke-linecap="round"/><ellipse cx="57" cy="177" rx="7.5" ry="9" fill="${skin}"/><ellipse cx="143" cy="177" rx="7.5" ry="9" fill="${skin}"/>${face(p)}`}
+function scene(p){
+ const st=p.state;
+ const seated=[2,6,8].includes(st);
+ const pants=`<path d="M75 197 Q100 202 125 197 L124 250 L119 308 Q110 312 101 308 L100 248 L98 248 L95 308 Q85 312 77 308 L75 249Z" fill="#58677f"/><path d="M77 302 Q86 306 96 303 L97 315 Q91 321 75 318Z M102 303 Q113 306 121 302 L125 317 Q111 322 102 316Z" fill="#4b5160"/>`;
+ const torso=`<path d="M91 98 L91 113 L109 113 L109 98Z" fill="${skin}"/><path d="M88 111 Q82 112 77 116 Q72 120 72 128 L75 192 Q76 200 85 200 L115 200 Q124 200 125 192 L128 128 Q128 120 123 116 Q118 112 112 111 Q106 118 100 118 Q94 118 88 111Z" fill="${p.shirt}"/><path d="M89 112 Q100 123 111 112" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="1.8"/>`;
+ const leftArm=`<path d="M77 118 Q69 119 66 129 Q63 139 62 154 L60 188 Q59 195 65 196 Q71 196 72 188 L75 155 L80 132Z" fill="${p.shirt}"/><path d="M60 189 Q58 194 59 203 Q60 210 66 210 Q72 210 72 203 L71 189Z" fill="${skin}"/>`;
+ const rightArm=`<path d="M123 118 Q131 119 134 129 Q137 139 138 154 L140 188 Q141 195 135 196 Q129 196 128 188 L125 155 L120 132Z" fill="${p.shirt}"/><path d="M129 189 L128 203 Q128 210 134 210 Q140 210 141 203 Q142 194 140 189Z" fill="${skin}"/>`;
+ if(st==='point'){
+   return `${rightArm}${torso}
+     <path d="M79 125L48 111L14 87" fill="none" stroke="${p.shirt}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M19 84L6 74L1 65Q-2 61 -5 65L-3 70L-22 57Q-29 54 -27 62L-10 76Q-17 86 -4 89L3 88L13 94Z" fill="${skin}"/>
+     <g transform="translate(-5 -1) rotate(10 100 105)">${face(p)}</g>`;
+ }
+ if(st===1){
+   // A coherent side-lying pose: head on pillow, bent legs and feet on the same ground.
+   const sleepingHead=originalHeads[p.style].replace(/<circle cx="-15" cy="6"[^>]*><\/circle><circle cx="15" cy="6"[^>]*><\/circle>/,
+     '<path d="M-22 6 Q-15 12 -8 6 M8 6 Q15 12 22 6" fill="none" stroke="#493b39" stroke-width="2.7" stroke-linecap="round"/>')
+     .replace(/<path d="M-6 23Q0 28 6 23"[^>]*><\/path>/,
+     '<path d="M-5 23Q0 25 5 23" fill="none" stroke="#ae746c" stroke-width="2" stroke-linecap="round"/>');
+   return `<g transform="translate(0 16)"><ellipse cx="162" cy="321" rx="130" ry="5" fill="#dce3ec" opacity=".75"/>
+     <!-- pillow behind the head, with bottom exactly at floor -->
+     <path d="M45 289Q46 278 58 276L120 275Q134 278 133 291L129 315Q124 321 111 320L57 320Q44 319 44 308Z" fill="#c9e1f4" stroke="#a5c6df" stroke-width="1.5"/>
+     <!-- tucked lower leg -->
+     <path d="M208 291Q227 289 236 298L248 308L273 307Q281 309 278 318L244 320Q236 320 229 314L209 310Z" fill="#4d5f78"/>
+     <path d="M269 307Q278 305 286 311Q289 317 280 320L265 320Z" fill="#50576a"/>
+     <!-- back leg bent at knee -->
+     <path d="M194 271Q220 266 236 279L250 290L270 287Q280 289 278 298L249 302Q240 302 232 297L205 293Z" fill="#596b83"/>
+     <path d="M267 287Q280 284 286 292Q288 299 277 302L266 302Z" fill="#50576a"/>
+     <!-- body follows shoulder, waist and hips -->
+     <path d="M118 276Q130 262 148 260L188 263Q204 267 214 277Q218 286 209 299L180 310L140 309Q123 307 115 295Z" fill="${p.shirt}"/>
+     ${shirtName(p,"sleep")}
+     <!-- bottom arm tucked under cheek -->
+     <path d="M139 298Q129 306 115 309L103 309" fill="none" stroke="${p.shirt}" stroke-width="13" stroke-linecap="round"/>
+     <ellipse cx="100" cy="310" rx="9" ry="5.5" fill="${skin}"/>
+     <!-- top arm rests on the ground, not through the body -->
+     <path d="M154 280Q161 295 175 302L191 308" fill="none" stroke="${p.shirt}" stroke-width="13" stroke-linecap="round"/>
+     <ellipse cx="194" cy="310" rx="9" ry="5.5" fill="${skin}"/>
+     <!-- same six original hairstyles; face turned sideways -->
+     <g transform="translate(91 282) rotate(-90) scale(.74)">${sleepingHead}</g>
+     <!-- sleepy breathing bubble at nose -->
+     <g class="sleep-bubble"><circle cx="106" cy="281" r="8" fill="#dff5fc" stroke="#8dc8df" stroke-width="1.8" opacity=".94"/><ellipse cx="104" cy="279" rx="2.5" ry="3" fill="white" opacity=".8"/></g></g>`;
+ }
+ if(seated){
+   // The same floor as standing: shoes and chair feet end at y=318-321.
+   // Sitting lowers the head, shoulders and hips, not the ground.
+   const chair=`<rect x="68" y="172" width="9" height="79" rx="4" fill="#9aafbe"/><rect x="123" y="172" width="9" height="79" rx="4" fill="#9aafbe"/><rect x="68" y="174" width="64" height="69" rx="9" fill="#c4d0d9"/><path d="M65 244H135" stroke="#8199ac" stroke-width="11" stroke-linecap="round"/><path d="M73 249L70 317M127 249L130 317" stroke="#8199ac" stroke-width="6" stroke-linecap="round"/>`;
+   // Thighs rest horizontally on the seat; shins drop to the ORIGINAL floor.
+   const legs=`<path d="M78 235Q89 231 100 236Q112 231 122 235L130 253Q128 263 117 263L105 260L100 253L95 260L83 263Q72 263 70 253Z" fill="#596b83"/><path d="M78 257Q86 260 94 258L93 299Q92 305 85 305Q78 305 77 299Z M106 258Q114 260 122 257L123 299Q122 305 115 305Q108 305 107 299Z" fill="#596b83"/><path d="M77 298Q85 302 94 299L95 315Q85 321 71 316Q70 306 77 298Z M107 299Q115 302 123 298Q130 306 129 316Q115 321 105 315Z" fill="#465063"/>`;
+   const body=`<g transform="translate(0 48)">${torso}${shirtName(p)}${face(p)}</g>`;
+   let arms='',prop='';
+   if(st===2){
+     // Mouth is at (100, 151) in seated local coordinates. Spoon approaches from the right.
+     // The spoon bowl is next to, not covering, the lips; the hand is well below the mouth.
+     arms=`<path d="M76 169 Q60 180 65 196 Q69 207 82 218" fill="none" stroke="${p.shirt}" stroke-width="14" stroke-linecap="round"/>
+       <path d="M124 169 Q143 179 139 193 Q136 203 128 203" fill="none" stroke="${p.shirt}" stroke-width="14" stroke-linecap="round"/>
+       <path d="M128 203 Q127 190 122 179 L119 174" fill="none" stroke="${skin}" stroke-width="10" stroke-linecap="round"/>`;
+     prop=`<g>
+       <!-- Large dish, visibly supported by the left palm -->
+       <path d="M74 214 Q100 208 126 214 L119 236 Q100 249 81 236Z" fill="#f7faff" stroke="#6594b2" stroke-width="2.5"/>
+       <ellipse cx="100" cy="214" rx="26" ry="9" fill="#b96535" stroke="#6594b2" stroke-width="2"/>
+       <path d="M80 213Q87 205 94 212T108 211T120 211M84 218Q94 208 104 218T118 215" fill="none" stroke="#f4c96c" stroke-width="4" stroke-linecap="round"/>
+       <ellipse cx="90" cy="211" rx="5" ry="3" fill="#5f9b4e"/><ellipse cx="111" cy="216" rx="5" ry="3" fill="#4e8d45"/>
+       <ellipse cx="103" cy="210" rx="5" ry="3" fill="#cf7850"/><ellipse cx="117" cy="211" rx="3" ry="3" fill="#ed8a39"/>
+       <path d="M84 235Q100 241 116 235" fill="none" stroke="#b7d7e7" stroke-width="2.5"/>
+       <ellipse cx="81" cy="219" rx="8" ry="6" fill="${skin}"/>
+       <!-- Spoon handle from hand (119,174) to bowl (107,153), next to lips (100,151) -->
+       <path d="M119 174 L109 156" fill="none" stroke="#8496a4" stroke-width="3.6" stroke-linecap="round"/>
+       <ellipse cx="106" cy="152" rx="7" ry="4.5" transform="rotate(22 106 152)" fill="#c6d2db" stroke="#8d9ba7" stroke-width="1"/>
+       <path d="M102 150Q106 146 110 150" fill="none" stroke="#e4a04c" stroke-width="3.2" stroke-linecap="round"/>
+       <ellipse cx="119" cy="174" rx="6" ry="7" fill="${skin}"/>
+     </g>`;
+   }else if(st===6){
+     // Tilted beer mug rim touches the mouth, and the RIGHT hand wraps the handle.
+     arms=`<path d="M76 169 Q62 185 68 208 L75 231" fill="none" stroke="${p.shirt}" stroke-width="14" stroke-linecap="round"/>
+       <ellipse cx="75" cy="236" rx="7" ry="8" fill="${skin}"/>
+       <path d="M124 169 Q147 185 135 197 L126 164" fill="none" stroke="${p.shirt}" stroke-width="14" stroke-linecap="round"/>
+       <path d="M126 164 L128 149" stroke="${skin}" stroke-width="10" stroke-linecap="round"/>`;
+     prop=`<g transform="rotate(-28 103 139)">
+       <rect x="89" y="130" width="28" height="39" rx="4" fill="#e9b64d" stroke="#b7832b" stroke-width="2"/>
+       <path d="M117 137Q139 131 138 150Q136 165 117 158" fill="none" stroke="#b7832b" stroke-width="5"/>
+       <path d="M90 131Q103 125 117 131" fill="none" stroke="#fff7e8" stroke-width="6" stroke-linecap="round"/>
+       <path d="M96 140V159" stroke="#ffdf93" stroke-width="3" opacity=".8"/>
+       </g><ellipse cx="128" cy="149" rx="7" ry="8" fill="${skin}"/>`;
+   }else{
+     // The viewer sees the OUTSIDE of the book. Its top edge and page block remain visible.
+     arms=`<path d="M76 169 Q59 182 66 201 L76 224" fill="none" stroke="${p.shirt}" stroke-width="14" stroke-linecap="round"/>
+       <path d="M124 169 Q141 182 134 201 L124 224" fill="none" stroke="${p.shirt}" stroke-width="14" stroke-linecap="round"/>`;
+     prop=`<g>
+       <!-- open book, spine faces viewer, pages face the character -->
+       <path d="M100 205 Q81 192 62 203 L65 238 Q84 229 100 243 Q116 229 135 238 L138 203 Q119 192 100 205Z" fill="#367fa5" stroke="#255c7d" stroke-width="2.7" stroke-linejoin="round"/>
+       <path d="M100 204Q83 197 66 205M100 204Q117 197 134 205" stroke="#f8f0d9" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+       <path d="M100 206L100 241" stroke="#1e5878" stroke-width="3"/>
+       <path d="M72 232Q86 228 98 238M102 238Q114 228 128 232" stroke="#83b5ce" stroke-width="1.6" fill="none"/>
+       <ellipse cx="68" cy="230" rx="7.5" ry="8" fill="${skin}"/><ellipse cx="132" cy="230" rx="7.5" ry="8" fill="${skin}"/>
+     </g>`;
+   }
+   return `<g transform="translate(60 16)"><ellipse cx="100" cy="321" rx="39" ry="5" fill="#dce3ec"/>${chair}${legs}${body}${arms}${prop}</g>`;
+ }
+ // Standing smoking: cigarette is held between fingers close to the lips.
+ if(st===4){
+   // Forearm comes directly from right sleeve; fingers visibly pinch the cigarette.
+   // The original face mouth is near (100, 87). Put the filter there,
+   // with the cigarette extending left and slightly upward.
+   const smokingArm=`
+     <!-- Relaxed free arm -->
+     <path d="M124 125 Q134 145 131 163" fill="none" stroke="${p.shirt}" stroke-width="15" stroke-linecap="round"/>
+     <path d="M131 162 Q130 182 130 196" fill="none" stroke="${skin}" stroke-width="10" stroke-linecap="round"/>
+     <ellipse cx="130" cy="198" rx="6" ry="8" fill="${skin}"/>
+     <!-- Bent arm: sleeve, elbow, forearm, wrist all connected -->
+     <path d="M76 127 Q62 135 57 151" fill="none" stroke="${p.shirt}" stroke-width="15" stroke-linecap="round"/>
+     <path d="M57 151 Q60 127 74 103" fill="none" stroke="${skin}" stroke-width="10" stroke-linecap="round"/>
+     <!-- One continuous cigarette: filter at lips, clean flat cut at outer end -->
+     <path d="M97 88 L61 101" fill="none" stroke="#fffdf8" stroke-width="7" stroke-linecap="butt"/>
+     <path d="M97 88 L87 91.6" fill="none" stroke="#d6a16a" stroke-width="7" stroke-linecap="butt"/>
+     <path d="M61 101 L58 102" fill="none" stroke="#e36c4d" stroke-width="7" stroke-linecap="butt"/>
+     <!-- Hand covers the middle, without individual fingers -->
+     <path d="M69 104 Q70 98 74 96 Q79 95 81 99 Q83 103 79 107 Q74 110 70 107Z" fill="${skin}"/>
+     <g fill="none" stroke="#a8b5bc" stroke-linecap="round" opacity=".78">
+       <path d="M53 94 C42 85 59 76 48 64 S43 48 53 36 S55 19 48 10" stroke-width="4.2"/>
+       <path d="M63 88 C72 77 57 67 68 56 S75 37 66 26" stroke-width="3.1" opacity=".65"/>
+     </g>`;
+   return `<g transform="translate(60 16)"><ellipse cx="100" cy="321" rx="34" ry="5" fill="#dce3ec"/>${pants}${torso}${shirtName(p)}${face(p)}${smokingArm}</g>`;
+ }
+ if(st===7){
+   // Portrait phone faces the viewer, held in BOTH hands in front of chest, below the face.
+   const phoneArm=`<path d="M76 121 Q58 137 67 158 L86 165" fill="none" stroke="${p.shirt}" stroke-width="14" stroke-linecap="round"/>
+     <path d="M124 121 Q142 137 133 158 L114 165" fill="none" stroke="${p.shirt}" stroke-width="14" stroke-linecap="round"/>
+     <!-- phone's BACK faces us; the display faces the person's eyes -->
+     <g transform="rotate(-6 100 151)"><rect x="84" y="125" width="32" height="51" rx="5" fill="#34475b" stroke="#243346" stroke-width="2"/>
+     <rect x="87" y="128" width="26" height="45" rx="3" fill="#71879a"/>
+     <rect x="89" y="130" width="11" height="16" rx="4" fill="#34475b"/>
+     <circle cx="94.5" cy="134.5" r="3" fill="#101d2b" stroke="#b2c4d0" stroke-width="1"/>
+     <circle cx="94.5" cy="142" r="3" fill="#101d2b" stroke="#b2c4d0" stroke-width="1"/>
+     <circle cx="102" cy="155" r="4" fill="#9dafbd" opacity=".5"/></g>
+     <ellipse cx="86" cy="164" rx="7" ry="8" fill="${skin}"/><ellipse cx="114" cy="164" rx="7" ry="8" fill="${skin}"/>`;
+   return `<g transform="translate(60 16)"><ellipse cx="100" cy="321" rx="34" ry="5" fill="#dce3ec"/>${pants}${torso}${shirtName(p)}${face(p)}${phoneArm}</g>`;
+ }
+ if(st===5){
+   // Second person is deliberately shifted far right and overlaps the first.
+   // Back view: no facial features; back of hair, shoulders, arms and shoes.
+   const partner=`<g transform="translate(37 60) scale(.91)">
+     <ellipse cx="100" cy="321" rx="33" ry="4" fill="#dce3ec"/>
+     <path d="M78 198L77 250L76 307Q83 313 94 308L99 250L104 308Q115 313 123 307L123 249L122 198Z" fill="#66798c"/>
+     <path d="M76 306L94 307L96 317Q82 322 71 316Z M105 307L124 306L130 316Q117 323 104 317Z" fill="#454f60"/>
+     <path d="M88 111Q76 111 73 125L74 194Q75 202 87 202H114Q126 202 127 194L127 125Q124 111 112 111Z" fill="#e3b88e"/>
+     <path d="M77 124Q62 136 64 160L66 184" fill="none" stroke="#e3b88e" stroke-width="15" stroke-linecap="round"/>
+     <path d="M124 124Q139 136 138 159L137 181" fill="none" stroke="#e3b88e" stroke-width="15" stroke-linecap="round"/>
+     <ellipse cx="66" cy="190" rx="7" ry="10" fill="${skin}"/><ellipse cx="137" cy="188" rx="7" ry="10" fill="${skin}"/>
+     <path d="M91 99V117Q100 123 109 117V99" fill="${skin}"/>
+     <ellipse cx="100" cy="73" rx="32" ry="40" fill="${skin}"/>
+     <path d="M65 76Q61 46 78 29Q99 12 121 29Q140 44 135 77L128 91Q120 104 100 106Q79 103 71 91Z" fill="#493b35"/>
+     <path d="M77 44Q97 28 123 44" fill="none" stroke="#5d4b43" stroke-width="4" opacity=".55"/>
+   </g>`;
+   // Rear speaker's bubble is high, front speaker's bubble follows the lower head.
+   const talkBubble1=`<g><path d="M42 -20Q42 -33 55 -33H87Q100 -33 100 -20V-5Q100 8 87 8H76L88 20L65 8H55Q42 8 42 -5Z" fill="#fff" stroke="#b7c5d3" stroke-width="2"/><circle cx="55" cy="-12" r="3" fill="#8a9bab"/><circle cx="70" cy="-12" r="3" fill="#8a9bab"/><circle cx="85" cy="-12" r="3" fill="#8a9bab"/></g>`;
+   const talkBubble2=`<g transform="translate(-25 -20)"><path d="M175 55Q175 43 188 43H221Q234 43 234 55V70Q234 83 221 83H198L184 96L189 83H188Q175 83 175 70Z" fill="#fff" stroke="#b7c5d3" stroke-width="2"/><circle cx="190" cy="63" r="3" fill="#8a9bab"/><circle cx="205" cy="63" r="3" fill="#8a9bab"/><circle cx="220" cy="63" r="3" fill="#8a9bab"/></g>`;
+   return `<g transform="translate(20 16)"><g transform="translate(0 -16)">${pants}${torso}${shirtName(p)}${leftArm}${rightArm}${face(p)}</g>${partner}${talkBubble1}${talkBubble2}</g>`;
+ }
+ if(st===3){
+   // Left-facing faucet. Both hands meet at the plate, with forearms growing out of sleeves.
+   const sink=`<g>
+     <rect x="104" y="184" width="133" height="13" rx="5" fill="#edf4f7" stroke="#8ba5b4" stroke-width="2"/>
+     <path d="M116 196H224L215 225Q212 233 201 233H139Q128 233 125 225Z" fill="#abc7d5" stroke="#7896a8" stroke-width="2"/>
+     <path d="M133 204Q138 222 146 225H196Q207 222 211 204" fill="none" stroke="#e3f3f8" stroke-width="3"/>
+     <ellipse cx="170" cy="226" rx="8" ry="3" fill="#6c8796"/>
+     <path d="M108 197H233V317H108Z" fill="#dce5eb" stroke="#a4b7c1" stroke-width="2"/>
+     <path d="M119 206V307M222 206V307" stroke="#f9fcff" stroke-width="3"/>
+     <rect x="115" y="306" width="111" height="12" rx="2" fill="#bfced7"/>
+     <path d="M211 184V145Q211 135 201 135H172Q162 135 162 145V155" fill="none" stroke="#7f98a7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M211 181V145Q211 135 201 135H173" fill="none" stroke="#e4f0f6" stroke-width="3" stroke-linecap="round"/>
+     <path d="M157 155H167" stroke="#688595" stroke-width="7" stroke-linecap="round"/>
+     <path d="M162 159V183" stroke="#64c4ed" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 4"/>
+     <path d="M207 169H220" stroke="#7b95a4" stroke-width="5" stroke-linecap="round"/>
+   </g>`;
+   // Both forearms bend toward the basin. Sleeves end at the elbows;
+   // the exposed forearms and palms connect without crossing each other.
+   const arms=`<g>
+     <path d="M76 124Q72 139 91 154" fill="none" stroke="${p.shirt}" stroke-width="17" stroke-linecap="round"/>
+     <path d="M91 154Q105 167 125 180" fill="none" stroke="${skin}" stroke-width="11" stroke-linecap="round"/>
+     <path d="M125 124Q135 137 130 151" fill="none" stroke="${p.shirt}" stroke-width="17" stroke-linecap="round"/>
+     <path d="M130 151Q142 162 157 176" fill="none" stroke="${skin}" stroke-width="11" stroke-linecap="round"/>
+   </g>`;
+   const dish=`<g transform="rotate(-12 143 186)">
+     <ellipse cx="143" cy="186" rx="25" ry="18" fill="#f9fdff" stroke="#7099ae" stroke-width="3"/>
+     <ellipse cx="143" cy="186" rx="16" ry="10" fill="none" stroke="#c3dbe8" stroke-width="2"/>
+   </g>`;
+   const hands=`<g>
+     <!-- Left hand holds the near rim; right hand presses the sponge on the plate. -->
+     <ellipse cx="126" cy="182" rx="7" ry="6" fill="${skin}" transform="rotate(24 126 182)"/>
+     <ellipse cx="157" cy="177" rx="7" ry="6" fill="${skin}" transform="rotate(-30 157 177)"/>
+     <rect x="147" y="182" width="17" height="10" rx="4" fill="#f0cf63" stroke="#c4a64d" stroke-width="1.5" transform="rotate(-15 155 187)"/>
+   </g>`;
+   const foam=`<g fill="#fff" stroke="#9fcfdf" stroke-width="1.5"><circle cx="136" cy="165" r="5"/><circle cx="146" cy="160" r="6"/><circle cx="155" cy="166" r="4"/><circle cx="161" cy="193" r="4"/></g>`;
+   return `<g transform="translate(39 16)"><ellipse cx="151" cy="321" rx="94" ry="5" fill="#dce3ec"/>${pants}${torso}${shirtName(p)}${face(p)}${sink}${arms}${dish}${hands}${foam}</g>`;
+ }
+
+ return `<g transform="translate(60 16)"><ellipse cx="100" cy="321" rx="34" ry="5" fill="#dce3ec"/>${pants}${torso}${shirtName(p)}${leftArm}${rightArm}${face(p)}</g>`;
+}
+function shirtName(p, pose='front'){
+ const inks=['#743f30','#fff3e1','#365b43','#fff0da','#f9e5ae','#1d5355'];
+ const ink=inks[p.style];
+ // The print belongs to the shirt's local coordinates, not to the screen.
+ const transform=pose==='sleep'?'translate(165 287) rotate(-90)': 'translate(100 163)';
+ return `<g transform="${transform}" pointer-events="none" aria-hidden="true"><text x="0" y="0" text-anchor="middle" font-family="'Noto Sans JP','Yu Gothic',sans-serif" font-size="21" font-weight="900" fill="${ink}">${p.name}<tspan dx="1" font-size="10" font-weight="700">さん</tspan></text></g>`;
+}
+
+const backButton=document.querySelector('#backButton');
+const menu=document.querySelector('#choiceMenu');
+const stageView=document.querySelector('#stage');
+
+
+
+// 8つの動作(直立を除く)から各人に重複なしで割り当てた8パターン。
+const patterns=[
+ [1,2,3,4,5,6],
+ [7,8,1,2,3,4],
+ [5,6,7,8,1,2],
+ [3,5,8,1,6,7],
+ [2,4,6,8,3,5],
+ [8,7,6,5,4,3],
+ [4,1,5,7,2,8],
+ [6,3,2,4,8,1]
+];
+let patternIndex=Math.floor(Math.random()*patterns.length);
+let mode='A', celebrated=false;
+function showMenu(){menu.hidden=false;stageView.hidden=true;document.querySelector('#outsideNav').hidden=true;document.querySelector('#aInstruction').hidden=true;document.querySelector('#bInstruction').hidden=true;
+ document.querySelector('#choose'+mode).focus();
+}
+function showMode(nextMode){
+ if(nextMode==='A'){
+  people.forEach(p=>p.state=0);
+  celebrated=false;
+  document.querySelectorAll('#confettiLayer').forEach(layer=>layer.remove());
+ }
+ mode=nextMode;menu.hidden=true;stageView.hidden=false;document.querySelector('#outsideNav').hidden=false;document.querySelector('#aInstruction').hidden=mode!=='A';document.querySelector('#bInstruction').hidden=mode!=='B';
+ backButton.focus();
+
+
+ render();
+}
+document.querySelector('#chooseA').addEventListener('click',()=>showMode('A'));
+document.querySelector('#chooseB').addEventListener('click',()=>showMode('B'));
+const returnDialog=document.querySelector('#returnDialog');
+backButton.addEventListener('click',()=>{
+ if(mode==='B') returnDialog.showModal();
+ else showMenu();
+});
+returnDialog.querySelector('[value="no"]').onclick=()=>returnDialog.close();
+returnDialog.querySelector('[value="yes"]').onclick=()=>{
+ returnDialog.close();
+ people.forEach(p=>p.state=0);
+ celebrated=false;
+ patternIndex=Math.floor(Math.random()*patterns.length);
+ showMenu();
+};
+
+function confetti(){
+ const layer=document.createElement('div');layer.id='confettiLayer';document.body.append(layer);
+ const colors=['#ff6489','#ffbd3f','#54bba6','#759af6','#a980e9'];
+ for(let i=0;i<120;i++){
+  const piece=document.createElement('i');piece.className='confettiPiece';
+  piece.style.left=Math.random()*100+'%';piece.style.background=colors[i%colors.length];
+  piece.style.animationDelay=Math.random()*.6+'s';
+  piece.style.animationDuration=(2+Math.random()*1.4)+'s';
+  layer.append(piece);
+ }
+ setTimeout(()=>layer.remove(),4200);
+}
+function checkMatch(){
+ const matched=people.every((p,i)=>p.state===patterns[patternIndex][i]);
+ if(matched&&!celebrated){celebrated=true;confetti()}
+ if(!matched)celebrated=false;
+}
+function render(){
+ stageView.querySelectorAll('.person').forEach(n=>n.remove());
+ people.forEach((p,i)=>{
+  const b=document.createElement('button');b.className=mode==='A'?'person interactive':'person';b.type='button';
+  b.style.left=p.x+'%';b.style.top=p.y+'%';
+  const shown={...p,state:mode==='B'?patterns[patternIndex][i]:p.state};
+  b.setAttribute('aria-label',`${p.name}さん：${states[shown.state]}`);
+  const verb=dictionaryVerbs[shown.state];
+  const height=shown.state===5?378:348;
+  b.innerHTML=`<svg class="figure" preserveAspectRatio="xMidYMax meet" viewBox="0 0 320 ${height}" role="img" aria-hidden="true">${scene(shown)}</svg>${mode==='B'?`<span class="verb-tag">${verb.slice(0,-1)}<span class="verb-ending">${verb.slice(-1)}</span></span>`:'<span class="verb-tag" aria-hidden="true">&#x3000;</span>'}`;
+  if(mode==='A')b.addEventListener('click',()=>{p.state=(p.state+1)%states.length;render();checkMatch()});
+  else b.style.cursor='default';
+  stageView.append(b);
+ });
+}
+function layout(){
+ const slots=[[16,26],[50,26],[84,26],[16,75],[50,75],[84,75]];
+ people.forEach((p,i)=>[p.x,p.y]=slots[i]);
+ render();
+}
+document.querySelector('#previewB .pointer').innerHTML=scene({...people[1],state:'point'});
+document.querySelector('#previewB .diner').innerHTML=scene({...people[0],state:dictionaryVerbs.indexOf('たべる')});
+layout();
+</script></body></html>
