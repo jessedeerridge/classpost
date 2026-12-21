@@ -984,6 +984,11 @@ padding:7px 10px;font:600 17px inherit;cursor:pointer;transition:.15s}
 }
 .feed.expanded{height:72vh !important;}
 
+@media(max-width:700px), (pointer:coarse){
+ /* ブラウザの下部バーやホームインジケータの上まで最後の選択肢をスクロールできるようにする */
+ .app{padding-bottom:calc(80px + env(safe-area-inset-bottom, 0px))!important}
+}
+
 /* 投稿左リボン：この緑UIになじむ色 */
 .post.own-post{border-left-color:#5f9f52 !important;}
 .post.other-post{border-left-color:#c5ddbb !important;}
