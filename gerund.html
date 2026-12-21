@@ -366,6 +366,7 @@ function scene(p){
  return `<g transform="translate(60 16)"><ellipse cx="100" cy="321" rx="34" ry="5" fill="#dce3ec"/>${pants}${torso}${headName(p)}${leftArm}${rightArm}${face(p)}</g>`;
 }
 function headName(p, pose='front'){
+ if(!p.name) return '';
  const transform=pose==='sleep'?'translate(91 231)':'translate(100 6)';
  return `<g transform="${transform}" pointer-events="none" aria-hidden="true"><text x="0" y="0" text-anchor="middle" font-family="'Noto Sans JP','Yu Gothic',sans-serif" font-size="26" font-weight="900" fill="#27334a">${p.name}<tspan dx="1" font-size="16" font-weight="700">さん</tspan></text></g>`;
 }
@@ -461,6 +462,6 @@ function layout(){
  render();
 }
 document.querySelector('#previewB .pointer').innerHTML=scene({...people[1],state:'point'});
-document.querySelector('#previewB .diner').innerHTML=scene({...people[0],state:dictionaryVerbs.indexOf('たべる')});
+document.querySelector('#previewB .diner').innerHTML=scene({...people[0],name:'',state:dictionaryVerbs.indexOf('たべる')});
 layout();
 </script></body></html>
