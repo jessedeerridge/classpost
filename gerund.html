@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>みんな、何をしていますか？</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f6f8fc;font-family:'Noto Sans JP','Yu Gothic',sans-serif;color:#27334a}.app{max-width:1500px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}h1{font-size:clamp(19px,2.5vw,29px);margin:0;font-weight:800}.controls{display:flex;gap:9px}.btn{border:0;border-radius:12px;padding:11px 15px;background:#fff;color:#34435c;box-shadow:0 2px 8px #14274314;cursor:pointer;font-weight:700}.btn:hover{background:#edf3ff}.stage{position:relative;height:min(940px,88vh);min-height:740px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 36px #17243b14;border:1px solid #e9edf5}.person{position:absolute;width:300px;height:365px;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;transition:left .3s,top .3s;outline-offset:2px}.person.interactive:hover .figure{transform:translateY(-4px)}.person:focus-visible{outline:3px solid #558be4;border-radius:16px}.sleep-bubble{transform-box:fill-box;transform-origin:center;animation:sleepPuff 1.8s ease-in-out infinite alternate}@keyframes sleepPuff{from{transform:scale(.75)}to{transform:scale(1.2)}}.figure{display:block;width:100%;height:365px;transition:transform .2s}.tag{display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:5px 13px;background:white;border:1px solid #dce3ef;border-radius:999px;font-size:15px;font-weight:800;box-shadow:0 3px 8px #0000000c}.action{position:absolute;bottom:0;left:50%;transform:translate(-50%,100%);font-size:12px;color:#67738a;white-space:nowrap}.legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.chip{background:#fff;border:1px solid #e1e6ef;border-radius:9px;padding:7px 10px;font-size:12px;color:#607088}.chip:first-child{font-weight:bold;color:#27334a}@media(max-width:720px){.app{padding:12px}.stage{min-height:540px;height:72vh}.person{width:185px;height:240px}.figure{height:240px}.tag{font-size:12px;padding:4px 10px}.btn{padding:9px 10px;font-size:12px}.action{font-size:10px}}
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;font-family:'Noto Sans JP','Yu Gothic',sans-serif;color:#27334a}.app{max-width:1500px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}h1{font-size:clamp(19px,2.5vw,29px);margin:0;font-weight:800}.controls{display:flex;gap:9px}.btn{border:0;border-radius:12px;padding:11px 15px;background:#fff;color:#34435c;box-shadow:0 2px 8px #14274314;cursor:pointer;font-weight:700}.btn:hover{background:#edf3ff}.stage{position:relative;height:min(940px,88vh);min-height:740px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 36px #17243b14;border:1px solid #e9edf5}.person{position:absolute;width:300px;height:365px;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;transition:left .3s,top .3s;outline-offset:2px}.person:not(.interactive){pointer-events:none;cursor:default;user-select:none}.person.interactive:hover .figure{transform:translateY(-4px)}.person:focus-visible{outline:3px solid #558be4;border-radius:16px}.sleep-bubble{transform-box:fill-box;transform-origin:center;animation:sleepPuff 1.8s ease-in-out infinite alternate}@keyframes sleepPuff{from{transform:scale(.75)}to{transform:scale(1.2)}}.figure{display:block;width:100%;height:365px;transition:transform .2s}.tag{display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:5px 13px;background:white;border:1px solid #dce3ef;border-radius:999px;font-size:15px;font-weight:800;box-shadow:0 3px 8px #0000000c}.action{position:absolute;bottom:0;left:50%;transform:translate(-50%,100%);font-size:12px;color:#67738a;white-space:nowrap}.legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.chip{background:#fff;border:1px solid #e1e6ef;border-radius:9px;padding:7px 10px;font-size:12px;color:#607088}.chip:first-child{font-weight:bold;color:#27334a}@media(max-width:720px){.app{padding:12px}.stage{min-height:540px;height:72vh}.person{width:185px;height:240px}.figure{height:240px}.tag{font-size:12px;padding:4px 10px}.btn{padding:9px 10px;font-size:12px}.action{font-size:10px}}
 [hidden]{display:none!important}#partyA{position:absolute;inset:0;width:100%;height:100%;border:0;background:white;z-index:10}#roundBar{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px}#nextPattern{padding:10px 16px;border:0;border-radius:12px;background:#dfeafb;cursor:pointer;font-weight:700}#confettiLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:100}.confettiPiece{position:absolute;top:-25px;width:11px;height:17px;animation:fall 2.6s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:0}}.person:has(.verb-tag){display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}.person:has(.verb-tag) .figure{min-height:0}.verb-ending{color:#a6afbd}
 .verb-tag[aria-hidden]{visibility:hidden}.verb-tag{flex:none;z-index:8;background:#f4f5f7;border:0;border-radius:7px;padding:4px 10px;font-size:17px;font-weight:500;white-space:nowrap;color:#7a8493;box-shadow:none;pointer-events:none}@media(max-width:720px){.verb-tag{font-size:14px;padding:3px 7px}}
 /* Party venue without a false wall/floor horizon. Each figure's own contact shadow anchors its feet. */
@@ -197,7 +197,7 @@ function scene(p){
      <path d="M267 287Q280 284 286 292Q288 299 277 302L266 302Z" fill="#50576a"/>
      <!-- body follows shoulder, waist and hips -->
      <path d="M118 276Q130 262 148 260L188 263Q204 267 214 277Q218 286 209 299L180 310L140 309Q123 307 115 295Z" fill="${p.shirt}"/>
-     ${shirtName(p,"sleep")}
+     ${headName(p,"sleep")}
      <!-- bottom arm tucked under cheek -->
      <path d="M139 298Q129 306 115 309L103 309" fill="none" stroke="${p.shirt}" stroke-width="13" stroke-linecap="round"/>
      <ellipse cx="100" cy="310" rx="9" ry="5.5" fill="${skin}"/>
@@ -215,7 +215,7 @@ function scene(p){
    const chair=`<rect x="68" y="172" width="9" height="79" rx="4" fill="#9aafbe"/><rect x="123" y="172" width="9" height="79" rx="4" fill="#9aafbe"/><rect x="68" y="174" width="64" height="69" rx="9" fill="#c4d0d9"/><path d="M65 244H135" stroke="#8199ac" stroke-width="11" stroke-linecap="round"/><path d="M73 249L70 317M127 249L130 317" stroke="#8199ac" stroke-width="6" stroke-linecap="round"/>`;
    // Thighs rest horizontally on the seat; shins drop to the ORIGINAL floor.
    const legs=`<path d="M78 235Q89 231 100 236Q112 231 122 235L130 253Q128 263 117 263L105 260L100 253L95 260L83 263Q72 263 70 253Z" fill="#596b83"/><path d="M78 257Q86 260 94 258L93 299Q92 305 85 305Q78 305 77 299Z M106 258Q114 260 122 257L123 299Q122 305 115 305Q108 305 107 299Z" fill="#596b83"/><path d="M77 298Q85 302 94 299L95 315Q85 321 71 316Q70 306 77 298Z M107 299Q115 302 123 298Q130 306 129 316Q115 321 105 315Z" fill="#465063"/>`;
-   const body=`<g transform="translate(0 48)">${torso}${shirtName(p)}${face(p)}</g>`;
+   const body=`<g transform="translate(0 48)">${torso}${headName(p)}${face(p)}</g>`;
    let arms='',prop='';
    if(st===2){
      // Mouth is at (100, 151) in seated local coordinates. Spoon approaches from the right.
@@ -288,7 +288,7 @@ function scene(p){
        <path d="M53 94 C42 85 59 76 48 64 S43 48 53 36 S55 19 48 10" stroke-width="4.2"/>
        <path d="M63 88 C72 77 57 67 68 56 S75 37 66 26" stroke-width="3.1" opacity=".65"/>
      </g>`;
-   return `<g transform="translate(60 16)"><ellipse cx="100" cy="321" rx="34" ry="5" fill="#dce3ec"/>${pants}${torso}${shirtName(p)}${face(p)}${smokingArm}</g>`;
+   return `<g transform="translate(60 16)"><ellipse cx="100" cy="321" rx="34" ry="5" fill="#dce3ec"/>${pants}${torso}${headName(p)}${face(p)}${smokingArm}</g>`;
  }
  if(st===7){
    // Portrait phone faces the viewer, held in BOTH hands in front of chest, below the face.
@@ -302,7 +302,7 @@ function scene(p){
      <circle cx="94.5" cy="142" r="3" fill="#101d2b" stroke="#b2c4d0" stroke-width="1"/>
      <circle cx="102" cy="155" r="4" fill="#9dafbd" opacity=".5"/></g>
      <ellipse cx="86" cy="164" rx="7" ry="8" fill="${skin}"/><ellipse cx="114" cy="164" rx="7" ry="8" fill="${skin}"/>`;
-   return `<g transform="translate(60 16)"><ellipse cx="100" cy="321" rx="34" ry="5" fill="#dce3ec"/>${pants}${torso}${shirtName(p)}${face(p)}${phoneArm}</g>`;
+   return `<g transform="translate(60 16)"><ellipse cx="100" cy="321" rx="34" ry="5" fill="#dce3ec"/>${pants}${torso}${headName(p)}${face(p)}${phoneArm}</g>`;
  }
  if(st===5){
    // Second person is deliberately shifted far right and overlaps the first.
@@ -321,9 +321,9 @@ function scene(p){
      <path d="M77 44Q97 28 123 44" fill="none" stroke="#5d4b43" stroke-width="4" opacity=".55"/>
    </g>`;
    // Rear speaker's bubble is high, front speaker's bubble follows the lower head.
-   const talkBubble1=`<g><path d="M42 -20Q42 -33 55 -33H87Q100 -33 100 -20V-5Q100 8 87 8H76L88 20L65 8H55Q42 8 42 -5Z" fill="#fff" stroke="#b7c5d3" stroke-width="2"/><circle cx="55" cy="-12" r="3" fill="#8a9bab"/><circle cx="70" cy="-12" r="3" fill="#8a9bab"/><circle cx="85" cy="-12" r="3" fill="#8a9bab"/></g>`;
+   const talkBubble1=`<g transform="translate(-38 27)"><path d="M42 -20Q42 -33 55 -33H87Q100 -33 100 -20V-5Q100 8 87 8H76L88 20L65 8H55Q42 8 42 -5Z" fill="#fff" stroke="#b7c5d3" stroke-width="2"/><circle cx="55" cy="-12" r="3" fill="#8a9bab"/><circle cx="70" cy="-12" r="3" fill="#8a9bab"/><circle cx="85" cy="-12" r="3" fill="#8a9bab"/></g>`;
    const talkBubble2=`<g transform="translate(-25 -20)"><path d="M175 55Q175 43 188 43H221Q234 43 234 55V70Q234 83 221 83H198L184 96L189 83H188Q175 83 175 70Z" fill="#fff" stroke="#b7c5d3" stroke-width="2"/><circle cx="190" cy="63" r="3" fill="#8a9bab"/><circle cx="205" cy="63" r="3" fill="#8a9bab"/><circle cx="220" cy="63" r="3" fill="#8a9bab"/></g>`;
-   return `<g transform="translate(20 16)"><g transform="translate(0 -16)">${pants}${torso}${shirtName(p)}${leftArm}${rightArm}${face(p)}</g>${partner}${talkBubble1}${talkBubble2}</g>`;
+   return `<g transform="translate(20 16)"><g transform="translate(0 -16)">${pants}${torso}${headName(p)}${leftArm}${rightArm}${face(p)}</g>${partner}${talkBubble1}${talkBubble2}</g>`;
  }
  if(st===3){
    // Left-facing faucet. Both hands meet at the plate, with forearms growing out of sleeves.
@@ -360,17 +360,14 @@ function scene(p){
      <rect x="147" y="182" width="17" height="10" rx="4" fill="#f0cf63" stroke="#c4a64d" stroke-width="1.5" transform="rotate(-15 155 187)"/>
    </g>`;
    const foam=`<g fill="#fff" stroke="#9fcfdf" stroke-width="1.5"><circle cx="136" cy="165" r="5"/><circle cx="146" cy="160" r="6"/><circle cx="155" cy="166" r="4"/><circle cx="161" cy="193" r="4"/></g>`;
-   return `<g transform="translate(39 16)"><ellipse cx="151" cy="321" rx="94" ry="5" fill="#dce3ec"/>${pants}${torso}${shirtName(p)}${face(p)}${sink}${arms}${dish}${hands}${foam}</g>`;
+   return `<g transform="translate(39 16)"><ellipse cx="151" cy="321" rx="94" ry="5" fill="#dce3ec"/>${pants}${torso}${headName(p)}${face(p)}${sink}${arms}${dish}${hands}${foam}</g>`;
  }
 
- return `<g transform="translate(60 16)"><ellipse cx="100" cy="321" rx="34" ry="5" fill="#dce3ec"/>${pants}${torso}${shirtName(p)}${leftArm}${rightArm}${face(p)}</g>`;
+ return `<g transform="translate(60 16)"><ellipse cx="100" cy="321" rx="34" ry="5" fill="#dce3ec"/>${pants}${torso}${headName(p)}${leftArm}${rightArm}${face(p)}</g>`;
 }
-function shirtName(p, pose='front'){
- const inks=['#743f30','#fff3e1','#365b43','#fff0da','#f9e5ae','#1d5355'];
- const ink=inks[p.style];
- // The print belongs to the shirt's local coordinates, not to the screen.
- const transform=pose==='sleep'?'translate(165 287) rotate(-90)': 'translate(100 163)';
- return `<g transform="${transform}" pointer-events="none" aria-hidden="true"><text x="0" y="0" text-anchor="middle" font-family="'Noto Sans JP','Yu Gothic',sans-serif" font-size="21" font-weight="900" fill="${ink}">${p.name}<tspan dx="1" font-size="10" font-weight="700">さん</tspan></text></g>`;
+function headName(p, pose='front'){
+ const transform=pose==='sleep'?'translate(91 231)':'translate(100 6)';
+ return `<g transform="${transform}" pointer-events="none" aria-hidden="true"><text x="0" y="0" text-anchor="middle" font-family="'Noto Sans JP','Yu Gothic',sans-serif" font-size="26" font-weight="900" fill="#27334a">${p.name}<tspan dx="1" font-size="16" font-weight="700">さん</tspan></text></g>`;
 }
 
 const backButton=document.querySelector('#backButton');
@@ -443,15 +440,18 @@ function checkMatch(){
 function render(){
  stageView.querySelectorAll('.person').forEach(n=>n.remove());
  people.forEach((p,i)=>{
-  const b=document.createElement('button');b.className=mode==='A'?'person interactive':'person';b.type='button';
+  const b=document.createElement(mode==='A'?'button':'div');
+  b.className=mode==='A'?'person interactive':'person';
+  if(mode==='A') b.type='button';
+  else b.setAttribute('role','img');
   b.style.left=p.x+'%';b.style.top=p.y+'%';
   const shown={...p,state:mode==='B'?patterns[patternIndex][i]:p.state};
   b.setAttribute('aria-label',`${p.name}さん：${states[shown.state]}`);
   const verb=dictionaryVerbs[shown.state];
-  const height=shown.state===5?378:348;
-  b.innerHTML=`<svg class="figure" preserveAspectRatio="xMidYMax meet" viewBox="0 0 320 ${height}" role="img" aria-hidden="true">${scene(shown)}</svg>${mode==='B'?`<span class="verb-tag">${verb.slice(0,-1)}<span class="verb-ending">${verb.slice(-1)}</span></span>`:'<span class="verb-tag" aria-hidden="true">&#x3000;</span>'}`;
+
+  b.innerHTML=`<svg class="figure" preserveAspectRatio="xMidYMax meet" viewBox="0 -30 320 378" role="img" aria-hidden="true">${scene(shown)}</svg>${mode==='B'?`<span class="verb-tag">${verb.slice(0,-1)}<span class="verb-ending">${verb.slice(-1)}</span></span>`:'<span class="verb-tag" aria-hidden="true">&#x3000;</span>'}`;
   if(mode==='A')b.addEventListener('click',()=>{p.state=(p.state+1)%states.length;render();checkMatch()});
-  else b.style.cursor='default';
+
   stageView.append(b);
  });
 }
