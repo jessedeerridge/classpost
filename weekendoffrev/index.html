@@ -986,6 +986,12 @@ padding:7px 10px;font:600 17px inherit;cursor:pointer;transition:.15s}
 
 @media(max-width:700px), (pointer:coarse){
  /* ブラウザの下部バーやホームインジケータの上まで最後の選択肢をスクロールできるようにする */
+ button{touch-action:manipulation}
+ button.choice,.mode-switch-btn,.partner-choice,.name-save,.post-btn{
+   min-height:44px!important;
+   min-width:44px;
+ }
+ button.choice > span{pointer-events:none}
  .app{padding-bottom:calc(160px + env(safe-area-inset-bottom, 0px))!important}
 }
 
@@ -1417,6 +1423,12 @@ function hasAvailableVerbForNoun(noun){
  );
 }
 function refreshCompatibility(){
+ document.querySelectorAll("#nounArea .noun-choice").forEach(btn=>{
+   btn.classList.toggle("selected",btn.dataset.value===selectedNoun);
+ });
+ document.querySelectorAll("#verbArea .verb-choice").forEach(btn=>{
+   btn.classList.toggle("selected",btn.dataset.value===selectedVerb);
+ });
  if(activityMode!=="lunch" && !outingAnswer){
    document.querySelectorAll("#places button,#nounArea button,#verbArea button,#postBtn").forEach(btn=>{
      btn.disabled=true;
@@ -1488,7 +1500,7 @@ function renderNouns(){
      const oldNoun=selectedNoun;
      selectedNoun=selectedNoun===jp?"":jp;
      if(selectedVerb && oldNoun!==selectedNoun) selectedVerb="";
-     renderNouns(); renderVerbs(); updateNounPreview(); updateVerbPreview();
+     refreshCompatibility(); updateNounPreview(); updateVerbPreview();
  refreshPostButton();
    };
    area.appendChild(b);
@@ -1633,7 +1645,7 @@ function renderVerbs(){
        selectedVerb=selectedVerb===jp?"":jp;
      }
      /* ～と以外の動詞を押したら、相手選択もリセット */
-     renderVerbs(); renderNouns(); updateVerbPreview(); updatePreview(); updateNounPreview();
+     refreshCompatibility(); updateVerbPreview(); updatePreview(); updateNounPreview();
  refreshPostButton();
    };
    area.appendChild(b);
